@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project42 Case Study • Pranav</title>
+  <meta name="description" content="Project42: designing a verified professional profile where peers leave honest, structured reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme (or the system setting) before the page paints
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="cs-page cs-p42">
+  <div class="you-cursor" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M1 1l6 16 2.5-6.5L16 8z" fill="currentColor"/></svg>
+    <span>You</span>
+  </div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="index.html" class="logo">PRANAV</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#work" class="active">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="resume-btn">Resume</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container cs-hero">
+      <a href="index.html#work" class="back">← Back to work</a>
+      <h1 class="reveal">Project42 — a profile<br />people can <em>trust</em></h1>
+      <p class="hero-sub reveal">A verified professional profile where peers leave honest, structured reviews, and work, projects and skills tell the full story.</p>
+      <div class="tags"><span>Product design</span><span>Web app</span><span>Trust &amp; reviews</span></div>
+      <dl class="cs-facts reveal">
+        <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+        <div><dt>Platform</dt><dd>Desktop web</dd></div>
+        <div><dt>Scope</dt><dd>Public profile + 8 flows</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </section>
+
+    <!-- COVER: full profile page, scrolls on hover -->
+    <div class="container">
+      <figure class="browser browser-scroll reveal" tabindex="0" aria-label="Full Project42 profile page. Hover or focus to scroll through it.">
+        <div class="browser-bar"><i></i><i></i><i></i><span>project42 / profile / puja-das</span></div>
+        <div class="browser-view"><img src="images/project42-full.jpg" alt="The complete Project42 public profile page: header, reviews, spotlights, work experience, brain food, skills, education, memberships, accomplishments, volunteer work and featured posts" /></div>
+      </figure>
+      <p class="scroll-hint"><span class="hint-hover">Hover over the page to scroll through the whole profile ↑</span><span class="hint-touch">Swipe inside the window to scroll through the whole profile ↑</span></p>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Overview</h2>
+      <p>Project42 is a professional profile built around one idea: what people who've worked with you say counts for more than what you say about yourself. Alongside the usual work history, the profile collects verified identity, peer reviews with pros and cons, the projects someone actually shipped, and what they're learning from.</p>
+      <p>I designed the public profile page and the flows behind it — writing and requesting reviews, and a "view all" page for every section of the profile.</p>
+
+      <h2>The problem</h2>
+      <p>Résumés and most professional profiles are self-reported. Endorsements are one click and say little, and a recruiter or collaborator can't tell what someone is really like to work with. The profile needed to:</p>
+      <ul>
+        <li>Make reviews <strong>credible</strong> — tied to a real relationship and real work</li>
+        <li>Keep reviews <strong>honest but safe</strong> — balanced, about work only, with control over visibility</li>
+        <li>Fit a <strong>dense career</strong> onto one page without overwhelming people</li>
+      </ul>
+
+      <h2>The profile at a glance</h2>
+      <p>The top of the page answers the first questions anyone has: who is this, can I trust it, and are they available? Trust signals sit right under the name — <em>Open to hire</em>, <em>Level 1 verified identity</em> and <em>Freelancer</em> — next to a short brief, top skills and location. A sticky bar keeps <strong>Message</strong> and <strong>Review</strong> one click away while you scroll.</p>
+    </article>
+
+    <div class="container cs-wide">
+      <figure class="shot reveal">
+        <img src="images/project42-cover.jpg" alt="Profile header for Puja Das with verified badge, status chips, in-brief summary, top skills, location map and the sticky Message and Review actions" loading="lazy" />
+      </figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Key features</h2>
+    </article>
+    <div class="container cs-features">
+      <div class="feature reveal"><span>✓</span><h3>Verified everything</h3><p>Verified identity, verified workplaces and verified reviewers, shown with consistent badges.</p></div>
+      <div class="feature reveal"><span>✎</span><h3>Structured reviews</h3><p>Pros and cons, plus ratings for Integrity, Intelligence and Energy — public, private or anonymous.</p></div>
+      <div class="feature reveal"><span>◆</span><h3>Work → projects</h3><p>Each role links to the projects shipped there, with contributors and reviews attached.</p></div>
+      <div class="feature reveal"><span>★</span><h3>Spotlights</h3><p>Awards and recognitions from companies and institutions, with reactions and comments.</p></div>
+      <div class="feature reveal"><span>❖</span><h3>Brain food</h3><p>Books, videos, podcasts, articles and shows someone recommends — a glimpse of how they think.</p></div>
+      <div class="feature reveal"><span>▦</span><h3>The full picture</h3><p>Education, memberships, accomplishments, courses, volunteer work and featured posts.</p></div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Flow 1 — Writing a review</h2>
+      <p>Reviews only work if they're trustworthy, so the flow is short but deliberate. It opens with a clear ground rule — <em>"Keep it real. Be respectful. Be specific. Let reviews be only about work"</em> — and a progress bar shows there are only two steps.</p>
+    </article>
+
+    <div class="container cs-steps">
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-write-1.jpg" alt="Review step 1: How do you know Puja? with relationship options and an option to link the review to a project" loading="lazy" /></div>
+        <figcaption><b>Step 1 · Context.</b> The reviewer says how they know the person — peer, manager, client — and can link the review to a specific project. Context makes every review easier to judge.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-write-2.jpg" alt="Review step 2: required Pros and Cons fields with 140-character limits, a role-specific question, and Visibility and Submit buttons" loading="lazy" /></div>
+        <figcaption><b>Step 2 · Pros &amp; cons.</b> Both are required, so every review is balanced. A 140-character limit keeps reviews specific, and the visibility menu lets reviewers choose public, private or anonymous.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-write-success.jpg" alt="Review submitted confirmation modal with an illustration and a Back to Profile button" loading="lazy" /></div>
+        <figcaption><b>Success.</b> A friendly confirmation with one clear next step — back to the profile, where the new review appears alongside the others.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-request-1.jpg" alt="Request a review modal with a required personalised note field" loading="lazy" /></div>
+        <figcaption><b>Flow 2 · Requesting a review.</b> People are more likely to respond to a personal ask, so the request needs a short personalised note. The placeholder text shows what a good one sounds like.</figcaption>
+      </figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Flow 3 — Going deeper</h2>
+      <p>The profile shows the highlights of each section; "View all" opens a dedicated page for it. Every one of those pages uses the same pattern, so once you've used one you know them all:</p>
+      <ul>
+        <li>A breadcrumb back to the profile and a clear page title</li>
+        <li>A <strong>Filter by</strong> panel — by company for reviews and projects, by category for brain food</li>
+        <li><strong>Explore more</strong> links at the bottom to jump to related sections</li>
+      </ul>
+    </article>
+
+    <div class="container cs-steps">
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-reviews-filter.jpg" alt="Awards and Reviews page filtered by company, showing a Torchbearer Award from the Indian School of Business" loading="lazy" /></div>
+        <figcaption><b>Awards &amp; reviews</b>, filtered by company.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-project.jpg" alt="Projects page filtered to Cure.fit, showing two project cards with contributors and reviews" loading="lazy" /></div>
+        <figcaption><b>Projects</b> — each card shows contributors and how many reviews it has.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/p42-brainfood.jpg" alt="Brain food page showing seven recommended books, filtered by category" loading="lazy" /></div>
+        <figcaption><b>Brain food</b> — recommendations by category, with bookmarks and "New" tags.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/p42-experience.jpg" alt="Work experience section: Stealth Startup and Cure Fit roles with positions on the left and linked projects on the right" loading="lazy" /></div>
+        <figcaption><b>Work experience</b> — positions on the left, the projects shipped in that role on the right.</figcaption>
+      </figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Design decisions</h2>
+      <ul>
+        <li><strong>Trust signals first.</strong> Verification badges and status chips sit right under the name, before anything else.</li>
+        <li><strong>Balanced by design.</strong> Required pros <em>and</em> cons, short limits and work-only guidelines push reviews to be fair and specific.</li>
+        <li><strong>Privacy as a choice.</strong> Reviews can be public, private (visible only to recruiters) or anonymous, so people can be honest without risk.</li>
+        <li><strong>Work tied to proof.</strong> Linking roles to projects, and reviews to projects, turns a job title into evidence.</li>
+        <li><strong>One pattern, many pages.</strong> Every "view all" page shares the same layout, filters and navigation, which made eight flows quick to design and easy to learn.</li>
+      </ul>
+
+      <h2>What I learned</h2>
+      <p class="todo">Add your reflection here: what was hardest, what you'd test with users next, and what you'd do differently.</p>
+    </article>
+
+    <section class="container next-project">
+      <div class="cta">
+        <p class="aside">Up next</p>
+        <h2><a href="sublime.html">Sublime Life — Clean beauty store →</a></h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </div>
+    <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

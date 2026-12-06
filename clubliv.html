@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Club Liv Case Study • Pranav</title>
+  <meta name="description" content="Club Liv: designing one mobile app for club sports, to watch matches live, track your stats, follow events and book a table or court." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme (or the system setting) before the page paints
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="cs-page cs-liv">
+  <div class="you-cursor" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M1 1l6 16 2.5-6.5L16 8z" fill="currentColor"/></svg>
+    <span>You</span>
+  </div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="index.html" class="logo">PRANAV</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#work" class="active">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="resume-btn">Resume</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container cs-hero">
+      <a href="index.html#work" class="back">← Back to work</a>
+      <h1 class="reveal">Club Liv — every match,<br />in your <em>pocket</em></h1>
+      <p class="hero-sub reveal">One app for club sports: watch matches live, track your stats, follow events and book a table or court nearby.</p>
+      <div class="tags"><span>Mobile app</span><span>Sports</span><span>Information architecture</span></div>
+      <dl class="cs-facts reveal">
+        <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+        <div><dt>Platform</dt><dd>iOS / Android</dd></div>
+        <div><dt>Scope</dt><dd>Watch, track, follow, book</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </section>
+
+    <!-- COVER: three phones -->
+    <div class="container">
+      <div class="phones phones-hero reveal">
+        <figure class="phone"><div class="phone-frame" tabindex="0" aria-label="Live streaming screen, scrollable"><img src="images/liv-live.jpg" alt="Live Streaming screen with Clubs and Sports toggle, a featured snooker stream and a grid of live matches" /></div></figure>
+        <figure class="phone"><div class="phone-frame" tabindex="0" aria-label="Home screen, scrollable"><img src="images/liv-home.jpg" alt="Club Liv home screen: greeting, search, live streaming, upcoming events, match by club, match by sports, latest news and completed matches" /></div></figure>
+        <figure class="phone"><div class="phone-frame" tabindex="0" aria-label="Player stats screen, scrollable"><img src="images/liv-stats.jpg" alt="Player stats screen with last match stats, frames played, won and lost, highest break and points chart" /></div></figure>
+      </div>
+      <p class="scroll-hint">Scroll inside any phone to explore the full screen ↕</p>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Overview</h2>
+      <p>Club Liv brings a sports club's whole world into one app. Members and fans can watch club matches live, see results and news, follow upcoming events, track their own performance, and book a table or court at a nearby venue. It covers cue sports like snooker and billiards as well as cricket, badminton and more.</p>
+      <p>I designed the mobile app end to end — the information architecture, the navigation and the main screens: home, live streaming and the full-screen player, upcoming events, player stats, and the booking flow.</p>
+
+      <h2>The problem</h2>
+      <p>Club life is scattered. Fixtures live on notice boards and group chats, matches can only be watched in person, players rarely see their own numbers, and booking a table usually means calling the club. The app needed to:</p>
+      <ul>
+        <li>Put <strong>watching, following, tracking and booking</strong> in one place without feeling crowded</li>
+        <li>Work for <strong>many sports and many clubs</strong> with one consistent structure</li>
+        <li>Make <strong>live play</strong> — the most exciting part — the first thing you see</li>
+      </ul>
+
+      <h2>Structure &amp; navigation</h2>
+      <p>Everything hangs off a floating five-tab bar — <strong>Home, Book, Stats, Notification and Wishlist</strong> — so the main jobs are always one tap away. Within sections, a simple purple toggle switches the view (Clubs / Sports, Venue / Events / Matches, Match status / Upcoming / Played), and every content row on Home has a "See all" that opens its own page.</p>
+
+      <h2>Home — one feed for the whole club</h2>
+      <p>Home is built as a stack of rows, ordered by urgency: <strong>Live streaming</strong> first, then <strong>Upcoming events</strong>, <strong>Match by club</strong> and <strong>Match by sports</strong> for browsing, then <strong>Latest news</strong> and <strong>Completed matches</strong>. Live cards carry a red LIVE badge and viewer count, and sports are shown as friendly illustrated icons.</p>
+
+      <h2>Watch live</h2>
+      <p>Live matches can be browsed by club or by sport. Turning the phone opens a full-screen player built around the game: the match name up top, and a purple scoreboard along the bottom with each player's score, frames and the current break.</p>
+    </article>
+
+    <div class="container cs-wide">
+      <figure class="shot reveal">
+        <img src="images/liv-player.jpg" alt="Full-screen landscape player for SSK vs TTP with progress bar and a purple scoreboard showing both players' scores, frames and the current break" loading="lazy" />
+      </figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Follow &amp; track</h2>
+      <p>Upcoming events use two card styles: photo cards for club fixtures, and bold purple cards for tournament matches, each with a bookmark to save it to your wishlist. The Stats tab turns a player's last match into numbers that matter in cue sports — frames played, won and lost, highest break and points — with a level bar under your name and a chart to compare at a glance.</p>
+    </article>
+
+    <div class="container phones">
+      <figure class="phone reveal"><div class="phone-frame" tabindex="0" aria-label="Upcoming events screen, scrollable"><img src="images/liv-events.jpg" alt="Upcoming events screen with Clubs and Matches toggle, photo cards for club fixtures and purple cards for cricket and snooker tournament matches" loading="lazy" /></div><figcaption><b>Upcoming events</b>Clubs or matches, saved with one tap.</figcaption></figure>
+      <figure class="phone reveal"><div class="phone-frame" tabindex="0" aria-label="Player stats screen, scrollable"><img src="images/liv-stats.jpg" alt="Player stats screen" loading="lazy" /></div><figcaption><b>Your stats</b>Frames, breaks and points from your last match.</figcaption></figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Book a table or court</h2>
+      <p>Booking is a short, three-step flow from the Book tab:</p>
+      <ul>
+        <li><strong>Find a venue</strong> — nearby venues with distance, rating, "Bookable" badges, how many games they offer and the starting price.</li>
+        <li><strong>Check the venue</strong> — opening hours, address with a Google Maps link, available games, amenities like parking and changing rooms, and a choice between <em>Book now</em> and <em>Enquiries</em>.</li>
+        <li><strong>Pick your slot</strong> — choose the game and the date, then a time on a visual timeline that shows which hours are free and which are taken.</li>
+      </ul>
+    </article>
+
+    <div class="container phones">
+      <figure class="phone reveal"><div class="phone-frame" tabindex="0" aria-label="Nearby venues screen, scrollable"><img src="images/liv-venues.jpg" alt="Near by Venue screen listing The ABC Club Snooker with Bookable badge, 4.2 rating, distance and price from INR 220" loading="lazy" /></div><figcaption><b>1 · Find a venue</b>Distance, rating and price at a glance.</figcaption></figure>
+      <figure class="phone reveal"><div class="phone-frame" tabindex="0" aria-label="Venue details screen, scrollable"><img src="images/liv-venue.jpg" alt="The ABC Club venue page with hours, address, Google Map link, available games, Book Now and Enquiries, and amenities" loading="lazy" /></div><figcaption><b>2 · Check the venue</b>Hours, games and amenities.</figcaption></figure>
+      <figure class="phone reveal"><div class="phone-frame" tabindex="0" aria-label="Slot booking screen, scrollable"><img src="images/liv-slot.jpg" alt="Slot booking screen with game selection, date chips and a time timeline showing free and booked hours" loading="lazy" /></div><figcaption><b>3 · Pick your slot</b>Game, date, then a free time.</figcaption></figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Visual language</h2>
+      <ul>
+        <li><strong>Dark by default.</strong> A near-black interface lets match footage and photos glow, like a TV in a dim club.</li>
+        <li><strong>One accent colour.</strong> Purple marks what's selected or important — active tabs, toggles, tournament cards and the scoreboard.</li>
+        <li><strong>Illustrated sports.</strong> Friendly player illustrations make each sport easy to spot and add warmth to a data-heavy app.</li>
+        <li><strong>Reusable cards.</strong> Match, event, news and venue cards share one structure, so new sports and clubs slot in without new designs.</li>
+      </ul>
+
+      <h2>Design decisions</h2>
+      <ul>
+        <li><strong>Live first.</strong> Live play is the most exciting thing in the app, so it leads Home and has its own immersive player.</li>
+        <li><strong>Browse your way.</strong> Most lists can be viewed by club or by sport, matching how members actually think about their club.</li>
+        <li><strong>Stats that fit the sport.</strong> Frames and breaks instead of generic numbers make the stats meaningful to cue-sport players.</li>
+        <li><strong>See availability before you commit.</strong> The booking timeline shows free and taken hours visually, so there's no trial and error.</li>
+        <li><strong>Always an alternative.</strong> "Enquiries" sits next to "Book now" for anyone who'd rather ask first.</li>
+      </ul>
+
+      <h2>What I learned</h2>
+      <p class="todo">Add your reflection here: what was hardest, what you'd test with club members next, and what you'd do differently.</p>
+    </article>
+
+    <section class="container next-project">
+      <div class="cta">
+        <p class="aside">Up next</p>
+        <h2><a href="project42.html">Project42 — Public profile →</a></h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </div>
+    <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
