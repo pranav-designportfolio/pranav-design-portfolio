@@ -97,3 +97,27 @@ faqs.forEach((d) => d.addEventListener("toggle", () => {
 // Footer year
 const y = document.getElementById("year");
 if (y) y.textContent = new Date().getFullYear();
+
+// Case study tabs (e.g. Case Study / UX). The URL hash remembers the open tab.
+const tabs = document.querySelectorAll('[role="tab"][aria-controls]');
+if (tabs.length) {
+  const showTab = (tab, updateHash) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (updateHash) history.replaceState(null, "", "#" + tab.id.replace("tab-", ""));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => showTab(t, true));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); showTab(next, true);
+    });
+  });
+  const fromHash = document.getElementById("tab-" + location.hash.slice(1));
+  showTab(fromHash && fromHash.matches('[role="tab"]') ? fromHash : tabs[0], false);
+}

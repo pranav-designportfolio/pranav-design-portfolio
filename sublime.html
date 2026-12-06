@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sublime Life Case Study • Pranav</title>
-  <meta name="description" content="Sublime Life: designing a calm, editorial clean-beauty store with a skin quiz that helps shoppers find where to start." />
+  <meta name="description" content="Sublime Life redesign: research-led redesign of India's clean beauty curator, helping shoppers understand clean beauty and find where to start." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&family=Caveat:wght@500;700&family=Public+Sans:wght@400;600;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -49,16 +49,329 @@
     <section class="container cs-hero">
       <a href="index.html#work" class="back">← Back to work</a>
       <h1 class="reveal">Sublime Life — clean beauty,<br />without the <em>confusion</em></h1>
-      <p class="hero-sub reveal">A calm, editorial skincare store with a skin quiz that helps shoppers find where to start, from browsing to checkout.</p>
-      <div class="tags"><span>E-commerce</span><span>Website</span><span>Visual design</span></div>
+      <p class="hero-sub reveal">Redesigning India's pioneer clean beauty curator so it guides people to the right products — not just sells them.</p>
+      <div class="tags"><span>Website redesign</span><span>UX research</span><span>E-commerce</span></div>
+      <div class="cs-ctas reveal" role="tablist" aria-label="Choose a view">
+        <button class="cs-btn cs-tab" type="button" role="tab" id="tab-case" aria-controls="panel-case" aria-selected="true">Case Study</button>
+        <button class="cs-btn cs-tab" type="button" role="tab" id="tab-ux" aria-controls="panel-ux" aria-selected="false">UX</button>
+      </div>
       <dl class="cs-facts reveal">
         <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
-        <div><dt>Platform</dt><dd>Desktop web</dd></div>
-        <div><dt>Scope</dt><dd>13 screens, browse → order</dd></div>
-        <div><dt>Tools</dt><dd>Figma</dd></div>
+        <div><dt>Timeline</dt><dd>8 days, 3 hours</dd></div>
+        <div><dt>Type</dt><dd>Website redesign</dd></div>
+        <div><dt>Tools</dt><dd>Figma, iPad sketching</dd></div>
       </dl>
     </section>
 
+    <!-- CASE STUDY TAB -->
+    <div class="cs-panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case">
+
+    <div class="container cs-wide" style="max-width:1080px">
+      <figure class="light-panel reveal">
+        <img src="images/subcs-mockup.jpg" alt="Redesigned Sublime Life home page shown on a laptop, with the hero 'Don't know where to start from? Follow Sub care'" />
+      </figure>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="container cs-grid-2">
+      <div class="cs-card reveal">
+        <h3>Project overview</h3>
+        <p>The goal was to redesign the Sublime Life website. Problems with the current site were affecting the company's overall performance. Sublime Life presents itself as a clean beauty <em>curator</em> more than a marketplace — something the site failed to convey. I analysed the problems users face and solved them through a redesigned interface that stands for what the brand says.</p>
+      </div>
+      <div class="cs-card reveal">
+        <h3>My contributions</h3>
+        <p>I redesigned the Sublime Life website end to end: competitive analysis, a user survey and interviews, then personas, journey mapping, card sorting, information architecture, sketches, wireframes, the design system and the final UI.</p>
+      </div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>About Sublime Life</h2>
+      <p>Sublime Life is India's pioneer clean beauty curator. It mindfully curates sustainable, ethical, effective and cruelty-free skincare that's good for you and for the planet. The mission is simple: to make you feel confident and safe about your beauty choices. Clean beauty means zero compromise on quality and efficacy, using safe, non-toxic ingredients that are good for your skin's health.</p>
+    </article>
+    <div class="container chips-list" style="justify-content:center">
+      <span>🌿 Eco conscious</span><span>🧪 Safe &amp; effective formulas</span><span>🐰 Cruelty free</span><span>✨ Mindful curation</span><span>📦 Plastic-free shipping</span>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Why was a redesign needed?</h2>
+      <p>Sublime Life's aim is to <strong>curate</strong> clean beauty first and be a marketplace second — and that was missing from the website completely. The balance between text and visuals was unstable, and the site was built on Wix, which made it difficult to customise.</p>
+    </article>
+
+    <div class="container">
+      <div class="callout reveal">
+        <strong>Problem statement</strong>
+        <ul style="margin-top:8px;padding-left:20px;color:var(--text-2);font-size:16px">
+          <li>Most people don't understand clean beauty or how to apply it in their daily routine.</li>
+          <li>There's no guidance or consultation.</li>
+          <li>People find it hard to trust switching from home remedies to bought products.</li>
+          <li>There are misconceptions about the price and availability of products.</li>
+        </ul>
+      </div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Design process</h2>
+      <p>I followed five stages, from research to testing.</p>
+    </article>
+    <div class="container process">
+      <div class="reveal"><b>01</b><h3>Strategy</h3><p>Competitive analysis, feature analysis, survey, user interviews</p></div>
+      <div class="reveal"><b>02</b><h3>Scope</h3><p>Interview analysis, persona, empathy map, storyboard, journey map</p></div>
+      <div class="reveal"><b>03</b><h3>Structure</h3><p>Brainstorming, sketches, IA, user flow, sitemap, low-fi wireframes</p></div>
+      <div class="reveal"><b>04</b><h3>Surface</h3><p>High fidelity, UI kit, final prototype, mockups</p></div>
+      <div class="reveal"><b>05</b><h3>Testing</h3><p>Usability report, feedback incorporation, analytics report</p></div>
+    </div>
+
+    <!-- STEP 01 -->
+    <article class="container cs-body">
+      <span class="cs-section-label">Step 01 · Strategize</span>
+      <h2>Competitive analysis</h2>
+      <p>I started with a competitive and feature analysis of the top clean beauty brands in India, using both qualitative and quantitative methods. Direct competitors are Kind Life, Vanity Wagon and The Detox Market. Kind Life and Vanity Wagon feel cluttered, while The Detox Market has a premium look and gives equal weight to products and to teaching people about the right product.</p>
+    </article>
+    <div class="container cs-grid-3">
+      <div class="cs-card reveal"><h3>Vanity Wagon</h3><p>Believes in sustainable beauty that's best for you in the long run.</p><span class="label good">Strengths</span><ul><li>Strong category listing</li><li>Multiple offers</li></ul><span class="label bad">Weaknesses</span><ul><li>The site looks cluttered</li><li>The sustainability message isn't clear</li></ul></div>
+      <div class="cs-card reveal"><h3>The Detox Market</h3><p>Total transparency, so you can make informed beauty choices.</p><span class="label good">Strengths</span><ul><li>Premium, clean-looking site</li><li>Easy navigation</li></ul><span class="label bad">Weaknesses</span><ul><li>Limited product range</li></ul></div>
+      <div class="cs-card reveal"><h3>Kind Life</h3><p>Promotes eco-friendly practices for environmentally conscious shoppers.</p><span class="label good">Strengths</span><ul><li>Wide product range</li><li>Multiple offers</li></ul><span class="label bad">Weaknesses</span><ul><li>The site looks cluttered</li><li>No unique value proposition</li></ul></div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>User survey</h2>
+      <p>To get quantitative data on what people think and feel about clean beauty, I ran a survey with <strong>20 participants</strong> across age groups — and male respondents were no fewer than female ones.</p>
+    </article>
+    <div class="container stat-row">
+      <div class="reveal"><strong>90%</strong><span>are at least somewhat interested in learning more about clean beauty</span></div>
+      <div class="reveal"><strong>47.4%</strong><span>find applying and understanding clean beauty products tough</span></div>
+      <div class="reveal"><strong>42.2%</strong><span>have little or no understanding of clean beauty</span></div>
+      <div class="reveal"><strong>18–25</strong><span>is the most interested age group, followed by 26–32</span></div>
+    </div>
+
+    <div class="container chart reveal">
+      <h3>How familiar are you with the concept of clean beauty?</h3>
+      <div class="stack" role="img" aria-label="57.9% yes, safe and non-toxic products; 21.1% not sure; 21.1% what is this?">
+        <i style="width:57.9%;background:#f09a37">57.9%</i><i style="width:21.1%;background:#d0573f">21.1%</i><i style="width:21.1%;background:#3f6fd0">21.1%</i>
+      </div>
+      <div class="legend"><span style="--c:#f09a37">Yes — safe and non-toxic products</span><span style="--c:#d0573f">Not sure!</span><span style="--c:#3f6fd0">What is this?</span></div>
+    </div>
+
+    <div class="container chart reveal">
+      <h3>Misconceptions and myths about clean beauty (votes)</h3>
+      <div class="bars">
+        <div class="bar"><span>High price</span><i style="--w:100%"></i><b>42.1%</b></div>
+        <div class="bar"><span>Lack of availability</span><i style="--w:75%"></i><b>31.6%</b></div>
+        <div class="bar"><span>Too difficult to understand</span><i style="--w:75%"></i><b>31.6%</b></div>
+        <div class="bar"><span>Artificial products are harmful</span><i style="--w:37.5%"></i><b>15.8%</b></div>
+        <div class="bar"><span>Skincare takes too much time</span><i style="--w:25%"></i><b>10.5%</b></div>
+        <div class="bar"><span>Internal hygiene matters more</span><i style="--w:12.5%"></i><b>5.3%</b></div>
+        <div class="bar"><span>Brand visibility is low</span><i style="--w:12.5%"></i><b>5.3%</b></div>
+      </div>
+    </div>
+
+    <article class="container cs-body">
+      <h3 style="margin-top:32px;font-size:18px">Learnings</h3>
+      <ul>
+        <li>People over 32 are still unaware of, or self-conscious about, clean beauty.</li>
+        <li>1 in 2 people find it hard to understand the ingredients and pick the right product.</li>
+        <li>Social media is the second biggest source of learning, after friends and family.</li>
+        <li>The biggest myth is cost, followed by complexity and lack of accessibility.</li>
+      </ul>
+    </article>
+    <div class="container"><p class="callout reveal">There's a lack of understanding of how clean beauty works, which limits who buys it. Selling products is one objective — but it matters more to <strong>educate people about their genuine uses</strong>.</p></div>
+
+    <article class="container cs-body">
+      <h2>User interviews</h2>
+      <p>Next I interviewed three people. I wish I'd had more participants, but I still gained a lot of insight into how people see clean beauty.</p>
+    </article>
+    <div class="container cs-grid-3">
+      <div class="cs-card reveal"><h3>Participant 1</h3><p><em>"I feel under-confident if I get any scar or acne on my skin and want to feel beautiful."</em></p><span class="label">18 · Student · Bangalore</span><ul><li>Listens to mom for every skin remedy</li><li>Easily influenced by social media for beauty products</li><li>Wants perfect skin</li></ul></div>
+      <div class="cs-card reveal"><h3>Participant 2</h3><p><em>"I have been really conscious about my skin and hair, especially in and above my 40s."</em></p><span class="label">46 · Homemaker · Odisha</span><ul><li>Unsure how effective bought products will be</li><li>Wants to be preventive</li><li>Believes in internal cleanliness</li></ul></div>
+      <div class="cs-card reveal"><h3>Participant 3</h3><p><em>"I generally don't get any skin problems, but want to keep my internal health on track."</em></p><span class="label">21 · Student · Chennai</span><ul><li>Uses home remedies and baby products — cheap and trustworthy</li><li>Loves the Korean glass-skin look</li><li>Wants hydrated skin</li></ul></div>
+    </div>
+    <div class="container cs-wide" style="max-width:1000px;margin-top:28px">
+      <figure class="closing reveal" style="margin-top:0"><img src="images/subcs-people.jpg" alt="Four smiling women with different skin tones" loading="lazy" /></figure>
+    </div>
+    <div class="container"><p class="callout reveal">People now want to feel confident and presentable in front of friends and family. Both internal and external cleanliness matter — they've tried home remedies and are ready to step into clean beauty.</p></div>
+
+    <!-- STEP 02 -->
+    <article class="container cs-body">
+      <span class="cs-section-label">Step 02 · Scope</span>
+      <h2>Persona — meet Kajal</h2>
+      <p>Creating a persona helped me picture who I was designing for: her goals, motivations, fears and frustrations.</p>
+    </article>
+    <div class="container persona reveal">
+      <img src="images/subcs-persona.jpg" alt="Kajal, the persona, smiling while sitting on a rock outdoors" loading="lazy" />
+      <div>
+        <h3 style="font-family:var(--serif);font-size:28px;font-weight:500">Kajal Agrawal</h3>
+        <p style="color:var(--muted);font-size:14px">Organised · Observant · Extrovert · Bold</p>
+        <dl><dt>Age</dt><dt>Occupation</dt><dt>Location</dt><dd>45+</dd><dd>Homemaker</dd><dd>Odisha</dd></dl>
+        <blockquote>"Internal cleanliness matters more than anything else!"</blockquote>
+        <p style="margin-top:14px;color:var(--text-2);font-size:15px">Kajal married at 21 and has a daughter and a son. She loves travelling and exploring new cultures, wants to feel flawless as she grows older, and is looking for nutrients that help with anxiety and sleep.</p>
+        <div class="cs-grid-3" style="margin-top:16px">
+          <div class="cs-card"><span class="label" style="margin-top:0">Goals</span><ul><li>Step out without concealing acne</li><li>Flawless skin and hair</li><li>Sound sleep</li><li>Fewer wrinkles and fine lines</li></ul></div>
+          <div class="cs-card"><span class="label" style="margin-top:0">Frustrations</span><ul><li>Hard to follow an AM/PM routine</li><li>Too expensive</li><li>Hard to trust bought products</li><li>Too many ingredients</li><li>Not available offline</li></ul></div>
+          <div class="cs-card"><span class="label" style="margin-top:0">Motivations</span><ul><li>Step out with confidence</li><li>Wear any style or colour</li><li>Talk skincare without hesitation</li><li>Monetise the skill</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Empathy map</h2>
+      <p>What does a typical day look like for Kajal? What does she value, and how do her actions differ from her thoughts?</p>
+    </article>
+    <div class="container empathy">
+      <div class="reveal"><h3>Says</h3><ul><li>"I'm never 100% sure about my skin type, so I buy the wrong product."</li><li>"Sunscreen is as important as three meals a day."</li><li>"I'll focus more on external cleanliness — I've always focused on internal health."</li></ul></div>
+      <div class="reveal"><h3>Thinks</h3><ul><li>Should have started skincare early</li><li>Wants an investment with a "wow" outcome</li><li>Won't find enough time for it</li></ul></div>
+      <div class="reveal"><h3>Does</h3><ul><li>Double cleanses before sleeping</li><li>Asks friends and family and watches YouTube before buying</li><li>Often buys for aesthetic packaging</li><li>Reads reviews before purchasing</li></ul></div>
+      <div class="reveal"><h3>Feels</h3><ul><li>Disappointed she didn't start earlier</li><li>Worried about side effects of bought products</li><li>Comfortable facing the outside world</li></ul></div>
+    </div>
+    <div class="container"><p class="callout reveal">Kajal is keen to learn and adopt clean beauty, but worries about side effects, cost and time. She still finds joy in learning the routine — and is embarrassed by breakouts when she meets friends and family.</p></div>
+
+    <article class="container cs-body">
+      <h2>Customer journey map</h2>
+      <p>If Kajal starts her clean beauty journey — from first inspiration to the product in her hands — what would it look like, and how could it fulfil her goals while removing her pains?</p>
+    </article>
+    <div class="container journey reveal" tabindex="0" aria-label="Customer journey map, scroll sideways">
+      <div><b>Stage 1</b><h3>Discovers skincare on social media</h3><dl><dt>Goal</dt><dd>Flawless skin and hair; step out without concealing acne</dd><dt>Doing</dt><dd>Watching Instagram reels; trying besan on her face to make it glow</dd><dt>Thinking</dt><dd>"I want a remedy to permanently remove my dark circles."</dd><dt>Feeling</dt><dd>Curious — skincare can be fun and comforting</dd><dt>Opportunity</dt><dd>Wear any colour or style; make promotional videos</dd></dl></div>
+      <div><b>Stage 2</b><h3>Looks for a marketplace</h3><dl><dt>Goal</dt><dd>One site with variety, and details about her skin type</dd><dt>Doing</dt><dd>Searching Google and social media for the best marketplace</dd><dt>Thinking</dt><dd>"All sites sell products, but none sell knowledge."</dd><dt>Feeling</dt><dd>Frustrated there's no single site that has it all</dd><dt>Opportunity</dt><dd>A place with both knowledge and products</dd></dl></div>
+      <div><b>Stage 3</b><h3>Learns skin types and categories</h3><dl><dt>Goal</dt><dd>Understand her actual skin and learn the ingredients</dd><dt>Doing</dt><dd>Navigating the site, reading about skin types and components</dd><dt>Thinking</dt><dd>"I won't grasp it all at once, but it's easy to follow."</dd><dt>Feeling</dt><dd>Curious and excited</dd><dt>Opportunity</dt><dd>Debunk myths; know which products are for AM and PM</dd></dl></div>
+      <div><b>Stage 4</b><h3>Filters, adds to cart and pays</h3><dl><dt>Goal</dt><dd>A product within budget and in the right quantity</dd><dt>Doing</dt><dd>Applying filters, adding to the basket, looking for offers</dd><dt>Thinking</dt><dd>"Now or never — it's the highest motivation."</dd><dt>Feeling</dt><dd>Proud of every step she crosses</dd><dt>Opportunity</dt><dd>The right product at the right price</dd></dl></div>
+      <div><b>Stage 5</b><h3>Tracks the order</h3><dl><dt>Doing</dt><dd>Waiting for it to arrive safe and sound, as soon as possible</dd></dl></div>
+      <div><b>Stage 6</b><h3>Receives the order</h3><dl><dt>Doing</dt><dd>Gets protective, sustainable packaging</dd></dl></div>
+    </div>
+    <p class="container scroll-hint">Scroll sideways through the journey →</p>
+
+    <!-- STEP 03 -->
+    <article class="container cs-body">
+      <span class="cs-section-label">Step 03 · Structure</span>
+      <h2>Solution</h2>
+      <p>In the most creative step, I came up with solutions, then created the user flow and information architecture, followed by sketches and wireframes.</p>
+    </article>
+    <div class="container cs-grid-3">
+      <div class="cs-card reveal"><h3>📚 Knowledge-full browsing</h3><p>Add more detail and explanation about the products people are going to buy.</p></div>
+      <div class="cs-card reveal"><h3>⚖️ Balance visuals and text</h3><p>The brain should switch easily between visual and textual content, so the two need to be in balance.</p></div>
+      <div class="cs-card reveal"><h3>🔁 Build a routine</h3><p>Help people form a habit and make skincare effortless.</p></div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Card sorting</h2>
+      <p>A basic task flow showed which components the flow needed. Then I ran an open card-sorting exercise with users to evaluate and design the information architecture.</p>
+    </article>
+    <div class="container cs-wide" style="max-width:1000px">
+      <figure class="shot reveal"><img src="images/subcs-cardsort.jpg" alt="Real open card sorting: colourful sticky notes grouped on a wall" loading="lazy" /></figure>
+    </div>
+    <div class="container chips-list">
+      <span>What's New</span><span>Skincare</span><span>Makeup</span><span>Haircare</span><span>Body care</span><span>Wellness</span><span>Gift</span><span>Sale/offer</span><span>Skin type</span><span>Filter</span><span>Search</span><span>Categories</span><span>Product description</span><span>Similar products</span><span>Review/ratings</span><span>Add to cart</span><span>Buy now</span><span>Wishlist</span><span>Checkout</span><span>Discount code</span><span>Cost breakdown</span><span>Payment option</span><span>Add address</span><span>Order tracking</span><span>Order history</span><span>Cancel/return</span><span>Refund</span><span>Failure page</span><span>Consultancy</span><span>Listed brands</span><span>Login</span><span>Profile</span><span>Account details</span><span>Notifications</span><span>Sign out</span><span>Help</span><span>About us</span><span>Careers</span><span>Recycle</span><span>Social media</span>
+    </div>
+
+    <article class="container cs-body">
+      <h2>User flow</h2>
+      <p>The user flow maps how a shopper moves through the site — from home and login to product listing, filters, the product page, cart, payment, and either a confirmed order or a failed payment that loops back.</p>
+    </article>
+    <div class="container cs-wide" style="max-width:760px">
+      <figure class="light-panel reveal" style="padding:0;background:#fff"><img src="images/subcs-userflow.jpg" alt="User flow: Home or information page, Login, Sign in, Product listing with filters, product page, Continue shopping with checkout, shipping address and payment, then Payment failed or Order confirmed" loading="lazy" /></figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Information architecture</h2>
+      <p>I tried my 100% to fit in as much information as I could! The structure groups every page around what people need at each step:</p>
+    </article>
+    <div class="container tree">
+      <div class="reveal"><h3>Home</h3><ul><li>Welcome &amp; search</li><li>What's new</li><li>Listed categories</li><li>Sale</li><li>Brands listed</li><li>Sub care — know about it!</li></ul></div>
+      <div class="reveal"><h3>Product listing</h3><ul><li>Filters: category, type, brand, price range, skin type</li><li>Sort by</li><li>Number of articles</li><li>Loading more items</li></ul></div>
+      <div class="reveal"><h3>Product page</h3><ul><li>Image &amp; description</li><li>Price &amp; wishlist</li><li>Ingredients &amp; how to use</li><li>Estimated delivery</li><li>Return or exchange policy</li><li>Similar products</li></ul></div>
+      <div class="reveal"><h3>Cart</h3><ul><li>Price breakdown</li><li>Promo code</li><li>Move to wishlist</li><li>Estimated delivery</li><li>Give a gift</li></ul></div>
+      <div class="reveal"><h3>Checkout</h3><ul><li>Shipping address</li><li>Save information</li><li>Promo code</li><li>Need assistance</li><li>Return policy</li></ul></div>
+      <div class="reveal"><h3>My account</h3><ul><li>Address book</li><li>Recent orders</li><li>My skin journey</li><li>Sub points</li><li>Log out</li></ul></div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>Sketches</h2>
+      <p>Alongside the information architecture, I sketched my ideas on my iPad, keeping the user's pain points and motivations in mind. After several rough iterations, I worked out the final wireframes with users, blocking out sections for each element. <span class="aside">Ignore the mess :)</span></p>
+    </article>
+    <div class="container cs-wide" style="max-width:420px">
+      <figure class="light-panel reveal" style="padding:0;background:#fff"><img src="images/subcs-sketch.jpg" alt="iPad sketch of the product listing page with filters and a product grid" loading="lazy" /></figure>
+    </div>
+
+    <!-- STEP 04 -->
+    <article class="container cs-body">
+      <span class="cs-section-label">Step 04 · Surface</span>
+      <h2>Design system</h2>
+      <p>I wanted a breathable, expandable design system that works across devices for many kinds of users — expressive, but in line with standard usability and accessibility practices. The brand idea: <em>borderless design that gives everyone effortless access to adapt and follow skin and hair care.</em></p>
+    </article>
+    <div class="container palette palette-7">
+      <div class="swatch reveal" style="--c:#0067A4"><i></i><b>#0067A4</b><span>Primary blue</span></div>
+      <div class="swatch reveal" style="--c:#61A9DD"><i></i><b>#61A9DD</b><span>Blue</span></div>
+      <div class="swatch reveal" style="--c:#9CCBE7"><i></i><b>#9CCBE7</b><span>Light blue</span></div>
+      <div class="swatch reveal" style="--c:#CDE8F4"><i></i><b>#CDE8F4</b><span>Sky</span></div>
+      <div class="swatch reveal" style="--c:#FCBC73"><i></i><b>#FCBC73</b><span>Apricot</span></div>
+      <div class="swatch reveal" style="--c:#FFD669"><i></i><b>#FFD669</b><span>Sunshine</span></div>
+      <div class="swatch reveal" style="--c:#FAE8B4"><i></i><b>#FAE8B4</b><span>Butter</span></div>
+    </div>
+    <div class="container type-spec">
+      <div class="reveal"><small>Heading · Miamo</small><span class="big" style="font-family:'Lora',serif">Adapt your routine</span><span class="meta">Regular 40px · Script 50px · 0% spacing</span></div>
+      <div class="reveal"><small>Copy · Public Sans</small><span class="big" style="font-family:'Public Sans',sans-serif;font-weight:900">Only with Sublime Life</span><span class="meta" style="font-family:'Public Sans',sans-serif">Regular 40px · Semi bold 20px · Black 50px — "Follow each step without any hesitation."</span></div>
+    </div>
+    <p class="container" style="max-width:1000px;margin-top:10px;font-size:13px;color:var(--muted)">Miamo isn't available as a web font, so the heading sample above uses a similar serif.</p>
+    <div class="container cs-grid-3">
+      <div class="cs-card reveal"><h3>Iconography</h3><p>Outlined icons by default, filled icons for active states — chosen for need and visibility.</p></div>
+      <div class="cs-card reveal"><h3>Buttons</h3><p>Solid black primary buttons (Add to cart, Checkout) and outlined secondary buttons (Quick shop, Continue shopping).</p></div>
+      <div class="cs-card reveal"><h3>Elements</h3><p>Action forms, quantity counters, product cards with badges like "Best seller" and "New", and gold botanical line art.</p></div>
+    </div>
+
+    <article class="container cs-body">
+      <h2>User interface</h2>
+      <p>A pixel-perfect prototype with all the visual and typographic details. Scroll through the home page, then follow the journey.</p>
+    </article>
+    <div class="container">
+      <figure class="browser browser-scroll reveal" tabindex="0" aria-label="Full Sublime Life home page. Hover or focus to scroll through it.">
+        <div class="browser-bar"><i></i><i></i><i></i><span>sublimelife / home</span></div>
+        <div class="browser-view"><img src="images/sub-home.jpg" alt="The complete redesigned Sublime Life home page" loading="lazy" /></div>
+      </figure>
+      <p class="scroll-hint"><span class="hint-hover">Hover over the page to scroll through the whole home page ↑</span><span class="hint-touch">Swipe inside the window to scroll through the whole home page ↑</span></p>
+    </div>
+
+    <div class="container cs-steps">
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/sub-landing.jpg" alt="Sub care page with a short form and Start Quiz button" loading="lazy" /></div>
+        <figcaption><b>Sub care.</b> The main solution — a space for people who are new to skincare or still exploring, starting with a short quiz.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/sub-listing.jpg" alt="Skincare product listing with filters including skin type" loading="lazy" /></div>
+        <figcaption><b>Product listing.</b> Once you know your skin or hair type, filter down to the products that are right for you.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/sub-product.jpg" alt="Product page with gallery, Add to cart, Quick shop, Sample it and accordions" loading="lazy" /></div>
+        <figcaption><b>Product page.</b> Read the full description and policies, then buy this one product with <em>Quick shop</em> or add it to the cart.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/sub-cart.jpg" alt="Shopping cart with checkout summary" loading="lazy" /></div>
+        <figcaption><b>Cart.</b> Everything's in the cart and ready for checkout — or head back to keep shopping.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/sub-checkout.jpg" alt="Checkout with shipping address form and order summary" loading="lazy" /></div>
+        <figcaption><b>Checkout.</b> Add shipping details, then pay online or choose cash on delivery, and review your order.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot"><img src="images/sub-order-placed.jpg" alt="Order successfully placed confirmation" loading="lazy" /></div>
+        <figcaption><b>Order placed.</b> Payment done and order confirmed. Track, cancel or exchange it from here — or continue shopping.</figcaption>
+      </figure>
+      <figure class="step-shot reveal">
+        <div class="shot shot-tall"><img src="images/sub-account.jpg" alt="My Account page" loading="lazy" /></div>
+        <figcaption><b>My account.</b> Email, address book, profile details and recent purchases in one place.</figcaption>
+      </figure>
+    </div>
+
+    <article class="container cs-body">
+      <h2>What I learned</h2>
+      <p>I knew the design process mattered in UX, but this case study taught me exactly how. I had a picture of the final design before I started — and after research and defining the problem, it completely changed.</p>
+      <p>Before the research, I thought people weren't using skincare only because of low availability and high prices. In fact there were many root causes, like lack of awareness and myths, which came out through the UX process. This project shows my design process, my problem-solving, and my ability to communicate complex ideas clearly.</p>
+    </article>
+
+    <div class="container cs-wide" style="max-width:1080px">
+      <figure class="closing reveal"><img src="images/subcs-flaunt.jpg" alt="Smiling woman with the words 'Flaunt Yourself'" loading="lazy" /></figure>
+    </div>
+    </div>
+
+    <!-- UX TAB -->
+    <div class="cs-panel" id="panel-ux" role="tabpanel" aria-labelledby="tab-ux" hidden>
     <!-- COVER: full home page, scrolls on hover -->
     <div class="container">
       <figure class="browser browser-scroll reveal" tabindex="0" aria-label="Full Sublime Life home page. Hover or focus to scroll through it.">
@@ -144,10 +457,8 @@
         <li><strong>One clear action colour.</strong> Solid black buttons on a soft palette make every next step obvious.</li>
         <li><strong>Focused checkout.</strong> The checkout drops the store navigation and shows progress, so nothing distracts from finishing the order.</li>
       </ul>
-
-      <h2>What I learned</h2>
-      <p class="todo">Add your reflection here: what was hardest, what you'd test with shoppers next, and what you'd do differently.</p>
     </article>
+    </div>
 
     <section class="container next-project">
       <div class="cta">
@@ -164,6 +475,6 @@
     <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
