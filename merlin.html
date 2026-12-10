@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merlin AI · UX Case Study</title>
+  <meta name="description" content="UX case study: designing Merlin AI, the execution platform that helps construction teams coordinate estimating, procurement, operations and finance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f4ee; --surface: #ffffff; --surface-2: #efece3; --ink: #15140f; --ink-2: #45433b; --muted: #77746a;
+      --line: #e2ded2; --yellow: #f5c400; --yellow-soft: #fff3c2; --yellow-text: #8a6400;
+      --blue: #3d7bf0; --green: #23915c; --red: #d9472f; --red-soft: #fde6e1; --green-soft: #ddf3e7;
+      --shadow: 0 24px 60px rgba(30, 25, 10, .10);
+      --serif: "Instrument Serif", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #11100c; --surface: #1a1914; --surface-2: #22211a; --ink: #f3f1ea; --ink-2: #cbc8bd; --muted: #9a968a;
+        --line: #302e25; --yellow-soft: #33290a; --yellow-text: #f5c400; --red-soft: #3a1b15; --green-soft: #13301f;
+        --shadow: 0 24px 60px rgba(0, 0, 0, .45); color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .read { max-width: 720px; }
+    p + p { margin-top: 14px; }
+    strong { font-weight: 600; }
+    a { color: inherit; }
+
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--paper) 82%, transparent); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; font-size: 14px; }
+    .top a { text-decoration: none; color: var(--muted); }
+    .top a:hover { color: var(--ink); }
+    .top nav { display: flex; gap: 22px; }
+    @media (max-width: 760px) { .top nav { display: none; } }
+
+    /* hero */
+    .hero { padding: 88px 0 40px; position: relative; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .55;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 32px 32px; mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent); }
+    .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow-text); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -.01em; margin-top: 16px; }
+    h1 em { background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 92%, transparent 92%); font-style: italic; padding: 0 4px; }
+    @media (prefers-color-scheme: dark) { h1 em { background: none; color: var(--yellow); } }
+    .lede { font-size: 20px; color: var(--ink-2); max-width: 680px; margin-top: 20px; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 44px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .facts div { background: var(--surface); padding: 18px 20px; }
+    .facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .facts dd { margin-top: 4px; font-weight: 500; font-size: 15px; }
+    @media (max-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } }
+
+    /* sections */
+    section { padding: 72px 0 0; }
+    .label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .label b { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 500; }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 50px); line-height: 1.08; margin: 12px 0 18px; }
+    h3 { font-size: 17px; font-weight: 600; }
+    .muted { color: var(--muted); }
+    ul.clean { padding-left: 20px; margin-top: 12px; }
+    ul.clean li { margin-top: 6px; color: var(--ink-2); }
+    ul.clean strong { color: var(--ink); }
+
+    .grid { display: grid; gap: 16px; margin-top: 28px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 900px) { .g3, .g4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .card p, .card li { font-size: 15px; color: var(--ink-2); }
+    .card h3 + p { margin-top: 6px; }
+    .card .tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+
+    .tldr { margin-top: 48px; background: var(--ink); color: var(--paper); border-radius: 22px; padding: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .tldr .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+    .tldr p { margin-top: 8px; font-size: 15px; color: color-mix(in srgb, var(--paper) 82%, transparent); }
+    @media (prefers-color-scheme: dark) { .tldr { background: var(--surface-2); color: var(--ink); } .tldr p { color: var(--ink-2); } }
+    @media (max-width: 900px) { .tldr { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .tldr { grid-template-columns: 1fr; } }
+
+    .quote { margin-top: 32px; padding: 28px 32px; border-left: 4px solid var(--yellow); background: var(--surface); border-radius: 0 18px 18px 0; font-family: var(--serif); font-size: 28px; line-height: 1.25; }
+    .quote small { display: block; margin-top: 10px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+    .hmw { margin-top: 28px; padding: 26px 30px; border-radius: 18px; background: var(--yellow-soft); border: 1px solid color-mix(in srgb, var(--yellow) 50%, transparent); }
+    .hmw .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow-text); }
+    .hmw p { font-family: var(--serif); font-size: 26px; line-height: 1.3; margin-top: 8px; }
+
+    .note { margin-top: 16px; padding: 12px 16px; border: 1.5px dashed color-mix(in srgb, var(--yellow) 70%, var(--line)); border-radius: 12px; font-size: 14px; color: var(--muted); background: color-mix(in srgb, var(--yellow-soft) 45%, transparent); }
+    .note::before { content: "✎ Add: "; font-weight: 600; color: var(--yellow-text); }
+
+    /* process */
+    .process { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 28px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--line); gap: 1px; }
+    .process div { background: var(--surface); padding: 20px; }
+    .process b { font-family: var(--mono); font-size: 12px; color: var(--yellow-text); }
+    .process h3 { margin-top: 6px; }
+    .process p { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    @media (max-width: 900px) { .process { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .process { grid-template-columns: 1fr; } }
+
+    /* insights */
+    .insight { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .insight:last-child { border-bottom: 1px solid var(--line); }
+    .insight span { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--yellow-text); }
+    .insight p { color: var(--ink-2); font-size: 16px; margin-top: 4px; }
+
+    /* competitors table */
+    .table { width: 100%; margin-top: 24px; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 14px; }
+    .table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .table th { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+    .table tr:last-child td { border-bottom: 0; }
+    .table td:first-child { font-weight: 600; }
+    .table .y { color: var(--green); font-weight: 600; } .table .n { color: var(--muted); } .table .p { color: var(--yellow-text); }
+    .table-wrap { overflow-x: auto; }
+
+    /* persona */
+    .persona { display: grid; grid-template-columns: 220px 1fr; gap: 22px; }
+    .avatar { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-weight: 700; font-size: 20px; color: #15140f; background: var(--c); }
+    .persona .meta { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .persona .say { font-family: var(--serif); font-size: 20px; line-height: 1.3; margin-top: 12px; }
+    .persona h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+    .persona h4:first-child { margin-top: 0; }
+    .persona ul { padding-left: 18px; margin-top: 4px; }
+    @media (max-width: 640px) { .persona { grid-template-columns: 1fr; } }
+
+    /* journey map */
+    .journey { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow-x: auto; }
+    .jgrid { display: grid; grid-template-columns: 130px repeat(5, minmax(170px, 1fr)); min-width: 980px; }
+    .jgrid > div { padding: 14px 16px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+    .jgrid > div:nth-child(6n) { border-right: 0; }
+    .jgrid .rh { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+    .jgrid .stage { font-weight: 600; color: var(--ink); background: var(--surface-2); }
+    .jgrid .pain { color: var(--red); }
+    .jgrid .opp { color: var(--green); }
+    .jgrid .last > div, .jgrid > div.last { border-bottom: 0; }
+    .emo { grid-column: 2 / -1; padding: 0 !important; height: 90px; }
+    .emo svg { display: block; width: 100%; height: 100%; }
+
+    /* wireframe vs final */
+    .iter { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+    @media (max-width: 800px) { .iter { grid-template-columns: 1fr; } }
+    .iter figure { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .iter figcaption { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+    .iter figcaption b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+    .iter .bad b { color: var(--red); } .iter .good b { color: var(--green); }
+    .wf { border: 1.5px dashed var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 8px; background: repeating-linear-gradient(45deg, transparent 0 10px, color-mix(in srgb, var(--line) 35%, transparent) 10px 11px); }
+    .wf i { display: block; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--muted) 35%, transparent); width: var(--w, 100%); }
+    .wf .box { height: auto; padding: 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; color: var(--ink-2); font-style: normal; }
+    .wf .btnrow { display: flex; gap: 8px; }
+    .wf .btnrow i { height: 26px; border-radius: 6px; }
+
+    /* hi-fi mockups */
+    .stage { margin-top: 32px; padding: 26px; border-radius: 26px; border: 1px solid var(--line);
+      background: radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--yellow) 22%, transparent), transparent 70%), var(--surface-2); }
+    .win { border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; font-size: 13px; }
+    .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+    .chrome span { margin-left: 10px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app { display: grid; grid-template-columns: 160px 1fr 280px; min-height: 380px; }
+    .side { padding: 16px 12px; border-right: 1px solid var(--line); background: var(--surface-2); }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 16px; }
+    .logo { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--yellow); color: #15140f; font-size: 13px; font-weight: 700; }
+    .side ul { list-style: none; }
+    .side li { padding: 7px 10px; border-radius: 8px; color: var(--muted); }
+    .side li.on { background: var(--yellow-soft); color: var(--ink); font-weight: 500; }
+    .canvas { padding: 16px; min-width: 0; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--yellow-soft); }
+    .plan { display: block; width: 100%; margin-top: 12px; border-radius: 12px; border: 1px solid var(--line);
+      background-color: color-mix(in srgb, var(--blue) 5%, var(--surface));
+      background-image: linear-gradient(color-mix(in srgb, var(--blue) 10%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--blue) 10%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px; }
+    .plan .ld { fill: none; stroke: var(--yellow); stroke-width: 6; }
+    .plan .pt { stroke: var(--blue); stroke-width: 3; }
+    .plan .fl { fill: color-mix(in srgb, var(--red) 14%, transparent); stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; }
+    .plan .col { fill: var(--muted); }
+    .plan text { fill: var(--red); font: 600 14px var(--sans); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+    .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; background: var(--c); }
+    .ask { padding: 16px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: var(--ink-2); line-height: 1.5; }
+    .msg ul { padding-left: 16px; margin-top: 4px; }
+    .warn { background: var(--red-soft); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
+    .warn b { color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 500; background: var(--green-soft); color: var(--green); }
+    .acts { display: flex; gap: 8px; margin-top: auto; }
+    .acts span { flex: 1; text-align: center; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); }
+    .acts span.pri { background: var(--yellow); border-color: var(--yellow); color: #15140f; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr 250px; } .side { display: none; } }
+    @media (max-width: 640px) { .stage { padding: 12px; } .app { grid-template-columns: 1fr; } .ask { border-left: 0; border-top: 1px solid var(--line); } }
+
+    .po { display: grid; grid-template-columns: 2.2fr repeat(4, 1fr); align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+    .po:last-child { border-bottom: 0; }
+    .po span { color: var(--muted); } .po span b { display: block; color: var(--ink); }
+    .po.head span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+    .po i { justify-self: start; font-style: normal; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; }
+    .po .ok { background: var(--green-soft); color: var(--green); }
+    .po .bad { background: var(--red); color: #fff; }
+    .po .wait { border: 1px solid var(--line); color: var(--ink-2); }
+    .po .no { color: var(--muted); }
+    @media (max-width: 640px) { .po { grid-template-columns: 1fr 1fr; } .po span:first-child { grid-column: 1 / -1; } .po.head { display: none; } }
+
+    .phone-row { display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+    .phone { width: 270px; aspect-ratio: 390 / 760; border-radius: 40px; border: 9px solid #0b0b0d; background: var(--surface); padding: 22px 16px;
+      display: flex; flex-direction: column; gap: 12px; font-size: 13px; box-shadow: var(--shadow); }
+    .phone .hd { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .bub { padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: var(--surface-2); color: var(--ink-2); }
+    .bub.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: #15140f; color: #fff; }
+    .bub .lg { display: block; margin-top: 6px; padding: 5px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; color: var(--ink); }
+    .mic { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+    .mic span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-size: 26px; background: var(--yellow); box-shadow: 0 0 0 10px color-mix(in srgb, var(--yellow) 22%, transparent); }
+    .phone-notes { max-width: 400px; }
+
+    /* testing */
+    .test { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0; margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .test > div { padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+    .test .th { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+    .test > div:nth-last-child(-n+3) { border-bottom: 0; }
+    .test b { color: var(--ink); }
+    @media (max-width: 760px) { .test { grid-template-columns: 1fr; } .test .th { display: none; } .test > div:nth-child(3n+1) { background: var(--surface-2); font-weight: 600; } }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; max-width: 720px; }
+    .stats div { padding: 24px; border-radius: 18px; background: var(--ink); color: var(--paper); }
+    .stats strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1; color: var(--yellow); }
+    .stats span { display: block; margin-top: 8px; font-size: 14px; opacity: .8; }
+    @media (prefers-color-scheme: dark) { .stats div { background: var(--surface-2); color: var(--ink); } }
+
+    .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 24px; }
+    .swatches div { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .swatches i { display: block; height: 72px; background: var(--c); }
+    .swatches b { display: block; padding: 10px 12px 0; font-size: 13px; }
+    .swatches span { display: block; padding: 0 12px 10px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 760px) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+
+    footer { margin-top: 96px; padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="index.html">← Pranav · Portfolio</a>
+      <nav aria-label="Case study sections">
+        <a href="#problem">Problem</a><a href="#research">Research</a><a href="#define">Define</a><a href="#design">Design</a><a href="#testing">Testing</a><a href="#impact">Impact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap">
+        <p class="kicker">_UX Case Study · Merlin AI</p>
+        <h1>Making construction <em>coordination</em> visible</h1>
+        <p class="lede">How I used research, journey mapping and testing to design Merlin, an AI-native platform that connects estimating, procurement, site work and finance for the teams who build real buildings.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>UX / Product Designer</dd></div>
+          <div><dt>Company</dt><dd>Merlin AI (YC-backed)</dd></div>
+          <div><dt>Platform</dt><dd>Web app · iOS · Android</dd></div>
+          <div><dt>Tools</dt><dd>Figma · FigJam</dd></div>
+        </dl>
+
+        <div class="tldr">
+          <div><span class="tag">Problem</span><p>Construction teams lose time and margin to coordination: chasing suppliers, re-typing data between tools and finding problems too late.</p></div>
+          <div><span class="tag">Users</span><p>Project managers, procurement leads, finance controllers and site supervisors at manufacturers and contractors.</p></div>
+          <div><span class="tag">Solution</span><p>One connected platform organised around the project lifecycle, with AI that shows its work and always asks before acting.</p></div>
+          <div><span class="tag">My role</span><p>Research, journey mapping, IA, wireframes, AI interaction patterns, hi-fi UI and usability testing.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEXT -->
+    <section>
+      <div class="wrap read">
+        <span class="label"><b>00</b> Context</span>
+        <h2>About Merlin</h2>
+        <p>Merlin describes itself as the execution platform for the built world. A building is delivered by dozens of organisations: manufacturers, contractors, subcontractors, suppliers, consultants and developers. Merlin connects their materials, labour, information, decisions and money in one system, and uses AI agents to take on the repetitive coordination work in between.</p>
+        <p>It serves three kinds of business: <strong>manufacturers</strong> running make-to-order production (like modular and prefab), <strong>contractors</strong> juggling many jobs, and <strong>developers &amp; project teams</strong> connecting everyone needed to deliver real estate.</p>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+      <div class="wrap read">
+        <span class="label"><b>01</b> The problem</span>
+        <h2>Projects don't fail on site. They fail in the handoffs.</h2>
+        <p>A single purchase order can pass through a spreadsheet, an email thread, a supplier portal and an accounting tool before anyone gets paid. Each handoff is a chance for information to go missing: a drawing revision, a late delivery, an invoice that doesn't match. Teams usually find out weeks later, when the margin is already gone.</p>
+        <div class="quote">“Construction doesn't fail from lack of effort. It fails from lack of coordination.”<small>The belief Merlin was founded on</small></div>
+        <div class="hmw">
+          <span class="tag">How might we</span>
+          <p>…give construction teams one live view of every project, and let AI handle the coordination work, while keeping people in control of every decision that costs money?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section>
+      <div class="wrap">
+        <span class="label"><b>02</b> Process</span>
+        <h2>How I approached it</h2>
+        <div class="process">
+          <div><b>01 · Discover</b><h3>Research</h3><p>Stakeholder interviews, contextual inquiry, workflow and spreadsheet audit, competitor analysis</p></div>
+          <div><b>02 · Define</b><h3>Synthesise</h3><p>Affinity mapping, personas, as-is journey map, problem statements, design principles</p></div>
+          <div><b>03 · Ideate</b><h3>Structure</h3><p>Information architecture, user flows, sketches and low-fi wireframes</p></div>
+          <div><b>04 · Design</b><h3>Build</h3><p>AI interaction patterns, hi-fi UI, component library, prototypes</p></div>
+          <div><b>05 · Test</b><h3>Validate</h3><p>Usability tests with customers, iterate with engineering, measure</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="wrap read">
+        <span class="label"><b>03</b> Discover</span>
+        <h2>Learning how a building actually gets built</h2>
+        <p>Construction is a deep domain with its own language: RFQs, submittals, cost codes, 3-way match, retention. Before drawing anything, I needed to understand how work really moves between people, and where it gets stuck.</p>
+      </div>
+      <div class="wrap">
+        <div class="grid g4">
+          <div class="card"><span class="tag">Method</span><h3>🎙 Stakeholder interviews</h3><p>With the founding team and operators who've run factory floors, to learn the domain and business goals.</p></div>
+          <div class="card"><span class="tag">Method</span><h3>👀 Contextual inquiry</h3><p>Watching project, procurement and finance teams do real tasks in their current tools.</p></div>
+          <div class="card"><span class="tag">Method</span><h3>📊 Workflow audit</h3><p>Reviewing the spreadsheets, email chains and forms customers use to track orders, budgets and progress.</p></div>
+          <div class="card"><span class="tag">Method</span><h3>🔍 Competitor analysis</h3><p>Comparing construction management, ERP and accounting tools that teams stitch together today.</p></div>
+        </div>
+        <p class="note">the number of interviews and sessions you ran, and who took part (roles and company types).</p>
+      </div>
+
+      <div class="wrap read" style="margin-top:56px">
+        <h3 style="font-size:22px">Competitive landscape</h3>
+        <p class="muted" style="margin-top:6px;font-size:15px">Teams don't use one tool. They use four or five, and the gaps between them are where coordination breaks.</p>
+      </div>
+      <div class="wrap table-wrap">
+        <table class="table">
+          <thead><tr><th>Tool type</th><th>Field / project</th><th>Procurement</th><th>Finance</th><th>AI agents</th><th>One shared record</th></tr></thead>
+          <tbody>
+            <tr><td>Project management suites</td><td class="y">Strong</td><td class="p">Partial</td><td class="p">Partial</td><td class="n">Limited</td><td class="n">No</td></tr>
+            <tr><td>Construction ERPs</td><td class="p">Partial</td><td class="y">Strong</td><td class="y">Strong</td><td class="n">Limited</td><td class="p">Partial</td></tr>
+            <tr><td>Accounting software</td><td class="n">None</td><td class="p">Partial</td><td class="y">Strong</td><td class="n">None</td><td class="n">No</td></tr>
+            <tr><td>Spreadsheets + email</td><td class="p">Flexible</td><td class="p">Flexible</td><td class="p">Flexible</td><td class="n">None</td><td class="n">No</td></tr>
+            <tr><td><strong>Merlin</strong></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Built in</td><td class="y">Yes</td></tr>
+          </tbody>
+        </table>
+        <p class="note">name the specific competitors you studied (for example Procore, Buildertrend, Autodesk Build) and adjust the ratings to match your own analysis.</p>
+      </div>
+
+      <div class="wrap read" style="margin-top:56px">
+        <h3 style="font-size:22px">Key insights</h3>
+        <div style="margin-top:16px">
+          <div class="insight"><span>1</span><div><h3>The work is chasing, not building.</h3><p>Much of a project manager's or procurement lead's day goes on follow-ups: asking suppliers for dates, checking whether something arrived, finding the latest drawing.</p></div></div>
+          <div class="insight"><span>2</span><div><h3>The same data is typed three times.</h3><p>A purchase order is entered in a spreadsheet, again in the accounting tool, and again on an invoice check. Every copy can drift.</p></div></div>
+          <div class="insight"><span>3</span><div><h3>Profit is known too late.</h3><p>Most teams only learn whether a job made money after month-end close, long after they could have acted.</p></div></div>
+          <div class="insight"><span>4</span><div><h3>People won't trust a black box.</h3><p>Estimators and finance teams liked the idea of AI help, but wouldn't send a number they couldn't trace back to a drawing or document.</p></div></div>
+          <div class="insight"><span>5</span><div><h3>The site doesn't do forms.</h3><p>Supervisors have the freshest information but no time or clean hands for typing. Updates arrive late, by phone call or photo.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEFINE -->
+    <section id="define">
+      <div class="wrap read">
+        <span class="label"><b>04</b> Define</span>
+        <h2>Who we're designing for</h2>
+        <p>I turned the research into three personas. They represent the roles a project passes through on its way from order to payment.</p>
+      </div>
+      <div class="wrap">
+        <div class="grid g3">
+          <div class="card persona" style="grid-template-columns:1fr">
+            <div><div class="avatar" style="--c:#f5c400">RK</div><h3 style="margin-top:12px">Rohan, Project Manager</h3><p class="meta">Contractor · runs 6 jobs at once</p><p class="say">“I spend my day finding out what's blocked, not fixing it.”</p></div>
+            <div><h4>Goals</h4><ul><li>Spot delays before they hit the schedule</li><li>Know who can unblock each task</li></ul><h4>Pain points</h4><ul><li>Status scattered across email, calls and sheets</li><li>Learns about problems too late</li></ul></div>
+          </div>
+          <div class="card persona" style="grid-template-columns:1fr">
+            <div><div class="avatar" style="--c:#8fb5ff">AS</div><h3 style="margin-top:12px">Anita, Procurement Lead</h3><p class="meta">Modular manufacturer · 200+ open POs</p><p class="say">“Half my job is asking ‘where is it?’”</p></div>
+            <div><h4>Goals</h4><ul><li>Materials on site before the crew</li><li>Fewer supplier follow-ups</li></ul><h4>Pain points</h4><ul><li>No single view of order status</li><li>Late changes ripple into the schedule</li></ul></div>
+          </div>
+          <div class="card persona" style="grid-template-columns:1fr">
+            <div><div class="avatar" style="--c:#7fd6a5">DM</div><h3 style="margin-top:12px">David, Finance Controller</h3><p class="meta">Closes the books monthly</p><p class="say">“By the time I know a job lost money, it's too late.”</p></div>
+            <div><h4>Goals</h4><ul><li>Match every invoice to an order fast</li><li>See profit per project in real time</li></ul><h4>Pain points</h4><ul><li>Manual 3-way matching</li><li>Weeks-long month-end close</li></ul></div>
+          </div>
+        </div>
+        <p class="note">replace with personas from your own research if you made them, or keep these as proto-personas and say so.</p>
+      </div>
+
+      <div class="wrap read" style="margin-top:64px">
+        <h2>As-is journey: one purchase order</h2>
+        <p>Following a single order from request to payment showed exactly where time and trust were lost. The dips in the line are the moments people told us were most frustrating.</p>
+      </div>
+      <div class="wrap">
+        <div class="journey" tabindex="0" aria-label="Journey map of one purchase order, scroll sideways on small screens">
+          <div class="jgrid">
+            <div class="rh">Stage</div><div class="stage">1 · Need materials</div><div class="stage">2 · Raise the PO</div><div class="stage">3 · Chase delivery</div><div class="stage">4 · Receive on site</div><div class="stage">5 · Match &amp; pay</div>
+            <div class="rh">Who</div><div>Project manager</div><div>Procurement lead</div><div>Procurement lead</div><div>Site supervisor</div><div>Finance controller</div>
+            <div class="rh">Doing</div><div>Reads drawings, works out quantities by hand</div><div>Gets quotes by email, types PO into a spreadsheet</div><div>Calls and emails suppliers for dates</div><div>Checks the delivery, texts a photo</div><div>Matches invoice, PO and delivery note by hand</div>
+            <div class="rh">Pain</div><div class="pain">Missed or wrong quantities</div><div class="pain">Same data typed twice</div><div class="pain">No shared status; constant follow-ups</div><div class="pain">Updates lost in chats</div><div class="pain">Variances found weeks later</div>
+            <div class="rh">Opportunity</div><div class="opp">AI takeoff from drawings</div><div class="opp">PO created from the estimate</div><div class="opp">Agents follow up automatically</div><div class="opp">Voice update closes "Received"</div><div class="opp">Auto 3-way match; flag only variances</div>
+            <div class="rh last">Feeling</div>
+            <div class="emo last">
+              <svg viewBox="0 0 850 90" preserveAspectRatio="none" aria-label="Emotion curve: starts neutral, dips at chasing delivery, lowest at matching and paying">
+                <path d="M85 40 L255 50 L425 74 L595 55 L765 80" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <g fill="var(--surface)" stroke="var(--red)" stroke-width="3"><circle cx="85" cy="40" r="6"/><circle cx="255" cy="50" r="6"/><circle cx="425" cy="74" r="6"/><circle cx="595" cy="55" r="6"/><circle cx="765" cy="80" r="6"/></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap read" style="margin-top:64px">
+        <h2>Design principles</h2>
+        <p>Five principles came out of the research. We used them to settle debates and review every design.</p>
+      </div>
+      <div class="wrap">
+        <div class="grid g3">
+          <div class="card"><h3>🧭 Organise by lifecycle</h3><p>Follow the project from enquiry to handover, not the org chart.</p></div>
+          <div class="card"><h3>🔍 AI shows its work</h3><p>Every AI result links back to its source drawing, document or order.</p></div>
+          <div class="card"><h3>✋ AI proposes, people approve</h3><p>Anything that costs money or leaves the company waits for a human yes.</p></div>
+          <div class="card"><h3>🚦 Exceptions over everything</h3><p>Quiet when on track; loud only when a decision is needed.</p></div>
+          <div class="card"><h3>✍️ Enter once, use everywhere</h3><p>One shared record for every PO, cost and update across modules.</p></div>
+          <div class="card"><h3>🧤 Built for the site</h3><p>Big targets and voice input for people who work with their hands.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEATE -->
+    <section>
+      <div class="wrap read">
+        <span class="label"><b>05</b> Ideate</span>
+        <h2>Structure: one lifecycle, three pillars</h2>
+        <p>Mapping real work with the team showed that people think about work in project stages, not in software modules. So the information architecture follows twelve lifecycle stages grouped into three pillars, all sharing the same project data.</p>
+      </div>
+      <div class="wrap">
+        <div class="grid g3">
+          <div class="card"><span class="tag">Design &amp; Sales</span><h3>Enquiry → Costing → Proposal → Contract</h3><p>Lead tracking, estimating &amp; takeoffs, bid leveling, proposals, change orders</p></div>
+          <div class="card"><span class="tag">Operations</span><h3>Plan → Resource → Produce → Deliver → Install</h3><p>Scheduling, POs &amp; RFQs, materials &amp; inventory, crew dispatch, site reports</p></div>
+          <div class="card"><span class="tag">Finance</span><h3>Handover → Service → Report</h3><p>3-way match, progress billing, retention, job costing, budget vs actual, cash flow</p></div>
+        </div>
+      </div>
+
+      <div class="wrap read" style="margin-top:64px">
+        <h2>Iteration: earning trust in AI</h2>
+        <p>The first version of "Ask Merlin" did what we thought people wanted: it read a drawing and updated the budget automatically. In testing, estimators kept stopping to ask <em>“where did that number come from?”</em> We redesigned it around evidence and consent.</p>
+      </div>
+      <div class="wrap">
+        <div class="iter">
+          <figure class="bad">
+            <div class="wf" aria-label="Wireframe of version 1: a single result card that says the budget was updated, with no link to the drawing">
+              <i style="--w:40%"></i>
+              <span class="box"><strong>✦ Budget updated</strong><br />New total: $412,800</span>
+              <i style="--w:85%"></i><i style="--w:60%"></i>
+              <div class="btnrow"><i style="--w:30%"></i></div>
+            </div>
+            <figcaption><b>✕ Version 1 · Auto-apply</b>Merlin changed the budget silently. Fast, but users couldn't check it, so they redid the work by hand.</figcaption>
+          </figure>
+          <figure class="good">
+            <div class="wf" aria-label="Wireframe of version 2: plan with highlighted conditions, a list of what was detected, a flagged mismatch, and Review and Send buttons">
+              <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px">
+                <span class="box" style="height:96px;background:color-mix(in srgb,var(--blue) 8%,var(--surface))">Plan with highlights</span>
+                <div style="display:grid;gap:6px"><span class="box">10 conditions ▾</span><span class="box" style="color:var(--red)">⚠ Mismatch 340 ft²</span></div>
+              </div>
+              <div class="btnrow"><i style="--w:50%"></i><i style="--w:50%;background:var(--yellow)"></i></div>
+            </div>
+            <figcaption><b>✓ Version 2 · Show, flag, ask</b>Detections are drawn on the plan, mismatches are flagged, and Merlin asks before sending anything.</figcaption>
+          </figure>
+        </div>
+        <p class="note">your real sketches or low-fi wireframes from Figma or FigJam, if you can share them.</p>
+      </div>
+    </section>
+
+    <!-- DESIGN -->
+    <section id="design">
+      <div class="wrap read">
+        <span class="label"><b>06</b> Design</span>
+        <h2>Final designs</h2>
+        <p><strong>Ask Merlin · AI takeoff.</strong> Merlin scans a drawing sheet, highlights each condition on the plan, explains what it found, and flags where the drawing and estimate disagree. It updates the budget and drafts the proposal, but sending it to the builder is always the user's call.</p>
+      </div>
+      <div class="wrap">
+        <div class="stage">
+          <div class="win" role="img" aria-label="Merlin web app: a floor plan with detected walls and columns, and an Ask Merlin panel reporting 10 conditions, a 340 square foot size mismatch, an updated budget and a drafted proposal">
+            <div class="chrome"><i></i><i></i><i></i><span>app.merlinai.co / projects / riverside-residences / takeoff</span></div>
+            <div class="app">
+              <aside class="side">
+                <div class="brand"><span class="logo">M</span>Merlin</div>
+                <ul><li>Projects</li><li>Estimating</li><li class="on">Takeoff</li><li>Procurement</li><li>Inventory</li><li>Live P&amp;L</li><li>Agents</li></ul>
+              </aside>
+              <div class="canvas">
+                <div class="row"><b>Sheet A-201 · Level 2 plan</b><span class="pill">10 conditions</span></div>
+                <svg class="plan" viewBox="0 0 400 260" aria-hidden="true">
+                  <rect x="20" y="20" width="360" height="220" class="ld"/><line x1="200" y1="20" x2="200" y2="240" class="ld"/>
+                  <line x1="20" y1="130" x2="130" y2="130" class="pt"/><line x1="130" y1="130" x2="130" y2="240" class="pt"/>
+                  <line x1="270" y1="20" x2="270" y2="110" class="pt"/><line x1="270" y1="110" x2="380" y2="110" class="pt"/><line x1="200" y1="175" x2="300" y2="175" class="pt"/>
+                  <rect x="210" y="120" width="160" height="110" class="fl"/>
+                  <g class="col"><circle cx="20" cy="20" r="5"/><circle cx="200" cy="20" r="5"/><circle cx="380" cy="20" r="5"/><circle cx="20" cy="240" r="5"/><circle cx="200" cy="240" r="5"/><circle cx="380" cy="240" r="5"/><circle cx="200" cy="130" r="5"/></g>
+                  <text x="290" y="200">340 ft²?</text>
+                </svg>
+                <div class="legend"><span style="--c:var(--yellow)">Load-bearing</span><span style="--c:var(--blue)">Non-load-bearing</span><span style="--c:var(--muted)">Columns</span><span style="--c:var(--red)">Mismatch</span></div>
+              </div>
+              <div class="ask">
+                <b>✦ Ask Merlin</b>
+                <div class="msg">Scanned <b>A-201</b>. Detected <b>10 conditions</b>:<ul><li>7 columns</li><li>Load-bearing walls · 184 LF</li><li>Non-load-bearing walls · 236 LF</li></ul></div>
+                <div class="msg warn"><b>Size mismatch · 340 ft²</b><br />Unit 2B on the drawing doesn't match the scope in the estimate.</div>
+                <div class="chips"><span>✓ Budget updated</span><span>✓ Proposal drafted</span></div>
+                <div class="msg">Shall I send the updated budget to the builder?</div>
+                <div class="acts"><span>Review first</span><span class="pri">Send</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap read" style="margin-top:56px">
+        <p><strong>Procure-to-pay.</strong> Each order is one row with a plain status line: raised → received → 3-way match → paid. The Finance Agent matches invoices to orders and delivery notes, so finance only looks at the rows that don't match.</p>
+      </div>
+      <div class="wrap">
+        <div class="win" style="margin-top:24px" role="img" aria-label="Purchase order list with four orders; one is flagged with a variance of 1,240 dollars">
+          <div class="row" style="padding:14px 18px;border-bottom:1px solid var(--line)"><b>Purchase orders</b><span class="muted" style="font-size:12px">Riverside Residences · 4 open</span></div>
+          <div class="po head"><span>Order</span><span>Raised</span><span>Received</span><span>3-way match</span><span>Paid</span></div>
+          <div class="po"><span><b>PO-1042</b>Glulam beams · Northline Timber</span><i class="ok">✓</i><i class="ok">✓</i><i class="ok">✓</i><i class="ok">✓</i></div>
+          <div class="po"><span><b>PO-1047</b>Steel connectors · Apex Fixings</span><i class="ok">✓</i><i class="ok">✓</i><i class="bad">Variance $1,240</i><i class="no">–</i></div>
+          <div class="po"><span><b>PO-1051</b>Drywall 5/8" · BuildSource</span><i class="ok">✓</i><i class="ok">✓</i><i class="ok">✓</i><i class="wait">Scheduled</i></div>
+          <div class="po"><span><b>PO-1053</b>Windows, Level 2 · ClearView</span><i class="ok">✓</i><i class="wait">Due Thu</i><i class="no">–</i><i class="no">–</i></div>
+        </div>
+      </div>
+
+      <div class="wrap read" style="margin-top:56px">
+        <p><strong>Voice site updates.</strong> On mobile, a supervisor holds one big button and talks. Merlin reads back what it understood as clear tags before saving, and a spoken delivery closes the "Received" step for procurement and finance.</p>
+      </div>
+      <div class="wrap">
+        <div class="phone-row">
+          <div class="phone" role="img" aria-label="Mobile voice update: framing on Level 2 is 60 percent done and 40 sheets of drywall were delivered; Merlin logs both">
+            <div class="hd"><b>Riverside Residences</b><span class="muted">Level 2</span></div>
+            <div class="bub me">“Level 2 framing's about 60% done. 40 sheets of drywall came in this morning.”</div>
+            <div class="bub">Got it. Logged:<span class="lg">▲ Framing, L2 · 60%</span><span class="lg">📦 PO-1051 · 40 sheets received</span></div>
+            <div class="mic"><span>🎙</span>Hold to talk</div>
+          </div>
+          <div class="phone-notes">
+            <h3>Designed for gloves and noise</h3>
+            <ul class="clean">
+              <li><strong>One thumb-sized target</strong> you can press with gloves on.</li>
+              <li><strong>Read back before saving</strong>, so a misheard word never becomes bad data.</li>
+              <li><strong>Connected to the rest</strong>: one sentence updates progress, procurement and finance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap read" style="margin-top:64px">
+        <h2>Visual language</h2>
+        <p>Merlin's world is drawings, sites and spreadsheets, so the UI borrows from blueprints: warm paper neutrals, thin lines and tabular numbers. A single bright yellow marks where AI did work or a decision is needed.</p>
+      </div>
+      <div class="wrap">
+        <div class="swatches">
+          <div><i style="--c:#f5c400"></i><b>Merlin yellow</b><span>AI · primary action</span></div>
+          <div><i style="--c:#15140f"></i><b>Ink</b><span>Text</span></div>
+          <div><i style="--c:#f6f4ee"></i><b>Paper</b><span>Background</span></div>
+          <div><i style="--c:#3d7bf0"></i><b>Blueprint</b><span>Drawings · links</span></div>
+          <div><i style="--c:#23915c"></i><b>Matched</b><span>Done · in stock</span></div>
+          <div><i style="--c:#d9472f"></i><b>Variance</b><span>Needs attention</span></div>
+        </div>
+        <p class="note">the exact colour, type and component specs from Merlin's Figma library.</p>
+      </div>
+    </section>
+
+    <!-- TESTING -->
+    <section id="testing">
+      <div class="wrap read">
+        <span class="label"><b>07</b> Test</span>
+        <h2>Usability testing</h2>
+        <p>We tested prototypes with customers doing real tasks, in short cycles alongside engineering. Each round changed the design.</p>
+      </div>
+      <div class="wrap">
+        <div class="test">
+          <div class="th">Task</div><div class="th">What we saw</div><div class="th">What we changed</div>
+          <div><b>Check an AI takeoff and send the budget</b></div><div>Users didn't trust totals they couldn't trace.</div><div>Highlights on the plan, a list of detections and an explicit "Send" step.</div>
+          <div><b>Find which orders need attention</b></div><div>Green ticks everywhere hid the one problem row.</div><div>Matched states made quieter; variances became the only solid colour.</div>
+          <div><b>Set up a reminder agent</b></div><div>"Triggers" and "actions" confused non-technical users.</div><div>Plain-English prompt in, numbered readable steps out, plus a test run.</div>
+          <div><b>Log a site update on mobile</b></div><div>Typing on site was slow and often skipped.</div><div>Hold-to-talk with read-back tags before saving.</div>
+        </div>
+        <p class="note">your real test details: number of participants, task success rates or time on task, and a short user quote.</p>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact">
+      <div class="wrap read">
+        <span class="label"><b>08</b> Impact</span>
+        <h2>Results</h2>
+        <p>Merlin's published customer story with <strong>Mandeville Modular</strong>, a modular builder, shows what connected workflows make possible:</p>
+      </div>
+      <div class="wrap">
+        <div class="stats">
+          <div><strong>18 → 1</strong><span>days to close the monthly books</span></div>
+          <div><strong>94%</strong><span>of manual tracking automated</span></div>
+        </div>
+        <p class="note" style="max-width:720px">your own measurable results, for example adoption of a feature you designed, time saved on a task, fewer support tickets, or customer feedback.</p>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section>
+      <div class="wrap read">
+        <span class="label"><b>09</b> Reflection</span>
+        <h2>What I learned</h2>
+        <ul class="clean">
+          <li><strong>Learn the language first.</strong> In a domain this deep, sitting with people who'd run a factory floor taught me more than any competitor teardown.</li>
+          <li><strong>Trust is the real AI feature.</strong> Users accepted automation once they could see why it made each decision and could step in at any point.</li>
+          <li><strong>Design the system, not just the screen.</strong> One purchase order touches four modules. Getting that shared record right mattered more than any single layout.</li>
+          <li><strong>Test early, even when it's messy.</strong> Version 1 of Ask Merlin looked finished, and was wrong. Testing it early saved weeks.</li>
+        </ul>
+        <p class="note">a personal note: the hardest decision you made, something you'd do differently, and what's next for Merlin.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>Pranav · UX / Product Designer</span><a href="index.html">← Back to portfolio</a></div>
+  </footer>
+</body>
+</html>
