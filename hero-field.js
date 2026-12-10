@@ -1,17 +1,18 @@
-// Hero light field: a slow, flowing purple haze behind the home hero, with a
-// soft glow that follows the pointer. Drawn with WebGL; colours come from the
-// site's palette and switch with the light / dark theme. If WebGL is missing
-// the CSS glow (.hero-glow) stays as the fallback.
+// Light field: a slow, flowing purple haze with a soft glow that follows the
+// pointer. Drawn with WebGL; colours come from the site's palette.
+// window.lightField(host, { className, theme }) adds the canvas to `host`;
+// theme "auto" follows the light / dark switch, "dark" stays dark.
+// Used behind the home hero (here) and behind the intro loader (intro.js).
+// Returns a stop() function, or null when WebGL is missing (the CSS glow stays).
 (() => {
-  const hero = document.querySelector(".hero");
-  if (!hero) return;
+window.lightField = (host, opts = {}) => {
+  const theme = opts.theme || "auto";
   const cv = document.createElement("canvas");
-  cv.className = "hero-field";
+  cv.className = opts.className || "hero-field";
   cv.setAttribute("aria-hidden", "true");
   const gl = cv.getContext("webgl", { premultipliedAlpha: false, antialias: false });
-  if (!gl) return;
-  hero.prepend(cv);
-  hero.classList.add("has-field");
+  if (!gl) return null;
+  host.prepend(cv);
 
   // Palette per theme: base, deep haze, bright haze, pointer glow, glow strength
   const PALETTES = {
@@ -47,7 +48,7 @@
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
   gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); hero.classList.remove("has-field"); return; }
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return null; }
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -58,13 +59,13 @@
   const u = { r: U("r"), t: U("t"), m: U("m"), bg: U("cBg"), deep: U("cDeep"), mid: U("cMid"), glow: U("cGlow"), k: U("k"), vig: U("vig") };
 
   const setPalette = () => {
-    const p = PALETTES[document.documentElement.dataset.theme === "dark" ? "dark" : "light"];
+    const p = PALETTES[theme === "dark" || (theme === "auto" && document.documentElement.dataset.theme === "dark") ? "dark" : "light"];
     gl.uniform3fv(u.bg, rgb(p.bg)); gl.uniform3fv(u.deep, rgb(p.deep));
     gl.uniform3fv(u.mid, rgb(p.mid)); gl.uniform3fv(u.glow, rgb(p.glow));
     gl.uniform1f(u.k, p.k); gl.uniform1f(u.vig, p.vig);
   };
   setPalette();
-  new MutationObserver(setPalette).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (theme === "auto") new MutationObserver(setPalette).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let mx = 0.65, my = 0.6, smx = mx, smy = my, visible = true;
@@ -83,7 +84,9 @@
   addEventListener("resize", size);
 
   const t0 = performance.now();
+  let stopped = false;
   const draw = (now) => {
+    if (stopped || !cv.isConnected) return;
     if (visible) {
       smx += (mx - smx) * 0.05; smy += (my - smy) * 0.05;
       gl.uniform2f(u.r, cv.width, cv.height);
@@ -94,4 +97,9 @@
     if (!reduce) requestAnimationFrame(draw);
   };
   requestAnimationFrame(draw);
+  return () => { stopped = true; };
+};
+
+const hero = document.querySelector(".hero");
+if (hero && window.lightField(hero, { className: "hero-field", theme: "auto" })) hero.classList.add("has-field");
 })();
