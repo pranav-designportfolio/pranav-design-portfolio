@@ -21,9 +21,9 @@
   --tint: 10%;
   --glow: .16;
 
-  --serif: "Lora", Georgia, serif;
-  --sans: "Poppins", system-ui, -apple-system, sans-serif;
-  --hand: "Caveat", cursive;
+  --serif: "Inter", system-ui, -apple-system, sans-serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --hand: "Inter", system-ui, -apple-system, sans-serif;
   --radius: 24px;
   color-scheme: light;
 }
@@ -807,3 +807,13 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 40
 @media (max-width: 640px) {
   .intro-left, .intro-right { top: auto; bottom: max(28px, env(safe-area-inset-bottom, 0px)); transform: none; font-size: 12px; }
 }
+
+/* ---------- Inter everywhere: tune sizes that were set for the old display/handwriting faces ---------- */
+h1, h2, .big { letter-spacing: -0.025em; }
+h1 { font-weight: 600; }
+h2 { font-weight: 600; }
+.wall-hint, .aside, .scroll-hint { font-size: 14px; }
+.affirm-title { font-size: 17px; }
+.w-note { font-size: 14px; line-height: 1.45; }
+.sign-board { font-size: 16px; font-weight: 600; }
+.intro-word { letter-spacing: -0.06em; }
