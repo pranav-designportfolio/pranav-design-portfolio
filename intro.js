@@ -1,211 +1,139 @@
-// Intro loader: "pranav." rises from the bottom and shrinks to the centre.
-// Web screens travel up through a symmetric stack: they enter from the bottom,
-// grow as they move up to the centre (the biggest, front screen), shrink again
-// as they carry on up, and leave at the top one by one. Then the wordmark
-// erases and the page slides in. Plays once per browser session on the home page.
-// Built by JS, so the site still works without it.
+// Intro loader:
+//   1. A big counter runs from 0 to 100 while a thin accent bar fills along the bottom.
+//   2. The counter lifts away and the hero heading types in, letter by letter.
+//   3. The letters drop away again and the whole panel slides up to reveal the site.
+// Always dark in the site's purple palette, with a soft glow, moving film grain and Inter.
+// The heading is read from the home page's hero <h1>, so it always matches.
+// Plays once per browser session on the home page. Built by JS, so the site
+// still works without it. Press Escape to skip.
 (() => {
-  // ───────────────────────────────────────────────────────────────
-  // YOUR SCREENS — add, remove or reorder lines here.
-  // Web (desktop) screens only. The first item is the front card.
-  // ───────────────────────────────────────────────────────────────
-  const SCREENS = [
-    { src: "images/project42-cover.jpg?v=3" },
-    { src: "images/sub-cover.jpg" },
-    { src: "images/p42-write-2.jpg" },
-    { src: "images/sub-product.jpg" },
-    { src: "images/p42-reviews-filter.jpg" },
-    { src: "images/sub-cart.jpg" },
-    { src: "images/p42-brainfood.jpg" },
-    { src: "images/sub-checkout.jpg" },
-    { src: "images/p42-project.jpg" },
-  ];
+  const LABEL = "Pranav Kaushik — UI/UX Portfolio " + new Date().getFullYear();
+  const COUNT_MS = 1100;     // 0 → 100
+  const COUNT_OUT_MS = 450;  // counter lifts away
+  const LETTER_MS = 650;     // each letter's rise
+  const LETTER_GAP = 22;     // delay between letters coming in
+  const HOLD_MS = 900;       // heading stays fully on screen
+  const OUT_MS = 450;        // each letter's exit
+  const OUT_GAP = 8;         // delay between letters going out
+  const SLIDE_MS = 900;      // panel slides up
 
-  const WORD = "pranav";
-  const TAGLINE = "UI/UX designer.<br>Research-led product design.";
-  const PLACE = "India";
-  const TIME_ZONE = "Asia/Kolkata"; // clock on the right
-  const TIME_LABEL = "IST";
-
-  // DURATION: total length in seconds, from the first frame to the site
-  // being fully revealed. Every step is stretched or squeezed to fit.
-  const DURATION = 9;
-
-  // ───────────────────────────────────────────────────────────────
   const KEY = "pranav-intro-seen";
   const seen = (() => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return false; } })();
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { sessionStorage.setItem(KEY, "1"); } catch {}
 
-  // The timeline below adds up to NATURAL ms at normal pace; scale it to DURATION.
-  const nCards = SCREENS.length, nLetters = WORD.length + 1;
-  const SIDE = 3;               // screens visible above AND below the front screen
-  const GAP = 420, MOVE = 620;  // time between steps, and how long each step glides
-  const STEPS = nCards + 2 * SIDE + 1; // until the last screen has left at the top
-  const NATURAL = 2050 + (STEPS - 1) * GAP + MOVE + nLetters * 45 + 380 + 850;
-  const SPEED = NATURAL / (DURATION * 1000);
-  const ms = (t) => t / SPEED; // every duration and delay goes through this
+  const el = document.createElement("div");
+  el.className = "intro";
+  el.setAttribute("aria-hidden", "true");
+  el.innerHTML =
+    '<div class="intro-grain"></div><div class="intro-count"><span class="intro-num">0</span></div>' +
+    '<div class="intro-head"></div><p class="intro-label"></p><div class="intro-bar"></div>';
+  el.querySelector(".intro-label").textContent = LABEL;
+
+  // Heading: one block per line (split on <br>), words kept whole, every letter
+  // in its own mask so it can rise into view.
+  const head = el.querySelector(".intro-head");
+  const h1 = document.querySelector(".hero h1");
+  const lines = (h1 ? h1.innerHTML : "").split(/<br\s*\/?>/i)
+    .map((l) => { const d = document.createElement("div"); d.innerHTML = l; return d.textContent.trim(); })
+    .filter(Boolean);
+  const letters = [];
+  lines.forEach((line) => {
+    const lineEl = document.createElement("span");
+    lineEl.className = "intro-line";
+    line.split(/\s+/).forEach((word, wi) => {
+      if (wi) lineEl.append(" ");
+      const w = document.createElement("span");
+      w.className = "intro-wordbox";
+      for (const ch of word) {
+        const mask = document.createElement("span");
+        mask.className = "intro-ch";
+        const inner = document.createElement("span");
+        inner.textContent = ch;
+        mask.append(inner);
+        w.append(mask);
+        letters.push(inner);
+      }
+      lineEl.append(w);
+    });
+    head.append(lineEl);
+  });
+
+  document.body.prepend(el);
+  const num = el.querySelector(".intro-num");
+  const count = el.querySelector(".intro-count");
+  const bar = el.querySelector(".intro-bar");
+  // Film grain jitters a few times a second.
+  el.querySelector(".intro-grain").animate(
+    [{ transform: "translate(0,0)" }, { transform: "translate(-3%,2%)" }, { transform: "translate(2%,-3%)" },
+     { transform: "translate(-2%,-1%)" }, { transform: "translate(0,0)" }],
+    { duration: 600, iterations: Infinity, easing: "steps(4)" }
+  );
 
   const root = document.documentElement;
-  root.classList.add("is-loading");
+  const prevOverflow = root.style.overflow;
+  root.style.overflow = "hidden";
 
-  const intro = document.createElement("div");
-  intro.className = "intro";
-  intro.setAttribute("role", "status");
-  intro.setAttribute("aria-label", "Loading Pranav's portfolio");
-  intro.innerHTML = `
-    <p class="intro-left">${TAGLINE}</p>
-    <p class="intro-right"><span class="intro-time">--:--</span> ${TIME_LABEL}<br>${PLACE}</p>
-    <div class="intro-stage" aria-hidden="true"><div class="intro-deck"></div></div>
-    <div class="intro-word" aria-hidden="true">${[...WORD].map((c) => `<span class="intro-letter"><span>${c}</span></span>`).join("")}<span class="intro-letter"><span class="intro-dot">.</span></span></div>`;
-  document.body.prepend(intro);
-
-  // Live clock
-  const timeEl = intro.querySelector(".intro-time");
-  const tick = () => {
-    try {
-      timeEl.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: TIME_ZONE }).format(new Date());
-    } catch { timeEl.textContent = ""; }
-  };
-  tick();
-  const clock = setInterval(tick, 15000);
-
-  // Build the card deck (front card last in the DOM so it sits on top)
-  const deck = intro.querySelector(".intro-deck");
-  const vw = innerWidth, vh = innerHeight;
-  // Front card width: about 38% of the screen on desktop, 72% on phones.
-  // Every card is drawn at the front-card size and only scaled down, so the
-  // front card is always sharp.
-  const W = Math.min(vw < 640 ? vw * 0.72 : vw * 0.38, 600);
-  const cards = SCREENS.map((s, i) => {
-    const el = document.createElement("div");
-    el.className = "intro-card" + (s.phone ? " is-phone" : "");
-    el.style.setProperty("--w", W + "px");
-    el.style.setProperty("--h", W * 0.625 + "px");
-    const img = new Image();
-    img.src = s.src; img.alt = ""; img.decoding = "async";
-    el.appendChild(img);
-    return { el, img, i };
-  });
-  [...cards].reverse().forEach((c) => deck.appendChild(c.el));
-
-  // Position model: p = 0 is the front screen in the centre (biggest).
-  // p = -1, -2, -3 sit above it and p = 1, 2, 3 below it, each step a little
-  // smaller and tucked further behind, so the same number shows on both sides.
-  const n = cards.length;
-  const SHRINK = 0.07;        // each step away from the centre is 7% smaller
-  const PEEK = W * 0.055;     // and sits this much further up or down
-  const at = (p) => `translate(-50%, -50%) translateY(${p * PEEK}px) scale(${Math.max(1 - Math.abs(p) * SHRINK, 0.5)})`;
-  const below = (c) => `translate(-50%, -50%) translateY(${vh / 2 + c.el.offsetHeight}px) scale(${1 - SIDE * SHRINK})`;
-  const above = (c) => `translate(-50%, -50%) translateY(${-(vh / 2 + c.el.offsetHeight)}px) scale(${1 - SIDE * SHRINK})`;
-  // Move a card from wherever it is right now (even mid-animation) to a new spot
-  const move = (c, to, dur, easing) => {
-    const from = getComputedStyle(c.el).transform;
-    const anim = c.el.animate([{ transform: from, opacity: 1 }, { transform: to, opacity: 1 }],
-      { duration: dur, easing, fill: "forwards" });
-    c.el.getAnimations().forEach((a) => { if (a !== anim) a.cancel(); });
-    return anim;
-  };
-
-  const ease = "cubic-bezier(.16,1,.3,1)";
-  const word = intro.querySelector(".intro-word");
-  const letters = [...intro.querySelectorAll(".intro-letter > span")];
+  const EASE_OUT = "cubic-bezier(.16,1,.3,1)";
+  const EASE_IN = "cubic-bezier(.7,0,.84,0)";
   const timers = [];
-  const later = (fn, t) => timers.push(setTimeout(fn, t));
-  let done = false;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
-  // Phase 1 — big wordmark rises from the bottom of the screen
-  const wordH = word.getBoundingClientRect().height;
-  const startY = vh / 2 - wordH / 2 + wordH * 0.1;
-  const small = Math.max(0.09, 26 / parseFloat(getComputedStyle(word).fontSize));
-  word.style.transform = `translate(-50%, -50%) translateY(${startY}px)`;
-  letters.forEach((l, i) =>
-    l.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }],
-      { duration: ms(900), delay: ms(150 + i * 70), easing: ease, fill: "both" })
-  );
-  intro.querySelectorAll(".intro-left, .intro-right").forEach((el) =>
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms(600), delay: ms(300), fill: "both" })
-  );
-
-  // Phase 2 — wordmark shrinks into the centre
-  later(() => {
-    word.animate(
-      [{ transform: `translate(-50%, -50%) translateY(${startY}px) scale(1)` },
-       { transform: `translate(-50%, -50%) translateY(0) scale(${small})` }],
-      { duration: ms(900), easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
-    );
-  }, ms(1300));
-
-  const ready = Promise.race([
-    Promise.all(cards.map((c) => c.img.decode().catch(() => {}))),
-    new Promise((r) => setTimeout(r, 1800)),
-  ]);
-
-  later(() => ready.then(() => {
-    if (done) return;
-
-    // Phase 3 — the conveyor. Each step, every screen moves up one position:
-    // a new screen enters at the bottom, screens grow on the way to the centre
-    // and shrink after it, and the top one leaves the screen.
-    const gap = ms(GAP), dur = ms(MOVE);
-    const glide = "cubic-bezier(.45,0,.2,1)";
-    const queue = [...cards];            // SCREENS order: the first item enters first
-    const live = [];                     // { c, p } for screens currently on stage
-    for (let step = 0; step < STEPS; step++) {
-      later(() => {
-        // shift everything up one position
-        for (let k = live.length - 1; k >= 0; k--) {
-          const item = live[k];
-          item.p -= 1;
-          if (item.p < -SIDE) {
-            item.c.el.style.zIndex = "0";
-            move(item.c, above(item.c), dur, "cubic-bezier(.55,0,.75,.2)");
-            live.splice(k, 1);
-          } else {
-            item.c.el.style.zIndex = String(20 - Math.abs(item.p));
-            move(item.c, at(item.p), dur, glide);
-          }
-        }
-        // bring the next screen in at the bottom
-        const next = queue.shift();
-        if (next) {
-          next.el.style.transform = below(next);
-          next.el.style.opacity = "1";
-          next.el.style.zIndex = String(20 - SIDE);
-          live.push({ c: next, p: SIDE });
-          move(next, at(SIDE), dur, "cubic-bezier(.2,.8,.3,1)");
-        }
-      }, step * gap);
-    }
-    const emptied = (STEPS - 1) * gap + dur;
-
-    // Phase 5 — the wordmark erases from the last letter, then the site slides in
-    later(() => {
-      [...letters].reverse().forEach((l, k) =>
-        l.animate([{ transform: "translateY(0)" }, { transform: "translateY(110%)" }],
-          { duration: ms(380), delay: k * ms(45), easing: "cubic-bezier(.55,0,1,.45)", fill: "forwards" })
-      );
-    }, emptied);
-    later(exit, emptied + letters.length * ms(45) + ms(380));
-  }), ms(2050));
-
-  // Slide the whole screen up to reveal the site
-  function exit() {
-    if (done) return;
-    done = true;
+  // Step 3: panel slides up
+  let gone = false;
+  const exit = () => {
+    if (gone) return;
+    gone = true;
     timers.forEach(clearTimeout);
-    clearInterval(clock);
-    const anim = intro.animate(
+    root.style.overflow = prevOverflow;
+    const anim = el.animate(
       [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
-      { duration: ms(850), easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
+      { duration: SLIDE_MS, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
     );
-    root.classList.remove("is-loading");
-    anim.onfinish = () => intro.remove();
-  }
+    anim.onfinish = () => el.remove();
+    setTimeout(() => el.remove(), SLIDE_MS + 300);
+  };
 
-  addEventListener("keydown", function onKey(e) {
-    if (e.key === "Escape") { removeEventListener("keydown", onKey); exit(); }
-  });
-  // Safety net: never trap the visitor if something fails
-  later(exit, ms(12000) + 2000);
+  // Step 2: counter out, letters in, hold, letters out
+  let counted = false;
+  const showHeading = () => {
+    if (counted) return;
+    counted = true;
+    num.textContent = "100";
+    bar.style.width = "100%";
+    count.animate(
+      [{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-40%)", opacity: 0 }],
+      { duration: COUNT_OUT_MS, easing: EASE_IN, fill: "forwards" }
+    );
+    const inStart = COUNT_OUT_MS * 0.7;
+    letters.forEach((l, i) => l.animate(
+      [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }],
+      { duration: LETTER_MS, delay: inStart + i * LETTER_GAP, easing: EASE_OUT, fill: "both" }
+    ));
+    const inEnd = inStart + (letters.length - 1) * LETTER_GAP + LETTER_MS;
+    const outStart = inEnd + HOLD_MS;
+    later(() => {
+      letters.forEach((l, i) => l.animate(
+        [{ transform: "translateY(0)" }, { transform: "translateY(-110%)" }],
+        { duration: OUT_MS, delay: i * OUT_GAP, easing: EASE_IN, fill: "forwards" }
+      ));
+    }, outStart);
+    const outEnd = outStart + (letters.length - 1) * OUT_GAP + OUT_MS;
+    later(exit, outEnd - 120);
+  };
+
+  // Step 1: count 0 → 100
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const t0 = performance.now();
+  (function tick(now) {
+    if (counted) return;
+    const p = Math.min(1, ((now || performance.now()) - t0) / COUNT_MS);
+    const n = Math.round(ease(p) * 100);
+    num.textContent = n;
+    bar.style.width = n + "%";
+    if (p < 1) requestAnimationFrame(tick); else showHeading();
+  })();
+  later(showHeading, COUNT_MS + 600);   // safety net if frames are paused
+  setTimeout(exit, 12000);               // never block the site
+  addEventListener("keydown", (e) => { if (e.key === "Escape") exit(); });
 })();
