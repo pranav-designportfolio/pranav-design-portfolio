@@ -7,14 +7,14 @@
   <meta name="description" content="UX case study: designing Merlin AI, the execution platform that helps construction teams coordinate estimating, procurement, operations and finance." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f4ee; --surface: #ffffff; --surface-2: #efece3; --ink: #15140f; --ink-2: #45433b; --muted: #77746a;
       --line: #e2ded2; --yellow: #f5c400; --yellow-soft: #fff3c2; --yellow-text: #8a6400;
       --blue: #3d7bf0; --green: #23915c; --red: #d9472f; --red-soft: #fde6e1; --green-soft: #ddf3e7;
       --shadow: 0 24px 60px rgba(30, 25, 10, .10);
-      --serif: "Instrument Serif", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+      --serif: "Inter", system-ui, sans-serif; --sans: "Inter", system-ui, sans-serif; --mono: "Inter", system-ui, sans-serif;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
@@ -241,7 +241,10 @@
     footer { margin-top: 96px; padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+      /* Inter everywhere: headings and quotes were sized for a display serif */
+    h1, h2, .quote, .hmw p, .insight span, .persona .say { font-weight: 600; letter-spacing: -0.02em; }
+    .kicker, .label, .tag, .facts dt, .table th, .persona h4, .jgrid .rh, .process b { font-weight: 600; }
+</style>
 </head>
 <body>
   <header class="top">

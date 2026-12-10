@@ -1,23 +1,23 @@
 // Intro loader: "pranav." rises from the bottom and shrinks to the centre.
-// UI screens arrive one by one into a 3D deck, the deck zooms in, the screens
-// leave one by one, the wordmark erases, and the page slides in. Plays once per browser session on the home page.
+// Web screens travel up through a symmetric stack: they enter from the bottom,
+// grow as they move up to the centre (the biggest, front screen), shrink again
+// as they carry on up, and leave at the top one by one. Then the wordmark
+// erases and the page slides in. Plays once per browser session on the home page.
 // Built by JS, so the site still works without it.
 (() => {
   // ───────────────────────────────────────────────────────────────
   // YOUR SCREENS — add, remove or reorder lines here.
-  // The first item is the front card. Use `phone: true` for mobile
-  // screens so they show as tall cards.
+  // Web (desktop) screens only. The first item is the front card.
   // ───────────────────────────────────────────────────────────────
   const SCREENS = [
     { src: "images/project42-cover.jpg?v=3" },
-    { src: "images/liv-home.jpg", phone: true },
     { src: "images/sub-cover.jpg" },
     { src: "images/p42-write-2.jpg" },
-    { src: "images/liv-player.jpg?v=2" },
     { src: "images/sub-product.jpg" },
-    { src: "images/liv-stats.jpg", phone: true },
-    { src: "images/p42-brainfood.jpg" },
+    { src: "images/p42-reviews-filter.jpg" },
     { src: "images/sub-cart.jpg" },
+    { src: "images/p42-brainfood.jpg" },
+    { src: "images/sub-checkout.jpg" },
     { src: "images/p42-project.jpg" },
   ];
 
@@ -39,13 +39,12 @@
 
   // The timeline below adds up to NATURAL ms at normal pace; scale it to DURATION.
   const nCards = SCREENS.length, nLetters = WORD.length + 1;
-  const NATURAL = 2050 + (nCards - 1) * 110 + 520 + 900 * 0.7 + nCards * 150 + nLetters * 45 + 380 + 850;
+  const SIDE = 3;               // screens visible above AND below the front screen
+  const GAP = 420, MOVE = 620;  // time between steps, and how long each step glides
+  const STEPS = nCards + 2 * SIDE + 1; // until the last screen has left at the top
+  const NATURAL = 2050 + (STEPS - 1) * GAP + MOVE + nLetters * 45 + 380 + 850;
   const SPEED = NATURAL / (DURATION * 1000);
   const ms = (t) => t / SPEED; // every duration and delay goes through this
-
-  // Cards are drawn at their final, zoomed-in size so they stay sharp.
-  // The deck starts scaled down by ZOOM and grows to full size.
-  const ZOOM = 1.5;
 
   const root = document.documentElement;
   root.classList.add("is-loading");
@@ -74,31 +73,38 @@
   // Build the card deck (front card last in the DOM so it sits on top)
   const deck = intro.querySelector(".intro-deck");
   const vw = innerWidth, vh = innerHeight;
-  // Compact deck, as in the first version: about 30% of the screen width
-  // before the zoom (W is the full, zoomed-in card width)
-  const W = Math.min(vw < 640 ? vw * 0.6 : vw * 0.3, 440) * ZOOM;
+  // Front card width: about 38% of the screen on desktop, 72% on phones.
+  // Every card is drawn at the front-card size and only scaled down, so the
+  // front card is always sharp.
+  const W = Math.min(vw < 640 ? vw * 0.72 : vw * 0.38, 600);
   const cards = SCREENS.map((s, i) => {
     const el = document.createElement("div");
     el.className = "intro-card" + (s.phone ? " is-phone" : "");
-    el.style.setProperty("--w", (s.phone ? W * 0.42 : W) + "px");
-    el.style.setProperty("--h", (s.phone ? W * 0.86 : W * 0.66) + "px");
+    el.style.setProperty("--w", W + "px");
+    el.style.setProperty("--h", W * 0.625 + "px");
     const img = new Image();
     img.src = s.src; img.alt = ""; img.decoding = "async";
     el.appendChild(img);
     return { el, img, i };
   });
   [...cards].reverse().forEach((c) => deck.appendChild(c.el));
-  deck.style.transform = `rotateY(-8deg) rotateX(3deg) scale(${1 / ZOOM})`;
 
-  // Fan the deck: front card lower-left, later cards step right, up and back
+  // Position model: p = 0 is the front screen in the centre (biggest).
+  // p = -1, -2, -3 sit above it and p = 1, 2, 3 below it, each step a little
+  // smaller and tucked further behind, so the same number shows on both sides.
   const n = cards.length;
-  const place = (i) => {
-    const t = i - (n - 1) / 2;
-    return { x: t * W * 0.085 + W * 0.05, y: -t * W * 0.035, z: -i * 55 * ZOOM, r: (i % 2 ? 1 : -1) * Math.min(i, 4) * 0.6 };
-  };
-  const slot = (i, extra = "") => {
-    const p = place(i);
-    return `translate(-50%, -50%) translate3d(${p.x}px, ${p.y}px, ${p.z}px) rotate(${p.r}deg)${extra}`;
+  const SHRINK = 0.07;        // each step away from the centre is 7% smaller
+  const PEEK = W * 0.055;     // and sits this much further up or down
+  const at = (p) => `translate(-50%, -50%) translateY(${p * PEEK}px) scale(${Math.max(1 - Math.abs(p) * SHRINK, 0.5)})`;
+  const below = (c) => `translate(-50%, -50%) translateY(${vh / 2 + c.el.offsetHeight}px) scale(${1 - SIDE * SHRINK})`;
+  const above = (c) => `translate(-50%, -50%) translateY(${-(vh / 2 + c.el.offsetHeight)}px) scale(${1 - SIDE * SHRINK})`;
+  // Move a card from wherever it is right now (even mid-animation) to a new spot
+  const move = (c, to, dur, easing) => {
+    const from = getComputedStyle(c.el).transform;
+    const anim = c.el.animate([{ transform: from, opacity: 1 }, { transform: to, opacity: 1 }],
+      { duration: dur, easing, fill: "forwards" });
+    c.el.getAnimations().forEach((a) => { if (a !== anim) a.cancel(); });
+    return anim;
   };
 
   const ease = "cubic-bezier(.16,1,.3,1)";
@@ -138,42 +144,42 @@
   later(() => ready.then(() => {
     if (done) return;
 
-    // Phase 3 — screens arrive one by one. Each new card drops in from in
-    // front of the viewer and lands at the front of the stack.
-    const arriveGap = ms(110), arrive = ms(520);
-    [...cards].reverse().forEach((c, k) => {
-      c.el.animate(
-        [{ transform: slot(c.i, ` translateZ(${260 * ZOOM}px) scale(1.08)`), opacity: 0 },
-         { opacity: 1, offset: 0.35 },
-         { transform: slot(c.i), opacity: 1 }],
-        { duration: arrive, delay: k * arriveGap, easing: ease, fill: "forwards" }
-      );
-    });
-    const built = (n - 1) * arriveGap + arrive;
-
-    // Phase 4 — the whole deck zooms in towards the viewer
-    const zoom = ms(900);
-    deck.animate(
-      [{ transform: `rotateY(-8deg) rotateX(3deg) scale(${1 / ZOOM})` },
-       { transform: `rotateY(-8deg) rotateX(3deg) scale(${1 / ZOOM})`, offset: built / (built + zoom) },
-       { transform: "rotateY(-4deg) rotateX(2deg) scale(1)" }],
-      { duration: built + zoom, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }
-    );
-
-    // Phase 5 — screens leave one by one from the front, each revealing
-    // the one behind it
-    const leaveStart = built + zoom * 0.7, leaveGap = ms(150);
-    cards.forEach((c) => {
+    // Phase 3 — the conveyor. Each step, every screen moves up one position:
+    // a new screen enters at the bottom, screens grow on the way to the centre
+    // and shrink after it, and the top one leaves the screen.
+    const gap = ms(GAP), dur = ms(MOVE);
+    const glide = "cubic-bezier(.45,0,.2,1)";
+    const queue = [...cards];            // SCREENS order: the first item enters first
+    const live = [];                     // { c, p } for screens currently on stage
+    for (let step = 0; step < STEPS; step++) {
       later(() => {
-        c.el.animate(
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: ms(90), easing: "linear", fill: "forwards" }
-        );
-      }, leaveStart + c.i * leaveGap);
-    });
-    const emptied = leaveStart + n * leaveGap;
+        // shift everything up one position
+        for (let k = live.length - 1; k >= 0; k--) {
+          const item = live[k];
+          item.p -= 1;
+          if (item.p < -SIDE) {
+            item.c.el.style.zIndex = "0";
+            move(item.c, above(item.c), dur, "cubic-bezier(.55,0,.75,.2)");
+            live.splice(k, 1);
+          } else {
+            item.c.el.style.zIndex = String(20 - Math.abs(item.p));
+            move(item.c, at(item.p), dur, glide);
+          }
+        }
+        // bring the next screen in at the bottom
+        const next = queue.shift();
+        if (next) {
+          next.el.style.transform = below(next);
+          next.el.style.opacity = "1";
+          next.el.style.zIndex = String(20 - SIDE);
+          live.push({ c: next, p: SIDE });
+          move(next, at(SIDE), dur, "cubic-bezier(.2,.8,.3,1)");
+        }
+      }, step * gap);
+    }
+    const emptied = (STEPS - 1) * gap + dur;
 
-    // Phase 6 — the wordmark erases from the last letter, then the site slides in
+    // Phase 5 — the wordmark erases from the last letter, then the site slides in
     later(() => {
       [...letters].reverse().forEach((l, k) =>
         l.animate([{ transform: "translateY(0)" }, { transform: "translateY(110%)" }],
