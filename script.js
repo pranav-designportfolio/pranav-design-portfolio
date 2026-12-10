@@ -121,3 +121,21 @@ if (tabs.length) {
   const fromHash = document.getElementById("tab-" + location.hash.slice(1));
   showTab(fromHash && fromHash.matches('[role="tab"]') ? fromHash : tabs[0], false);
 }
+
+// Hero heading: rotate the last word every few seconds. The word box keeps the
+// width of the widest word, so the words before it never move while it changes.
+const rotBox = document.querySelector(".rot");
+const rotWords = [...document.querySelectorAll(".rot b")];
+if (rotBox && rotWords.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let ri = 0;
+  setInterval(() => {
+    const cur = rotWords[ri];
+    cur.classList.remove("on");
+    cur.classList.add("out");
+    ri = (ri + 1) % rotWords.length;
+    const next = rotWords[ri];
+    next.classList.remove("out");
+    next.classList.add("on");
+    setTimeout(() => cur.classList.remove("out"), 650);
+  }, 2200);
+}
