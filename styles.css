@@ -1628,3 +1628,23 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 @media (prefers-reduced-motion: no-preference) {
   .ps .ps-on, .ps .ps-mk { animation-timing-function: linear; }
 }
+
+/* ---------- Placeholder projects (Project Four–Six): a skeleton app screen in the
+   project's accent colour, marked "Case study coming soon" ---------- */
+.work-card > .work-visual .ph-shot { display: flex; flex-direction: column; background: var(--surface); }
+.ph-body { position: relative; flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 7%; padding: 5% 6%; min-height: 0;
+  background: radial-gradient(120% 80% at 80% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%); }
+.ph-nav { display: flex; align-items: center; gap: 4%; }
+.ph-nav b { width: 18%; height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--text) 55%, transparent); margin-right: auto; }
+.ph-nav i { width: 9%; height: 7px; border-radius: 6px; background: var(--line); }
+.ph-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: center; min-height: 0; }
+.ph-hero div { display: grid; gap: 12px; }
+.ph-hero div i { height: 14px; border-radius: 8px; background: color-mix(in srgb, var(--text) 40%, transparent); }
+.ph-hero div i:nth-child(2) { width: 80%; }
+.ph-hero div i:nth-child(3) { width: 45%; height: 26px; border-radius: 999px; margin-top: 8px; background: var(--accent); }
+.ph-hero span { height: 100%; min-height: 60px; border-radius: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, var(--surface)), color-mix(in srgb, var(--accent) 20%, var(--surface))); }
+.ph-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; }
+.ph-cards i { height: 54px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
+.ph-soon { position: absolute; right: 5%; top: 5%; padding: 5px 11px; border-radius: 999px; font: 600 11px/1 var(--sans); font-style: normal; letter-spacing: .04em;
+  background: var(--purple); color: var(--on-accent); }
+.work-ph h3 small { color: var(--muted); }
