@@ -60,7 +60,7 @@
     },
     {
       keys: ["work", "project", "projects", "case", "portfolio", "show", "examples"],
-      text: "Here are his case studies:<br>• <a href=\"merlin.html\">Merlin AI</a>: an execution platform for construction<br>• <a href=\"project42.html\">Project42</a>: a public profile experience<br>• <a href=\"sublime.html\">Sublime Life</a>: a clean beauty store<br>• <a href=\"clubliv.html\">Club Liv</a>: a sports club app",
+      text: "Here are his case studies:<br>• <a href=\"merlin.html\">Merlin AI</a>: an execution platform for construction<br>• <a href=\"project42.html\">Project42</a>: a public profile experience<br>• <a href=\"sublime.html\">Sublime Life</a>: a clean beauty store",
       chips: ["Tell me about Merlin AI", "How does he work?"],
     },
     {
