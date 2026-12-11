@@ -28,11 +28,35 @@ systemDark.addEventListener("change", (e) => {
 // Enable smooth colour transitions only after the first paint (avoids a fade on load)
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("theme-ready")));
 
-// "You" cursor that trails the mouse
-const cursor = document.querySelector(".you-cursor");
-if (cursor && matchMedia("(hover: hover)").matches) {
-  window.addEventListener("pointermove", (e) => {
-    cursor.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 14}px)`;
+// Custom cursor: a small accent dot that eases after the mouse. It grows over
+// links and buttons, and over anything with data-cursor="Label" it becomes a
+// big disc showing that label. Mouse / trackpad only; hidden for reduced motion.
+const fineMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+if (fineMouse && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const cur = document.createElement("div");
+  cur.className = "cursor";
+  cur.setAttribute("aria-hidden", "true");
+  cur.innerHTML = "<span></span>";
+  document.body.append(cur);
+  const label = cur.firstChild;
+  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy, shown = false;
+  addEventListener("pointermove", (e) => {
+    tx = e.clientX; ty = e.clientY;
+    if (!shown) { shown = true; cx = tx; cy = ty; cur.classList.add("on"); }
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => cur.classList.remove("on"));
+  document.addEventListener("pointerenter", () => { if (shown) cur.classList.add("on"); });
+  (function follow() {
+    cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+    cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    requestAnimationFrame(follow);
+  })();
+  document.addEventListener("pointerover", (e) => {
+    const el = e.target.closest("[data-cursor], a, button, summary, [role='tab']");
+    cur.classList.remove("big", "link");
+    if (!el) return;
+    if (el.dataset.cursor) { label.textContent = el.dataset.cursor; cur.classList.add("big"); }
+    else cur.classList.add("link");
   });
 }
 
