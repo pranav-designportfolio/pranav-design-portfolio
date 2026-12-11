@@ -30,7 +30,7 @@
     },
     {
       keys: ["contact", "email", "mail", "hire", "reach", "talk", "touch", "connect", "linkedin", "freelance", "available"],
-      text: "The best way is the <a href=\"" + PAGE("#contact") + "\">Let’s talk</a> section at the bottom of the home page. Pranav would love to hear about your project or role.",
+      text: "You can email Pranav at <a href=\"mailto:11kaushik21@gmail.com\">11kaushik21@gmail.com</a>, or find him on <a href=\"https://www.linkedin.com/in/pranav-kaushik-4b960719a/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a> and <a href=\"https://www.behance.net/pranavkaushik\" target=\"_blank\" rel=\"noopener\">Behance</a>. He would love to hear about your project or role.",
       chips: ["Show me his work"],
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       keys: ["work", "project", "projects", "case", "portfolio", "show", "examples"],
-      text: "Here are his case studies:<br>• <a href=\"merlin.html\">Merlin AI</a>: an execution platform for construction<br>• <a href=\"project42.html\">Project42</a>: a public profile experience<br>• <a href=\"sublime.html\">Sublime Life</a>: a clean beauty store<br>• <a href=\"clubliv.html\">Club Liv</a>: a sports club app",
+      text: "Here are his case studies:<br>• <a href=\"merlin.html\">Merlin AI</a>: an execution platform for construction<br>• <a href=\"project42.html\">Project42</a>: a public profile experience<br>• <a href=\"sublime.html\">Sublime Life</a>: a clean beauty store",
       chips: ["Tell me about Merlin AI", "How does he work?"],
     },
     {
