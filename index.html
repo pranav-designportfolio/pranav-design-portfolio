@@ -7,8 +7,8 @@
   <meta name="description" content="Pranav is a UI/UX designer crafting clear, human-centred digital products." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,500;1,14..32,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=64" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,500;1,14..32,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=78" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -21,10 +21,6 @@
 </head>
 <body>
   <!-- Playful "You" cursor -->
-  <div class="you-cursor" aria-hidden="true">
-    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M1 1l6 16 2.5-6.5L16 8z" fill="currentColor"/></svg>
-    <span>You</span>
-  </div>
 
   <!-- NAV -->
   <header class="nav-wrap">
@@ -54,18 +50,16 @@
       <div class="hero-row">
         <p class="hero-sub reveal">I sketch, I test, I refine, then I make it simple &amp; effortless.</p>
         <dl class="hfacts reveal" aria-label="Experience and education">
-          <div class="now"><dt><i></i>Currently</dt><dd><b>Merlin AI</b><span>Product Designer, since 2024</span></dd></div>
+          <div class="now"><dt><i></i>Now</dt><dd><b>Merlin AI</b><span>Product Designer, since 2024</span></dd></div>
           <div><dt>Past Experience</dt><dd><b>Sublime &amp; IT Guy</b><span>UI/UX Designer, 2+ years</span></dd></div>
           <div><dt>Studied</dt><dd><b>NIFT</b><span>Bachelor of Design</span></dd></div>
         </dl>
       </div>
 
-      <div class="logos" aria-label="Companies I've worked with">
-        <div class="logos-track">
-          <span>◆ Company One</span><span>● Studio Two</span><span>▲ Brand Three</span>
-          <span>■ Startup Four</span><span>✚ Agency Five</span>
-          <span>◆ Company One</span><span>● Studio Two</span><span>▲ Brand Three</span>
-          <span>■ Startup Four</span><span>✚ Agency Five</span>
+      <div class="logos skills" aria-label="What I do: user research, interaction design, ui design, ar experiences, design systems, prototyping">
+        <div class="logos-track" aria-hidden="true">
+          <span>User research</span><span>Interaction design</span><span>UI design</span><span>AR experiences</span><span>Design systems</span><span>Prototyping</span>
+          <span>User research</span><span>Interaction design</span><span>UI design</span><span>AR experiences</span><span>Design systems</span><span>Prototyping</span>
         </div>
       </div>
     </section>
@@ -118,12 +112,12 @@
     <!-- RECENT WORK -->
     <section id="work" class="section container">
       <div class="section-head">
-        <h2><span class="spark">✦</span> Recent work</h2>
+        <h2><span class="spark">✦</span> Stories I would like to share</h2>
         <a href="#work" class="view-all">View all ↗</a>
       </div>
 
       <div class="work-grid">
-        <a href="merlin.html" class="work-card cs-merlin reveal" style="--accent:#e0a800">
+        <a href="merlin.html" data-cursor="View" class="work-card cs-merlin reveal" style="--accent:#e0a800">
           <div class="tags"><span>Product design</span><span>B2B SaaS · AI</span></div>
           <h3>Merlin AI: Execution platform for construction</h3>
           <p>An AI-native platform that connects estimating, procurement, operations and finance, so builders can see every project live.</p>
@@ -147,7 +141,7 @@
           </div>
         </a>
 
-        <a href="project42.html" class="work-card reveal" style="--accent:#3b7bf6">
+        <a href="project42.html" data-cursor="View" class="work-card reveal" style="--accent:#3b7bf6">
           <div class="tags"><span>Product design</span><span>Web app</span></div>
           <h3>Project42 — Public profile</h3>
           <p>A verified professional profile where peers leave honest reviews, and work, projects and skills tell the full story.</p>
@@ -159,7 +153,7 @@
           </div>
         </a>
 
-        <a href="sublime.html" class="work-card reveal" style="--accent:#4fa3d1">
+        <a href="sublime.html" data-cursor="View" class="work-card reveal" style="--accent:#4fa3d1">
           <div class="tags"><span>Website redesign</span><span>UX research</span></div>
           <h3>Sublime Life — Clean beauty store</h3>
           <p>A calm, editorial skincare store with a skin quiz that helps shoppers find where to start, from browsing to checkout.</p>
@@ -171,7 +165,7 @@
           </div>
         </a>
 
-        <a href="clubliv.html" class="work-card reveal" style="--accent:#a23ad6">
+        <a href="clubliv.html" data-cursor="View" class="work-card reveal" style="--accent:#a23ad6">
           <div class="tags"><span>Mobile app</span><span>Sports</span></div>
           <h3>Club Liv — Sports club app</h3>
           <p>One app for club sports: watch matches live, track your stats, follow events and book a table or court nearby.</p>
@@ -200,37 +194,53 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section container faq-section">
-      <div class="faq-intro">
-        <h2>Got questions?</h2>
-        <p>Some basics answered here, reach out for more</p>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section container xp-section">
+      <p class="xp-idx reveal">Experience</p>
+      <h2 class="xp-title reveal">Where I’ve <em>been</em></h2>
+      <div class="xp-rows">
+        <div class="xp-row reveal"><span class="xp-when is-now"><i></i>2024 — Now</span><h3>Merlin AI</h3><p>Product Designer. Designing an AI-native execution platform for construction, connecting estimating, procurement, operations and finance.</p></div>
+        <div class="xp-row reveal"><span class="xp-when">2+ years</span><h3>Sublime &amp; IT Guy</h3><p>UI/UX Designer. Research-led website redesigns, e-commerce and app design, from user research to final UI.</p></div>
+        <div class="xp-row reveal"><span class="xp-when">Education</span><h3>NIFT</h3><p>Bachelor of Design.</p></div>
       </div>
-      <div class="faq">
-        <details open>
-          <summary>What is my experience like?</summary>
-          <p>Write 1–2 lines about your years of experience, domains (SaaS, B2C, fintech…) and the kind of problems you enjoy.</p>
-        </details>
-        <details>
-          <summary>What makes me stand out?</summary>
-          <p>Your unique mix — e.g. research depth plus strong visual craft, or design plus front-end skills.</p>
-        </details>
-        <details>
-          <summary>What are my values?</summary>
-          <p>The principles you design by — empathy, clarity, accessibility, honesty with data.</p>
-        </details>
-        <details>
-          <summary>How do I measure success?</summary>
-          <p>How you know a design worked — task success, retention, fewer support tickets, happier users.</p>
-        </details>
-        <details>
-          <summary>What is my working style?</summary>
-          <p>How you collaborate — async or sync, how you share work early, how you take feedback.</p>
-        </details>
-        <details>
-          <summary>Do I offer freelance services?</summary>
-          <p>Yes / no, and what kind of freelance projects you take on.</p>
-        </details>
+    </section>
+
+    <!-- ABOUT ME: cream "day" panel with statement, portrait card and an animated "off the clock" scene -->
+    <section id="about-me" class="about-day" aria-label="About me">
+      <div class="container">
+        <p class="ad-idx reveal">About</p>
+        <p class="ad-statement reveal">I turn messy, complex problems<br />into calm, <em>simple</em> experiences<br />people actually enjoy using.</p>
+        <div class="ad-grid">
+          <figure class="ad-portrait reveal">
+            <div class="ad-card">
+              <svg class="ad-art" viewBox="0 0 400 440" aria-hidden="true">
+                <circle cx="200" cy="250" r="170" class="ad-orbit"/>
+                <circle cx="200" cy="250" r="128" class="ad-sun"/>
+                <path class="ad-spark" d="M64 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
+                <path class="ad-spark s2" d="M352 96l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+                <path class="ad-spark s3" d="M40 360l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+                <circle cx="70" cy="250" r="5" class="ad-dot"/><circle cx="344" cy="330" r="4" class="ad-dot"/>
+              </svg>
+              <div class="ad-photo"><span>PK</span><small>Add your photo<br />images/pranav.jpg</small></div>
+              <div class="ad-note">talk to<br />real people</div>
+              <div class="ad-cursor"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 16 2.5-6.5L16 8z"/></svg><b>Pranav</b></div>
+              <div class="ad-wire"><i></i><span></span><span></span><em></em></div>
+            </div>
+            <figcaption><b>Pranav Kaushik</b><span>Product Designer · UI/UX</span></figcaption>
+          </figure>
+          <div class="ad-copy">
+            <figure class="ad-life reveal">
+              <figcaption>Off the clock</figcaption>
+              <svg class="lf" viewBox="0 0 900 416" role="img" aria-label="An animated story: Pranav designs, plays cricket, travels with a backpack and films it on his camera"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.070;0.076;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><path d="M180 410V344M250 410V344" stroke="#1A1015" stroke-width="4"/><rect x="170" y="338" width="96" height="8" rx="3" fill="#4B2A33"/><path d="M196 338l6 -42h44l-6 42z" fill="#2E2A33"/><rect x="204" y="302" width="34" height="26" rx="3" fill="#D5FC65"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.110;0.116;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><rect x="120" y="150" width="40" height="36" rx="4" fill="#F6EFC7" transform="rotate(-8 140 168)"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.140;0.146;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><rect x="176" y="128" width="40" height="36" rx="4" fill="#D5FC65" transform="rotate(6 196 146)"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.170;0.176;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><rect x="232" y="158" width="40" height="36" rx="4" fill="#F1D8C9" transform="rotate(-4 252 176)"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.200;0.206;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><path d="M268 196l0 26l8 -7l6 13l6 -3l-6 -12h11z" fill="#1A1015" stroke="#fff" stroke-width="1.5"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.080;0.086;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><text x="200" y="66" text-anchor="middle" class="lf-t"><animate attributeName="fill" values="#4B2A33;#4B2A33;#9C8A90;#9C8A90" keyTimes="0.000;0.240;0.280;1.000" dur="22s" repeatCount="indefinite"/>I design.</text><text x="200" y="96" text-anchor="middle" class="lf-s">for real people</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.330;0.336;0.494;0.500;1.000" dur="22s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="170 30;20 0;0 0;120 -150;170 30" keyTimes="0;0.36;0.4;0.75;1" dur="1.4s" repeatCount="indefinite"/><g transform="translate(452 350)"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="0.7s" additive="sum" repeatCount="indefinite"/><circle r="8" fill="#C0392B" stroke="#1A1015" stroke-width="2"/><path d="M-5-6c2.6 2.6 2.6 9.4 0 12M5-6c-2.6 2.6-2.6 9.4 0 12" fill="none" stroke="#F1EAE1" stroke-width="1.3"/></g></g></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.320;0.326;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><text x="395" y="66" text-anchor="middle" class="lf-t"><animate attributeName="fill" values="#4B2A33;#4B2A33;#9C8A90;#9C8A90" keyTimes="0.000;0.480;0.520;1.000" dur="22s" repeatCount="indefinite"/>I play.</text><text x="395" y="96" text-anchor="middle" class="lf-s">cricket, any day</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.530;0.536;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><circle cx="505" cy="195" r="30" fill="#C8962A" fill-opacity=".85"/><path d="M480 410l70 -120l40 60l36 -46l84 106z" fill="#A9B6AC" fill-opacity=".55"/><path d="M550 290l14 24l-10 -4l-10 8z" fill="#fff"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.560;0.566;0.694;0.700;1.000" dur="22s" repeatCount="indefinite"/><g><animateMotion path="M470 150 Q590 100 720 120" keyPoints="0;0;1;1" keyTimes="0.000;0.560;0.700;1.000" calcMode="linear" dur="22s" repeatCount="indefinite" rotate="auto"/><path d="M-18 0q0 -4 6 -4h22q8 0 12 4q-4 4 -12 4h-22q-6 0 -6 -4z" fill="#4B2A33"/><path d="M-2 -3l-8 -14h6l12 14zM-2 3l-8 14h6l12 -14z" fill="#4B2A33"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.550;0.556;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><text x="600" y="66" text-anchor="middle" class="lf-t"><animate attributeName="fill" values="#4B2A33;#4B2A33;#9C8A90;#9C8A90" keyTimes="0.000;0.710;0.750;1.000" dur="22s" repeatCount="indefinite"/>I travel.</text><text x="600" y="96" text-anchor="middle" class="lf-s">backpack on</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.790;0.796;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><g stroke="#4B2A33" stroke-width="4" fill="none" stroke-linecap="round"><path d="M700 150h-20v20M860 150h20v20M700 390h-20v-20M860 390h20v-20"/></g><circle cx="704" cy="174" r="6" fill="#E5484D"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle><text x="716" y="180" class="lf-r">REC</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.770;0.776;0.990;0.996;1.000" dur="22s" repeatCount="indefinite"/><text x="785" y="66" text-anchor="middle" class="lf-t"><animate attributeName="fill" values="#4B2A33;#4B2A33;#9C8A90;#9C8A90" keyTimes="0.000;0.930;0.970;1.000" dur="22s" repeatCount="indefinite"/>I film it.</text><text x="785" y="96" text-anchor="middle" class="lf-s">on my Nikon D7500</text></g><g><animateTransform attributeName="transform" type="translate" values="-80 410;160 410;160 410;380 410;380 410;590 410;590 410;770 410;770 410;980 410" keyTimes="0.000;0.080;0.250;0.320;0.480;0.550;0.700;0.770;0.940;1.000" dur="22s" repeatCount="indefinite"/><g transform="scale(2.1)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.000;0.530;0.536;1.000" dur="22s" repeatCount="indefinite"/><rect x="-19" y="-64" width="11" height="24" rx="4" fill="#4B2A33"/><path d="M-8 -62q6-2 9 3" stroke="#4B2A33" stroke-width="2" fill="none"/></g><g opacity="0"><animate attributeName="opacity" values="1;1;0;1;0;1;0;1;0;1;0;0" keyTimes="0.0000;0.0001;0.0800;0.2500;0.3200;0.4800;0.5500;0.7000;0.7700;0.9400;1.0000;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="24 0 -40;-24 0 -40;24 0 -40" dur=".62s" repeatCount="indefinite"/><path d="M0 -40L0 -3" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3h7" fill="none" stroke="#C8962A" stroke-width="2.8499999999999996" stroke-linecap="round" stroke-linejoin="round"/></g><g><animateTransform attributeName="transform" type="rotate" values="-24 0 -40;24 0 -40;-24 0 -40" dur=".62s" repeatCount="indefinite"/><path d="M0 -40L0 -3" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3h7" fill="none" stroke="#C8962A" stroke-width="2.8499999999999996" stroke-linecap="round" stroke-linejoin="round"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;1;0;1;0;1;0;1;0;0" keyTimes="0.0000;0.0800;0.2500;0.3200;0.4800;0.5500;0.7000;0.7700;0.9400;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><g transform="rotate(-6 0 -40)"><path d="M0 -40L0 -3" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3h7" fill="none" stroke="#C8962A" stroke-width="2.8499999999999996" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(6 0 -40)"><path d="M0 -40L0 -3" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3h7" fill="none" stroke="#C8962A" stroke-width="2.8499999999999996" stroke-linecap="round" stroke-linejoin="round"/></g></g><path d="M-9 -64Q0 -69 9 -64L8 -40Q0 -37 -8 -40Z" fill="#F1EAE1" stroke="#1A1015" stroke-width="1.5" stroke-linejoin="round"/><g opacity="0"><animate attributeName="opacity" values="1;1;0;1;0;1;0;1;0;1;0;0" keyTimes="0.0000;0.0001;0.0800;0.2500;0.3200;0.4800;0.5500;0.7000;0.7700;0.9400;1.0000;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-28 0 -63;28 0 -63;-28 0 -63" dur=".62s" repeatCount="indefinite"/><path d="M0 -63L2 -43" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.0800;0.2500;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 1;0 0" dur=".3s" repeatCount="indefinite"/><path d="M0 -63Q10 -55 19 -55" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2 -62Q8 -52 16 -51" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.3200;0.4800;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="25 0 -63;-40 0 -63;-40 0 -63;25 0 -63" keyTimes="0;0.4;0.5;1" calcMode="spline" keySplines="0.5 0 0.2 1;0 0 1 1;0.4 0 0.4 1" dur="1.4s" repeatCount="indefinite"/><path d="M0 -63Q6 -56 9 -50" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 -62Q3 -54 9 -48" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.6" y="-53" width="2.8" height="8" rx="1" fill="#1A1015"/><path d="M6.6 -45.5h4.8l1 29c0 2-1.4 3-3.4 3s-3.4-1-3.4-3z" fill="#D9B47A" stroke="#1A1015" stroke-width="1" stroke-linejoin="round"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.5500;0.7000;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><path d="M0 -63L1 -44" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><g><animateTransform attributeName="transform" type="rotate" values="0 2 -63;-24 2 -63;0 2 -63" dur=".7s" repeatCount="indefinite"/><path d="M2 -63Q12 -72 15 -86" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0.0000;0.7700;0.9400;1.0000" dur="22s" calcMode="discrete" repeatCount="indefinite"/><path d="M0 -63Q14 -70 19 -76" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 -62L1 -44" fill="none" stroke="#1A1015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(24 -78)"><rect x="-7" y="-6" width="15" height="11" rx="2" fill="#26222A"/><rect x="7" y="-3" width="5" height="6" rx="1" fill="#3B3640"/><circle cx="-2" cy="-9" r="1.6" fill="#E5484D"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle></g></g><circle cx="1" cy="-80" r="11" fill="#F1EAE1" stroke="#1A1015" stroke-width="1.5"/><path d="M-11 -81q-2-15 10-16q11-1 14 8q-5-5-11-4q-7 1-13 12z" fill="#1A1015"/><circle cx="6" cy="-81" r="1.4" fill="#1A1015"/><path d="M4 -75q3 2.4 6 0" fill="none" stroke="#1A1015" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 -76q4 8 12 4" fill="none" stroke="#1A1015" stroke-width="1.2000000000000002" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+              <div class="ad-stats">
+                <div><b>4+</b><span>Years designing</span></div>
+                <div><b>3</b><span>Companies</span></div>
+                <div><b>B.Des</b><span>NIFT</span></div>
+              </div>
+            </figure>
+            <p class="ad-bio reveal">I’m a product designer at <b>Merlin AI</b>, and before that spent 2+ years as a UI/UX designer at <b>Sublime &amp; IT Guy</b>. I studied design at <b>NIFT</b>. I like starting with real people, sketching fast, testing early and refining until the product feels easy and calm.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -255,7 +265,7 @@
       <div class="cta reveal">
         <h2>Let's talk, maybe?</h2>
         <p>Want to chat about design, ideas, a project, or just say hi? My inbox is always open.</p>
-        <a href="mailto:hello@example.com" class="cta-btn">Send message</a>
+        <a href="mailto:hello@example.com" data-cursor="Say hi" class="cta-btn">Send message</a>
       </div>
     </section>
   </main>
@@ -268,10 +278,10 @@
     <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
   </footer>
 
-  <script src="hero-field.js?v=2"></script>
+  <script src="hero-field.js?v=3"></script>
   <script src="intro.js?v=17"></script>
   <script src="music.js?v=3"></script>
   <script src="ask.js?v=3"></script>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

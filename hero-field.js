@@ -1,4 +1,4 @@
-// Light field: a slow, flowing purple haze with a soft glow that follows the
+// Light field: a slow, flowing plum haze with a soft glow that follows the
 // pointer. Drawn with WebGL; colours come from the site's palette.
 // window.lightField(host, { className, theme }) adds the canvas to `host`;
 // theme "auto" follows the light / dark switch, "dark" stays dark.
@@ -16,8 +16,8 @@ window.lightField = (host, opts = {}) => {
 
   // Palette per theme: base, deep haze, bright haze, pointer glow, glow strength
   const PALETTES = {
-    dark:  { bg: "#0d0c11", deep: "#1c1634", mid: "#3b2b7a", glow: "#9d85ff", k: 0.20, vig: 0.55 },
-    light: { bg: "#ffffff", deep: "#f1ecff", mid: "#d9cdff", glow: "#7c5cff", k: 0.10, vig: 1.0 },
+    dark:  { bg: "#110a0d", deep: "#331a21", mid: "#5c2e3b", glow: "#d5fc65", k: 0.16, vig: 0.55 },
+    light: { bg: "#f6f1ea", deep: "#efe2d6", mid: "#e2c9bf", glow: "#b6d94a", k: 0.12, vig: 1.0 },
   };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
