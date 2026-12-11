@@ -30,7 +30,7 @@
     },
     {
       keys: ["contact", "email", "mail", "hire", "reach", "talk", "touch", "connect", "linkedin", "freelance", "available"],
-      text: "The best way is the <a href=\"" + PAGE("#contact") + "\">Let’s talk</a> section at the bottom of the home page. Pranav would love to hear about your project or role.",
+      text: "You can email Pranav at <a href=\"mailto:11kaushik21@gmail.com\">11kaushik21@gmail.com</a>, or find him on <a href=\"https://www.linkedin.com/in/pranav-kaushik-4b960719a/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a> and <a href=\"https://www.behance.net/pranavkaushik\" target=\"_blank\" rel=\"noopener\">Behance</a>. He would love to hear about your project or role.",
       chips: ["Show me his work"],
     },
     {
