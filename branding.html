@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sri Ganesh Brand Identity • Pranav</title>
+  <meta name="description" content="Sri Ganesh Diamonds &amp; Jewellery: brand identity by Pranav Kaushik. Logo, typography, colour, packaging, stationery, social and store front." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg: #0c0709; --bar: rgba(17, 10, 13, .82); --text: #f1eae1; --muted: #a8979e; --line: rgba(241, 234, 225, .12); --lime: #d5fc65; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 400 15px/1.5 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .bk-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 14px max(16px, calc((100vw - 1024px) / 2));
+      background: var(--bar); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .bk-back { font-size: 14px; color: var(--muted); }
+    .bk-back:hover { color: var(--text); }
+    .bk-title { flex: 1; min-width: 0; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bk-title small { margin-left: 6px; font-size: 13px; font-style: italic; font-weight: 400; color: var(--muted); }
+    .bk-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bk-dl { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--lime); color: #1a1015; }
+    .bk-dl:hover { filter: brightness(1.06); }
+    .bk-pages { display: grid; gap: 0; width: min(1024px, 100%); margin: 28px auto 64px; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); }
+    .bk-pages img { display: block; width: 100%; height: auto; background: #000; }
+    @media (max-width: 640px) { .bk-title small, .bk-count { display: none; } .bk-pages { margin-top: 0; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <header class="bk-bar">
+    <a class="bk-back" href="index.html#branding">&larr; Back</a>
+    <span class="bk-title">Sri Ganesh <small>Brand identity</small></span>
+    <span class="bk-count" aria-live="polite"><span id="bk-n">1</span> / 12</span>
+    <a class="bk-dl" href="files/sri-ganesh-brand-identity.pdf" download="sri-ganesh-brand-identity.pdf">Download PDF</a>
+  </header>
+  <main>
+    <div class="bk-pages">
+      <img src="images/sg-book/p01.jpg" width="1536" height="1617" alt="Sri Ganesh brand identity, page 1" />
+      <img src="images/sg-book/p02.jpg" width="1536" height="1576" alt="Sri Ganesh brand identity, page 2" />
+      <img src="images/sg-book/p03.jpg" width="1536" height="1582" alt="Sri Ganesh brand identity, page 3" loading="lazy" />
+      <img src="images/sg-book/p04.jpg" width="1536" height="1750" alt="Sri Ganesh brand identity, page 4" loading="lazy" />
+      <img src="images/sg-book/p05.jpg" width="1536" height="1224" alt="Sri Ganesh brand identity, page 5" loading="lazy" />
+      <img src="images/sg-book/p06.jpg" width="1536" height="1908" alt="Sri Ganesh brand identity, page 6" loading="lazy" />
+      <img src="images/sg-book/p07.jpg" width="1536" height="1810" alt="Sri Ganesh brand identity, page 7" loading="lazy" />
+      <img src="images/sg-book/p08.jpg" width="1536" height="1383" alt="Sri Ganesh brand identity, page 8" loading="lazy" />
+      <img src="images/sg-book/p09.jpg" width="1536" height="2131" alt="Sri Ganesh brand identity, page 9" loading="lazy" />
+      <img src="images/sg-book/p10.jpg" width="1536" height="2143" alt="Sri Ganesh brand identity, page 10" loading="lazy" />
+      <img src="images/sg-book/p11.jpg" width="1536" height="2116" alt="Sri Ganesh brand identity, page 11" loading="lazy" />
+      <img src="images/sg-book/p12.jpg" width="1536" height="1627" alt="Sri Ganesh brand identity, page 12" loading="lazy" />
+    </div>
+  </main>
+  <script>
+    // Page counter: shows which page is in the middle of the screen
+    (function () {
+      var out = document.getElementById("bk-n");
+      var pages = [].slice.call(document.querySelectorAll(".bk-pages img"));
+      if (!("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) out.textContent = pages.indexOf(e.target) + 1; });
+      }, { rootMargin: "-50% 0px -50% 0px" });
+      pages.forEach(function (p) { io.observe(p); });
+    })();
+  </script>
+</body>
+</html>
