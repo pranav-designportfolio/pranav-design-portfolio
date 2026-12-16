@@ -5,7 +5,9 @@ On windows wider than 1440px every pixel size in styles.css (text, spacing, widt
 radii...) is multiplied by --k, which grows with the window (by width and height,
 so tall content still fits) from 1 at 1440x900 up to 1.4. Viewport units (vw/vh)
 are left alone, so nothing that already adapts is scaled twice. Values of 2px or
-less (hairline borders) stay as they are. Every rule is copied in order (not only the
+less (hairline borders) stay as they are. Rules that style shapes and text inside an
+SVG (SVG_INNER) keep their sizes too: those are in the SVG's own units and already
+grow with the SVG, so scaling them again made the labels overflow. Every rule is copied in order (not only the
 ones with pixel sizes) so later rules still win over earlier ones, as in styles.css.
 
 Run after changing styles.css:  python3 tools/build-scale.py styles.css scale.css
@@ -17,6 +19,9 @@ css = open(src, encoding="utf-8").read()
 css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 PX = re.compile(r"(?<![\w.-])(-?\d*\.?\d+)px\b")
+# Selectors of things drawn inside an SVG (sizes in SVG units): .lf story labels,
+# .ps work-card icons and chip, .sb storyboard text, the hero orbit.
+SVG_INNER = re.compile(r"\.lf \.|\.ps \.|\.sb-|\.ad-orbit\b")
 
 def scale_value(v):
     def rep(m):
@@ -101,7 +106,7 @@ def emit(items, indent="  "):
                     continue
                 prop, val = d.split(":", 1)
                 prop = prop.strip()
-                nv = scale_value(val.strip())
+                nv = val.strip() if SVG_INNER.search(pre) else scale_value(val.strip())
                 scaled = scaled or nv != val.strip()
                 out_decls.append(f"{prop}: {nv}")
             if out_decls:
