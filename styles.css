@@ -1950,6 +1950,9 @@ html.ws-snapping { scroll-snap-type: y proximity; }
    small uppercase headers, one blue for actions, lavender chips, green for verified.
    The sheet stays light in both site themes, like a printed page. ---------- */
 .cs-p42 .cs-pdf { margin-top: 40px; }
+/* one full screen of the profile, above the case study sheet */
+.p42-screen { max-width: 880px; margin: 0 auto 28px; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: #f7f8fa; box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .7); }
+.p42-screen img { display: block; width: 100%; height: auto; }
 .pd { --pd-blue: #5c94ec; --pd-navy: #061822; --pd-proj: #0c2444; --pd-green: #4cc494; --pd-chip: #ececfc;
   --pd-ink: #111827; --pd-text: #374151; --pd-muted: #6b7280; --pd-line: #e5e7eb; --pd-bg: #f7f8fa;
   max-width: 880px; margin-inline: auto; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: var(--pd-bg);
@@ -1970,13 +1973,12 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 
 /* sections */
 .pd-cover, .pd-sec { padding: 44px 44px 48px; }
-.pd-cover { padding-bottom: 8px; background: #fff; border-bottom: 1px solid var(--pd-line); }
+.pd-cover { background: #fff; border-bottom: 1px solid var(--pd-line); }
 .pd-alt { background: #fff; border-block: 1px solid var(--pd-line); }
 .pd-kicker { color: var(--pd-blue) !important; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .pd-cover h2 { margin-top: 10px; font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
 .pd-cover h2 em { font-style: normal; color: var(--pd-blue); }
 .pd-lede { max-width: 560px; margin-top: 14px; font-size: 16px; }
-.pd-cover-shot { margin: 28px -44px 0; border-radius: 0; border-inline: 0; border-bottom: 0; }
 .pd-h { margin: 44px 0 0; font-size: 24px; font-weight: 700; line-height: 1.25; }
 .pd-kicker + .pd-h { margin-top: 8px; }
 .pd-intro { max-width: 640px; margin: 8px 0 22px; }
@@ -2084,7 +2086,6 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 @media (max-width: 760px) {
   .pd-nav { display: none; }
   .pd-cover, .pd-sec { padding: 32px 20px 36px; }
-  .pd-cover-shot { margin-inline: -20px; }
   .pd-cover h2 { font-size: 30px; }
   .pd-2, .pd-3, .pd-checks { grid-template-columns: minmax(0, 1fr); }
   .pd-4, .pd-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
