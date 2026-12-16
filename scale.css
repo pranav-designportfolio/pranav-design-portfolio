@@ -1204,4 +1204,5 @@
   }
   .cs-sg .cs-pdf { margin-top: calc(40 * var(--k)); }
   .cs-sg .pdf-pages { background: #000; }
+  .cs-sg .hero-sub { max-width: calc(760 * var(--k)); margin-inline: auto; line-height: 1.65; }
 }

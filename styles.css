@@ -1943,3 +1943,4 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 @media (min-width: 761px) { .cs-sg .cs-facts { grid-template-columns: repeat(3, 1fr); } }
 .cs-sg .cs-pdf { margin-top: 40px; }
 .cs-sg .pdf-pages { background: #000; }
+.cs-sg .hero-sub { max-width: 760px; margin-inline: auto; line-height: 1.65; }
