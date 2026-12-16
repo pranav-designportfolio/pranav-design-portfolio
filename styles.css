@@ -1937,3 +1937,9 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 /* step label quiet, step name highlighted */
 .jr-text .jr-group-head span { color: var(--muted); }
 .jr-text .jr-group-head h3 { color: var(--accent); }
+
+/* Sri Ganesh brand identity page: gold accent from the brand palette, facts in one row */
+.cs-sg { --accent: #e49c40; }
+@media (min-width: 761px) { .cs-sg .cs-facts { grid-template-columns: repeat(3, 1fr); } }
+.cs-sg .cs-pdf { margin-top: 40px; }
+.cs-sg .pdf-pages { background: #000; }
