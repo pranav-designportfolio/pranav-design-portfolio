@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=169" />
-  <link rel="stylesheet" href="scale.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=170" />
+  <link rel="stylesheet" href="scale.css?v=28" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -64,236 +64,236 @@
     <div class="cs-panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case">
     <div class="container cs-pdf">
       <figure class="p42-screen"><img src="images/project42-cover.jpg?v=3" width="2160" height="1506" alt="Project42 public profile header for Puja Das with verified badge, status chips, in-brief summary, top skills and location" /></figure>
-      <!-- The case study, told as a Project42 profile: every section borrows a pattern from the product itself -->
-      <article class="pd" aria-label="Project42 case study">
-        <div class="pd-bar">
-          <b>Project42</b>
-          <span class="pd-bar-nav" aria-hidden="true"><i>Home</i><i class="is-on">Case study</i><i>Resources</i><i>Inbox</i></span>
-        </div>
+      <!-- The case study as an editorial, poster-style story in Project42's colours -->
+      <article class="cx" aria-label="Project42 case study">
 
-        <!-- PROFILE HEADER -->
-        <header class="pd-profile" id="pd-overview">
-          <div class="pd-banner"><img src="images/p42-banner.jpg" width="1556" height="174" alt="" /></div>
-          <div class="pd-prof-grid">
-            <div class="pd-prof-main">
-              <div class="pd-avatar" aria-hidden="true">P42</div>
-              <h2>Project42 <span class="pd-badge" role="img" aria-label="Verified"></span></h2>
-              <p class="pd-headline">A profile people can <em>trust</em></p>
-              <p class="pd-lede">A verified professional profile where peers leave honest, structured reviews, and work, projects and skills tell the full story.</p>
-              <ul class="pd-status">
-                <li class="is-blue"><i aria-hidden="true">◆</i>Product design</li>
-                <li class="is-green"><i aria-hidden="true">✓</i>Web app</li>
-                <li class="is-yellow"><i aria-hidden="true">★</i>Trust &amp; reviews</li>
-              </ul>
-              <div class="pd-actions">
-                <a class="pd-btn is-ghost" href="#pd-discover">Read the story</a>
-                <button type="button" class="pd-btn" onclick="document.getElementById('tab-ux').click();document.querySelector('.cs-ctas').scrollIntoView({behavior:'smooth',block:'center'})">See the UX</button>
-              </div>
-              <div class="pd-card pd-skills">
-                <h4>Design process</h4>
-                <ol class="pd-steps">
-                  <li><b>01</b><strong>Discover</strong><span>Desk research, competitive analysis</span></li>
-                  <li><b>02</b><strong>Define</strong><span>Assumption-based personas, journey map, "how might we"</span></li>
-                  <li><b>03</b><strong>Structure</strong><span>Information architecture, 8 user flows</span></li>
-                  <li><b>04</b><strong>Surface</strong><span>Visual design, components, final UI</span></li>
-                  <li><b>05</b><strong>Validate</strong><span>Usability test plan and success metrics</span></li>
-                </ol>
-              </div>
-            </div>
-            <div class="pd-prof-side">
-              <div class="pd-dark">
-                <p class="pd-dark-h"><i aria-hidden="true">!</i>Problem statement<small>Why it exists</small></p>
-                <p>Hiring still runs on self-reported claims. Résumés and profiles are written by the person being judged, skill endorsements take one click, and written recommendations are almost always glowing. Verification usually happens late — after an offer — through paid background checks and reference calls.</p>
-              </div>
-              <div class="pd-card">
-                <h4>Project overview</h4>
-                <p>Project42 is a professional profile built on trust: what people who've worked with you say counts for more than what you say about yourself. It brings together verified identity, structured peer reviews, the projects someone actually shipped, and the ideas they learn from — so a recruiter or collaborator can judge a person in minutes, not after weeks of reference calls.</p>
-              </div>
-              <div class="pd-card">
-                <h4>My contributions</h4>
-                <p>I designed the desktop public profile and eight flows behind it — writing and requesting reviews, and a "view all" page for every section. I grounded the work in desk research and a competitive analysis, defined assumption-based personas and a journey map, then built the information architecture, flows and visual design in Figma.</p>
-              </div>
-            </div>
+        <!-- HERO POSTER -->
+        <header class="cx-hero" id="cx-top">
+          <div class="cx-hero-copy">
+            <p class="cx-eyebrow"><span>Project42</span> Case study · Product design</p>
+            <h2 class="cx-display">A profile<br />people can<br /><em>trust.</em></h2>
+            <p class="cx-hero-lede">A verified professional profile where peers leave honest, structured reviews, and work, projects and skills tell the full story.</p>
+            <div class="cx-tags"><span>Product design</span><span>Web app</span><span>Trust &amp; reviews</span></div>
           </div>
-          <blockquote class="pd-hmw"><strong>How might we</strong> give professionals a credible, balanced record of how they work — one that recruiters and collaborators can trust at a glance, and that people feel safe contributing to honestly?</blockquote>
+          <div class="cx-hero-art" aria-hidden="true">
+            <div class="cx-float cx-f1">
+              <div class="cx-mini-head"><i>PD</i><div><b>Puja Das <s class="cx-tick"></s></b><small>Public profile</small></div></div>
+              <div class="cx-mini-chips"><span class="is-blue">Open to hire</span><span class="is-green">Verified identity</span><span class="is-yellow">Freelancer</span></div>
+            </div>
+            <div class="cx-float cx-f2">
+              <p class="cx-mini-lbl"><i class="is-pro"></i>Pros</p><span class="cx-bar" style="--w:92%"></span><span class="cx-bar" style="--w:70%"></span>
+              <p class="cx-mini-lbl"><i class="is-con"></i>Cons</p><span class="cx-bar" style="--w:58%"></span>
+              <div class="cx-rate"><span>Integrity</span><em style="--r:4"></em><span>Intelligence</span><em style="--r:5"></em><span>Energy</span><em style="--r:4"></em></div>
+            </div>
+            <div class="cx-float cx-f3"><s class="cx-tick"></s>Verified workplace</div>
+            <div class="cx-orbit"></div>
+          </div>
         </header>
 
-        <!-- STICKY TABS, like the profile's own section bar -->
-        <nav class="pd-tabs" aria-label="Case study sections">
-          <span class="pd-tabs-who"><i aria-hidden="true">P42</i><span><b>Project42</b><small>Case study by Pranav Kaushik</small></span></span>
-          <span class="pd-tabs-links"><a href="#pd-discover">Discover</a><a href="#pd-define">Define</a><a href="#pd-structure">Structure</a><a href="#pd-surface">Surface</a><a href="#pd-validate">Validate</a></span>
+        <!-- INDEX -->
+        <nav class="cx-index" aria-label="Case study chapters">
+          <a href="#cx-discover"><b>01</b>Discover<small>Desk research, competitive analysis</small></a>
+          <a href="#cx-define"><b>02</b>Define<small>Assumption-based personas, journey map, "how might we"</small></a>
+          <a href="#cx-structure"><b>03</b>Structure<small>Information architecture, 8 user flows</small></a>
+          <a href="#cx-surface"><b>04</b>Surface<small>Visual design, components, final UI</small></a>
+          <a href="#cx-validate"><b>05</b>Validate<small>Usability test plan and success metrics</small></a>
         </nav>
 
-        <!-- STEP 01 -->
-        <section class="pd-sec" id="pd-discover">
-          <p class="pd-kicker">Step 01 · Discover</p>
-          <h3 class="pd-h">Desk research</h3>
-          <p class="pd-intro">Before designing, I looked at published surveys and industry reports on how trustworthy professional claims really are — in the US and in India, where Project42's sample users are based.</p>
-          <p class="pd-count">Spotlights (4)</p>
-          <div class="pd-grid pd-4">
-            <div class="pd-spot"><i aria-hidden="true">★</i><strong>1 in 4</strong><span>US job applicants admit they've lied on their résumé (ResumeBuilder, 2025)</span></div>
-            <div class="pd-spot"><i aria-hidden="true">!</i><strong>11.15%</strong><span>of white-collar employment checks in India flagged a discrepancy (AuthBridge, H1 FY26)</span></div>
-            <div class="pd-spot"><i aria-hidden="true">?</i><strong>56%</strong><span>of job seekers think employers only "sometimes" verify résumé details (Monster, 2026)</span></div>
-            <div class="pd-spot"><i aria-hidden="true">✓</i><strong>100M+</strong><span>LinkedIn members have verified their identity or workplace (LinkedIn)</span></div>
+        <!-- PROBLEM -->
+        <section class="cx-sec cx-light">
+          <p class="cx-label">The problem</p>
+          <p class="cx-statement reveal">Hiring still runs on <mark>self-reported claims.</mark></p>
+          <p class="cx-body cx-cols reveal">Résumés and profiles are written by the person being judged, skill endorsements take one click, and written recommendations are almost always glowing. Verification usually happens late — after an offer — through paid background checks and reference calls.</p>
+          <div class="cx-split reveal">
+            <div>
+              <p class="cx-label">Project overview</p>
+              <p class="cx-body">Project42 is a professional profile built on trust: what people who've worked with you say counts for more than what you say about yourself. It brings together verified identity, structured peer reviews, the projects someone actually shipped, and the ideas they learn from — so a recruiter or collaborator can judge a person in minutes, not after weeks of reference calls.</p>
+            </div>
+            <div>
+              <p class="cx-label">My contributions</p>
+              <p class="cx-body">I designed the desktop public profile and eight flows behind it — writing and requesting reviews, and a "view all" page for every section. I grounded the work in desk research and a competitive analysis, defined assumption-based personas and a journey map, then built the information architecture, flows and visual design in Figma.</p>
+            </div>
           </div>
-          <p class="pd-count">What this told me (4)</p>
-          <div class="pd-grid pd-2 pd-told">
-            <p><strong>Claims aren't enough.</strong> A meaningful share of people stretch the truth, and employment history is the most-failed check in India — so a profile needs evidence, not just statements.</p>
-            <p><strong>Verification works when it's easy.</strong> Over 100 million people verified on LinkedIn once it became free and simple. Trust badges should be visible and effortless.</p>
-            <p><strong>Endorsements are weak signals.</strong> Research on LinkedIn shows simple endorsement counts are easily inflated by self-promotion and "endorse me back" behaviour — reviews need context and weight.</p>
-            <p><strong>Honesty needs safety.</strong> People rarely write critical references publicly, so reviewers need control over who sees what they write.</p>
-          </div>
-
-          <h3 class="pd-h">Competitive analysis</h3>
-          <p class="pd-intro">I compared three products that each solve part of the problem — but none brings verified identity, honest peer reviews and real work together on one profile. So I reviewed each one the Project42 way: pros and cons.</p>
-          <p class="pd-count">Reviews (3)</p>
-          <div class="pd-grid pd-3">
-            <div class="pd-review"><div class="pd-rev-who"><i style="--c:#0c2444">in</i><div><b>LinkedIn</b><span>The default professional profile.</span></div></div><p class="pd-pc is-pro">Pros</p><ul><li>Huge network and reach</li><li>Free identity and workplace verification</li></ul><p class="pd-pc is-con">Cons</p><ul><li>Self-reported history</li><li>One-click endorsements, only-positive recommendations</li></ul></div>
-            <div class="pd-review"><div class="pd-rev-who"><i style="--c:#4cc494">G</i><div><b>Glassdoor</b><span>Anonymous reviews of employers.</span></div></div><p class="pd-pc is-pro">Pros</p><ul><li>Structured pros-and-cons format</li><li>Anonymity encourages honesty</li></ul><p class="pd-pc is-con">Cons</p><ul><li>Reviews companies, not people</li><li>No link to the reviewer's real work</li></ul></div>
-            <div class="pd-review"><div class="pd-rev-who"><i style="--c:#5c94ec">P</i><div><b>Peerlist</b><span>India-founded "proof of work" network.</span></div></div><p class="pd-pc is-pro">Pros</p><ul><li>Pulls real work onto one page</li><li>Verified workplaces and education</li></ul><p class="pd-pc is-con">Cons</p><ul><li>Focused on tech roles</li><li>No peer reviews of how someone works</li></ul></div>
-          </div>
-          <div class="pd-project"><span>The opportunity</span><p>Combine LinkedIn-style verification, Glassdoor's balanced pros-and-cons format and Peerlist's proof of work — but point the reviews at <em>people</em>, tied to real projects.</p></div>
         </section>
 
-        <!-- STEP 02 -->
-        <section class="pd-sec pd-alt" id="pd-define">
-          <p class="pd-kicker">Step 02 · Define</p>
-          <h3 class="pd-h">Personas</h3>
-          <p class="pd-intro">Two people use a profile like this: the person who owns it, and the person judging it. These are assumption-based personas built from the desk research, to be validated with interviews.</p>
-          <div class="pd-grid pd-2">
-            <div class="pd-persona">
-              <div class="pd-persona-top"></div>
-              <i class="pd-persona-av" aria-hidden="true">AR</i>
-              <p class="pd-persona-name">Ananya, 29 <span class="pd-badge" role="img" aria-label="Verified"></span></p>
-              <p class="pd-persona-role">The profile owner · Product manager in Bengaluru, looking for her next role.</p>
-              <q>My résumé says what I did. I want people who worked with me to say how I did it.</q>
-              <p class="pd-lbl">Goals</p><div class="pd-chips"><span>Stand out with proof, not buzzwords</span><span>Show the projects she actually led</span></div>
-              <p class="pd-lbl">Frustrations</p><div class="pd-chips is-warn"><span>Endorsements feel meaningless</span><span>Awkward to ask for recommendations</span></div>
+        <!-- HOW MIGHT WE -->
+        <section class="cx-hmw">
+          <p class="cx-label">How might we</p>
+          <p class="reveal">…give professionals a credible, balanced record of how they work — one that recruiters and collaborators can <em>trust at a glance</em>, and that people feel safe contributing to honestly?</p>
+        </section>
+
+        <!-- 01 DISCOVER -->
+        <section class="cx-sec cx-light" id="cx-discover">
+          <div class="cx-chapter"><b>01</b><div><p class="cx-label">Discover</p><h3>Desk research</h3></div></div>
+          <p class="cx-body cx-intro">Before designing, I looked at published surveys and industry reports on how trustworthy professional claims really are — in the US and in India, where Project42's sample users are based.</p>
+          <div class="cx-stats">
+            <div class="reveal"><strong>1 in 4</strong><span>US job applicants admit they've lied on their résumé</span><small>ResumeBuilder, 2025</small></div>
+            <div class="reveal"><strong>11.15%</strong><span>of white-collar employment checks in India flagged a discrepancy</span><small>AuthBridge, H1 FY26</small></div>
+            <div class="reveal"><strong>56%</strong><span>of job seekers think employers only "sometimes" verify résumé details</span><small>Monster, 2026</small></div>
+            <div class="reveal"><strong>100M+</strong><span>LinkedIn members have verified their identity or workplace</span><small>LinkedIn</small></div>
+          </div>
+          <p class="cx-label cx-gap">What this told me</p>
+          <ol class="cx-insights">
+            <li class="reveal"><b>Claims aren't enough.</b> A meaningful share of people stretch the truth, and employment history is the most-failed check in India — so a profile needs evidence, not just statements.</li>
+            <li class="reveal"><b>Verification works when it's easy.</b> Over 100 million people verified on LinkedIn once it became free and simple. Trust badges should be visible and effortless.</li>
+            <li class="reveal"><b>Endorsements are weak signals.</b> Research on LinkedIn shows simple endorsement counts are easily inflated by self-promotion and "endorse me back" behaviour — reviews need context and weight.</li>
+            <li class="reveal"><b>Honesty needs safety.</b> People rarely write critical references publicly, so reviewers need control over who sees what they write.</li>
+          </ol>
+
+          <h3 class="cx-h">Competitive analysis</h3>
+          <p class="cx-body cx-intro">I compared three products that each solve part of the problem — but none brings verified identity, honest peer reviews and real work together on one profile.</p>
+          <div class="cx-comp">
+            <svg class="cx-venn reveal" viewBox="0 0 400 360" role="img" aria-label="Three overlapping circles: LinkedIn brings verification, Glassdoor balanced pros and cons, Peerlist proof of work. Project42 sits where all three meet.">
+              <circle cx="145" cy="130" r="105" fill="#5c94ec" fill-opacity=".22" stroke="#5c94ec" stroke-width="1.5" />
+              <circle cx="255" cy="130" r="105" fill="#4cc494" fill-opacity=".22" stroke="#4cc494" stroke-width="1.5" />
+              <circle cx="200" cy="225" r="105" fill="#e7b82f" fill-opacity=".2" stroke="#e7b82f" stroke-width="1.5" />
+              <text x="105" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#0c2444">LinkedIn</text>
+              <text x="105" y="114" text-anchor="middle" font-size="11.5" fill="#374151">verification</text>
+              <text x="295" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#0c2444">Glassdoor</text>
+              <text x="295" y="114" text-anchor="middle" font-size="11.5" fill="#374151">pros &amp; cons</text>
+              <text x="200" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#0c2444">Peerlist</text>
+              <text x="200" y="309" text-anchor="middle" font-size="11.5" fill="#374151">proof of work</text>
+              <circle cx="200" cy="164" r="34" fill="#061822" />
+              <text x="200" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">P42</text>
+            </svg>
+            <div class="cx-comp-list">
+              <div class="reveal"><h4>LinkedIn <small>The default professional profile.</small></h4><p class="is-pro">Huge network and reach · Free identity and workplace verification</p><p class="is-con">Self-reported history · One-click endorsements, only-positive recommendations</p></div>
+              <div class="reveal"><h4>Glassdoor <small>Anonymous reviews of employers.</small></h4><p class="is-pro">Structured pros-and-cons format · Anonymity encourages honesty</p><p class="is-con">Reviews companies, not people · No link to the reviewer's real work</p></div>
+              <div class="reveal"><h4>Peerlist <small>India-founded "proof of work" network.</small></h4><p class="is-pro">Pulls real work onto one page · Verified workplaces and education</p><p class="is-con">Focused on tech roles · No peer reviews of how someone works</p></div>
             </div>
-            <div class="pd-persona">
-              <div class="pd-persona-top" style="--t:#4cc494"></div>
-              <i class="pd-persona-av" style="--a:#4cc494" aria-hidden="true">RM</i>
-              <p class="pd-persona-name">Rahul, 36 <span class="pd-badge" role="img" aria-label="Verified"></span></p>
-              <p class="pd-persona-role">The recruiter · Talent lead hiring for a fast-growing startup.</p>
+          </div>
+          <p class="cx-opp reveal"><span>The opportunity</span>Combine LinkedIn-style verification, Glassdoor's balanced pros-and-cons format and Peerlist's proof of work — but point the reviews at <em>people</em>, tied to real projects.</p>
+        </section>
+
+        <!-- 02 DEFINE -->
+        <section class="cx-sec cx-dark" id="cx-define">
+          <div class="cx-chapter"><b>02</b><div><p class="cx-label">Define</p><h3>Personas</h3></div></div>
+          <p class="cx-body cx-intro">Two people use a profile like this: the person who owns it, and the person judging it. These are assumption-based personas built from the desk research, to be validated with interviews.</p>
+          <div class="cx-personas">
+            <div class="cx-persona reveal" style="--p:#5c94ec">
+              <div class="cx-persona-top"><i>AR</i><div><b>Ananya, 29</b><small>The profile owner</small></div></div>
+              <q>My résumé says what I did. I want people who worked with me to say how I did it.</q>
+              <p class="cx-persona-role">Product manager in Bengaluru, looking for her next role.</p>
+              <div class="cx-gf"><p><b>Goals</b>Stand out with proof, not buzzwords · Show the projects she actually led</p><p><b>Frustrations</b>Endorsements feel meaningless · Awkward to ask for recommendations</p></div>
+            </div>
+            <div class="cx-persona reveal" style="--p:#4cc494">
+              <div class="cx-persona-top"><i>RM</i><div><b>Rahul, 36</b><small>The recruiter</small></div></div>
               <q>I need to know if a candidate is real and good before I spend a week on interviews.</q>
-              <p class="pd-lbl">Goals</p><div class="pd-chips"><span>Judge credibility in minutes</span><span>See honest feedback, not just praise</span></div>
-              <p class="pd-lbl">Frustrations</p><div class="pd-chips is-warn"><span>Discrepancies found only at background check</span><span>Reference calls are slow and scripted</span></div>
+              <p class="cx-persona-role">Talent lead hiring for a fast-growing startup.</p>
+              <div class="cx-gf"><p><b>Goals</b>Judge credibility in minutes · See honest feedback, not just praise</p><p><b>Frustrations</b>Discrepancies found only at background check · Reference calls are slow and scripted</p></div>
             </div>
           </div>
 
-          <h3 class="pd-h">User journey</h3>
-          <p class="pd-intro">Ananya's journey from deciding to build a trusted profile to being discovered — and where the design steps in. Laid out like a work-experience timeline: each stage on the left, the design response as a navy project card on the right.</p>
-          <ol class="pd-timeline">
-            <li><div class="pd-tl-stage"><b>Stage 1</b><h5>Sets up her profile</h5><dl><dt>Doing</dt><dd>Adds roles, skills and a short brief</dd><dt>Feeling</dt><dd>Hopeful, but it looks like every other profile</dd></dl></div><div class="pd-tl-card"><span>Design response</span><p>"What I'm working on" and status chips make it personal and current</p></div></li>
-            <li><div class="pd-tl-stage"><b>Stage 2</b><h5>Gets verified</h5><dl><dt>Doing</dt><dd>Verifies identity and workplaces</dd><dt>Thinking</dt><dd>"Is this worth the effort?"</dd></dl></div><div class="pd-tl-card"><span>Design response</span><p>Badges appear right under her name and on each workplace</p></div></li>
-            <li><div class="pd-tl-stage"><b>Stage 3</b><h5>Asks for reviews</h5><dl><dt>Doing</dt><dd>Requests reviews from past managers and peers</dd><dt>Feeling</dt><dd>Awkward asking</dd></dl></div><div class="pd-tl-card"><span>Design response</span><p>A personalised-note request with an example of what to write</p></div></li>
-            <li><div class="pd-tl-stage"><b>Stage 4</b><h5>Reviewers write honestly</h5><dl><dt>Doing</dt><dd>Colleagues say how they know her, then add pros and cons</dd><dt>Thinking</dt><dd>"Will she see my criticism?"</dd></dl></div><div class="pd-tl-card"><span>Design response</span><p>Public, private or anonymous visibility; work-only guidelines</p></div></li>
-            <li><div class="pd-tl-stage"><b>Stage 5</b><h5>Shows her work</h5><dl><dt>Doing</dt><dd>Links projects to roles and contributors</dd><dt>Feeling</dt><dd>Proud — her work speaks for itself</dd></dl></div><div class="pd-tl-card"><span>Design response</span><p>Navy project cards next to each position</p></div></li>
-            <li><div class="pd-tl-stage"><b>Stage 6</b><h5>Gets discovered</h5><dl><dt>Doing</dt><dd>Rahul scans her profile, then messages her</dd><dt>Thinking</dt><dd>"This person checks out."</dd></dl></div><div class="pd-tl-card"><span>Design response</span><p>Sticky Message and Review bar; reviews right after the header</p></div></li>
+          <h3 class="cx-h">User journey</h3>
+          <p class="cx-body cx-intro">Ananya's journey from deciding to build a trusted profile to being discovered — and where the design steps in. The line traces how she feels at each stage.</p>
+          <div class="cx-journey">
+            <svg class="cx-curve reveal" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="cxg" x1="0" x2="1"><stop offset="0" stop-color="#5c94ec" /><stop offset="1" stop-color="#4cc494" /></linearGradient></defs>
+              <path d="M50 70 C 90 70, 120 84, 150 86 S 220 118, 250 120 S 320 112, 350 110 S 420 34, 450 30 S 520 16, 550 14" fill="none" stroke="url(#cxg)" stroke-width="3" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="cx-dots" aria-hidden="true"><i style="--i:0;--y:70"></i><i style="--i:1;--y:86"></i><i style="--i:2;--y:120"></i><i style="--i:3;--y:110"></i><i style="--i:4;--y:30"></i><i style="--i:5;--y:14"></i></div>
+            <ol class="cx-stages">
+              <li><b>Sets up her profile</b><p><em>Doing</em>Adds roles, skills and a short brief</p><p><em>Feeling</em>Hopeful, but it looks like every other profile</p><p class="cx-resp"><em>Design response</em>"What I'm working on" and status chips make it personal and current</p></li>
+              <li><b>Gets verified</b><p><em>Doing</em>Verifies identity and workplaces</p><p><em>Thinking</em>"Is this worth the effort?"</p><p class="cx-resp"><em>Design response</em>Badges appear right under her name and on each workplace</p></li>
+              <li><b>Asks for reviews</b><p><em>Doing</em>Requests reviews from past managers and peers</p><p><em>Feeling</em>Awkward asking</p><p class="cx-resp"><em>Design response</em>A personalised-note request with an example of what to write</p></li>
+              <li><b>Reviewers write honestly</b><p><em>Doing</em>Colleagues say how they know her, then add pros and cons</p><p><em>Thinking</em>"Will she see my criticism?"</p><p class="cx-resp"><em>Design response</em>Public, private or anonymous visibility; work-only guidelines</p></li>
+              <li><b>Shows her work</b><p><em>Doing</em>Links projects to roles and contributors</p><p><em>Feeling</em>Proud — her work speaks for itself</p><p class="cx-resp"><em>Design response</em>Navy project cards next to each position</p></li>
+              <li><b>Gets discovered</b><p><em>Doing</em>Rahul scans her profile, then messages her</p><p><em>Thinking</em>"This person checks out."</p><p class="cx-resp"><em>Design response</em>Sticky Message and Review bar; reviews right after the header</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 03 STRUCTURE -->
+        <section class="cx-sec cx-light" id="cx-structure">
+          <div class="cx-chapter"><b>03</b><div><p class="cx-label">Structure</p><h3>Solution</h3></div></div>
+          <p class="cx-body cx-intro">Three ideas shape the design:</p>
+          <ol class="cx-ideas">
+            <li class="reveal" style="--c:#4cc494"><b>1</b><div><h4>Trust signals first</h4><p>Verified identity, verified workplaces and status chips sit right under the name.</p></div></li>
+            <li class="reveal" style="--c:#5c94ec"><b>2</b><div><h4>Structured, balanced reviews</h4><p>Reviews need pros <em>and</em> cons, context about the relationship, and a choice of visibility.</p></div></li>
+            <li class="reveal" style="--c:#e7b82f"><b>3</b><div><h4>Work tied to proof</h4><p>Roles link to the projects shipped there, with contributors and reviews attached.</p></div></li>
+          </ol>
+
+          <h3 class="cx-h">Information architecture</h3>
+          <p class="cx-body cx-intro">The public profile shows the highlights of each section, ordered by how much trust they build — reviews come straight after the header. Every section then has its own "view all" page with filters.</p>
+          <div class="cx-tree reveal">
+            <p class="cx-root">Public profile</p>
+            <ul>
+              <li class="is-blue"><b>Profile header</b><span>Name, verified badge, headline</span><span>Open to hire · Verified identity · Freelancer</span><span>Message, Review, more</span><span>What I'm working on</span><span>In brief, top skills, location</span></li>
+              <li class="is-green"><b>Trust</b><span>Reviews (pros, cons, ratings)</span><span>Spotlights &amp; awards</span><span>Write a review</span><span>Request a review</span></li>
+              <li><b>Work</b><span>Work experience</span><span>Positions</span><span>Projects &amp; contributors</span><span>Technical skills</span></li>
+              <li><b>Learning</b><span>Brain food: books, videos, podcasts, articles, TV shows</span><span>Education</span><span>Courses &amp; certifications</span></li>
+              <li><b>Beyond work</b><span>Memberships</span><span>Accomplishments &amp; publications</span><span>Volunteer work</span><span>Featured</span><span>Find me on</span></li>
+            </ul>
+            <p class="cx-leaf"><b>Every section → View-all pages</b><span>Breadcrumb back to profile</span><span>Filter by company or category</span><span>Explore more</span></p>
+          </div>
+
+          <h3 class="cx-h">User flows</h3>
+          <p class="cx-body cx-intro">I designed eight flows from the profile:</p>
+          <ol class="cx-flows">
+            <li class="is-key"><b>1.1</b><div><h4>Write a review</h4><p class="cx-path"><i>How you know the person</i><i>link to a project</i><i>pros and cons with visibility</i><i>submitted.</i></p></div></li>
+            <li class="is-key"><b>1.2</b><div><h4>Request a review</h4><p class="cx-path"><i>Write a personalised note</i><i>submit</i><i>success.</i></p></div></li>
+            <li><b>2</b><div><h4>View all reviews</h4><p>Awards and reviews, filtered by company, with likes and comments.</p></div></li>
+            <li><b>3</b><div><h4>View all work experiences</h4><p>Every position, filterable by company.</p></div></li>
+            <li><b>4</b><div><h4>View all projects</h4><p>Projects filtered by company, an expanded project view and contributors.</p></div></li>
+            <li><b>5</b><div><h4>View all brain food</h4><p>Books, videos, podcasts, articles and TV shows.</p></div></li>
+            <li><b>6</b><div><h4>Education &amp; memberships</h4><p>Full lists, with members of each membership.</p></div></li>
+            <li><b>7–8</b><div><h4>Accomplishments, courses, volunteer work &amp; featured</h4><p>Full lists with an author panel for publications.</p></div></li>
           </ol>
         </section>
 
-        <!-- STEP 03 -->
-        <section class="pd-sec" id="pd-structure">
-          <p class="pd-kicker">Step 03 · Structure</p>
-          <h3 class="pd-h">Solution</h3>
-          <p class="pd-intro">Three ideas shape the design:</p>
-          <ul class="pd-status pd-ideas">
-            <li class="is-green"><i aria-hidden="true">✓</i><span><b>Trust signals first</b>Verified identity, verified workplaces and status chips sit right under the name.</span></li>
-            <li class="is-blue"><i aria-hidden="true">✎</i><span><b>Structured, balanced reviews</b>Reviews need pros <em>and</em> cons, context about the relationship, and a choice of visibility.</span></li>
-            <li class="is-yellow"><i aria-hidden="true">◆</i><span><b>Work tied to proof</b>Roles link to the projects shipped there, with contributors and reviews attached.</span></li>
-          </ul>
-
-          <h3 class="pd-h">Information architecture</h3>
-          <p class="pd-intro">The public profile shows the highlights of each section, ordered by how much trust they build — reviews come straight after the header. Every section then has its own "view all" page with filters.</p>
-          <div class="pd-ia">
-            <div class="pd-ia-page" aria-label="The profile page, top to bottom">
-              <div class="pd-ia-row is-head"><b>1</b><h5>Profile header</h5><ul><li>Name, verified badge, headline</li><li>Open to hire · Verified identity · Freelancer</li><li>Message, Review, more</li><li>What I'm working on</li><li>In brief, top skills, location</li></ul></div>
-              <div class="pd-ia-row is-trust"><b>2</b><h5>Trust</h5><ul><li>Reviews (pros, cons, ratings)</li><li>Spotlights &amp; awards</li><li>Write a review</li><li>Request a review</li></ul></div>
-              <div class="pd-ia-row"><b>3</b><h5>Work</h5><ul><li>Work experience</li><li>Positions</li><li>Projects &amp; contributors</li><li>Technical skills</li></ul></div>
-              <div class="pd-ia-row"><b>4</b><h5>Learning</h5><ul><li>Brain food: books, videos, podcasts, articles, TV shows</li><li>Education</li><li>Courses &amp; certifications</li></ul></div>
-              <div class="pd-ia-row"><b>5</b><h5>Beyond work</h5><ul><li>Memberships</li><li>Accomplishments &amp; publications</li><li>Volunteer work</li><li>Featured</li><li>Find me on</li></ul></div>
-            </div>
-            <div class="pd-ia-side">
-              <p class="pd-ia-arrow">Every section →</p>
-              <div class="pd-ia-row is-viewall"><h5>View-all pages</h5><ul><li>Breadcrumb back to profile</li><li>Filter by company or category</li><li>Explore more</li></ul></div>
-            </div>
-          </div>
-
-          <h3 class="pd-h">User flows</h3>
-          <p class="pd-intro">I designed eight flows from the profile:</p>
-          <div class="pd-grid pd-2 pd-flows">
-            <div><b>1.1</b><p><strong>Write a review</strong><span class="pd-path"><i>How you know the person</i><i>link to a project</i><i>pros and cons with visibility</i><i>submitted.</i></span></p></div>
-            <div><b>1.2</b><p><strong>Request a review</strong><span class="pd-path"><i>Write a personalised note</i><i>submit</i><i>success.</i></span></p></div>
-            <div><b>2</b><p><strong>View all reviews</strong>Awards and reviews, filtered by company, with likes and comments.</p></div>
-            <div><b>3</b><p><strong>View all work experiences</strong>Every position, filterable by company.</p></div>
-            <div><b>4</b><p><strong>View all projects</strong>Projects filtered by company, an expanded project view and contributors.</p></div>
-            <div><b>5</b><p><strong>View all brain food</strong>Books, videos, podcasts, articles and TV shows.</p></div>
-            <div><b>6</b><p><strong>Education &amp; memberships</strong>Full lists, with members of each membership.</p></div>
-            <div><b>7–8</b><p><strong>Accomplishments, courses, volunteer work &amp; featured</strong>Full lists with an author panel for publications.</p></div>
-          </div>
-
-          <h3 class="pd-h">The review flow, step by step</h3>
-          <p class="pd-intro">The most important flow — because reviews are only valuable if people write them honestly.</p>
-          <div class="pd-grid pd-2">
-            <figure class="pd-fig"><div class="pd-shot"><img src="images/p42-write-1.jpg" width="1440" height="900" alt="Review step 1: how do you know Puja, with an option to link the review to a project" loading="lazy" /><i class="pd-prog" style="--p:50%"></i></div><figcaption><b>Context first.</b> Saying how you know the person — and linking a project — makes each review easier to judge.</figcaption></figure>
-            <figure class="pd-fig"><div class="pd-shot"><img src="images/p42-write-2.jpg" width="1440" height="900" alt="Review step 2: required pros and cons with 140-character limits and a visibility menu" loading="lazy" /><i class="pd-prog" style="--p:100%"></i></div><figcaption><b>Balanced by design.</b> Pros and cons are both required, short limits keep it specific, and visibility is the reviewer's choice.</figcaption></figure>
+        <!-- REVIEW FLOW SHOWCASE -->
+        <section class="cx-sec cx-blue">
+          <p class="cx-label">The review flow, step by step</p>
+          <p class="cx-statement">The most important flow — because reviews are only valuable if people write them <em>honestly.</em></p>
+          <div class="cx-shots">
+            <figure class="cx-shot reveal"><img src="images/p42-write-1.jpg" width="1440" height="900" alt="Review step 1: how do you know Puja, with an option to link the review to a project" loading="lazy" /><figcaption><b>Step 1 · Context first.</b> Saying how you know the person — and linking a project — makes each review easier to judge.</figcaption></figure>
+            <figure class="cx-shot reveal"><img src="images/p42-write-2.jpg" width="1440" height="900" alt="Review step 2: required pros and cons with 140-character limits and a visibility menu" loading="lazy" /><figcaption><b>Step 2 · Balanced by design.</b> Pros and cons are both required, short limits keep it specific, and visibility is the reviewer's choice.</figcaption></figure>
           </div>
         </section>
 
-        <!-- STEP 04 -->
-        <section class="pd-sec pd-alt" id="pd-surface">
-          <p class="pd-kicker">Step 04 · Surface</p>
-          <h3 class="pd-h">Visual design</h3>
-          <p class="pd-intro">A calm, light interface with a dark navigation bar and one confident blue for actions. Career information is dense, so colour is used sparingly: green only for verification, navy to make projects stand out, and soft tints for status chips.</p>
-          <div class="pd-swatches">
+        <!-- 04 SURFACE -->
+        <section class="cx-sec cx-light" id="cx-surface">
+          <div class="cx-chapter"><b>04</b><div><p class="cx-label">Surface</p><h3>Visual design</h3></div></div>
+          <p class="cx-body cx-intro">A calm, light interface with a dark navigation bar and one confident blue for actions. Career information is dense, so colour is used sparingly: green only for verification, navy to make projects stand out, and soft tints for status chips.</p>
+          <div class="cx-palette reveal">
+            <div style="--c:#F7F8FA" class="is-light is-big"><b>#F7F8FA</b><span>Page background</span></div>
+            <div style="--c:#061822"><b>#061822</b><span>Navigation</span></div>
+            <div style="--c:#0C2444"><b>#0C2444</b><span>Project cards</span></div>
             <div style="--c:#5C94EC"><b>#5C94EC</b><span>Actions &amp; links</span></div>
-            <div style="--c:#061822" class="is-dark"><b>#061822</b><span>Navigation</span></div>
-            <div style="--c:#0C2444" class="is-dark"><b>#0C2444</b><span>Project cards</span></div>
             <div style="--c:#4CC494"><b>#4CC494</b><span>Verified</span></div>
             <div style="--c:#ECECFC" class="is-light"><b>#ECECFC</b><span>Chips</span></div>
-            <div style="--c:#F7F8FA" class="is-light"><b>#F7F8FA</b><span>Page background</span></div>
           </div>
-          <p class="pd-note">Colours sampled from the final screens.</p>
-          <div class="pd-grid pd-3 pd-comps">
-            <div class="pd-card"><div class="pd-demo" aria-hidden="true"><span class="pd-mini is-blue">Open to hire</span><span class="pd-mini is-green">Verified identity</span><span class="pd-mini is-yellow">Freelancer</span></div><h4>Trust components</h4><p>Verified badges, status chips (Open to hire, Verified identity, Freelancer) and "Verified workplace" tags.</p></div>
-            <div class="pd-card"><div class="pd-demo" aria-hidden="true"><span class="pd-line is-pro"></span><span class="pd-line"></span><span class="pd-line is-con"></span><span class="pd-line is-short"></span></div><h4>Review cards</h4><p>Reviewer and relationship, pros and cons with "Read more", ratings for Integrity, Intelligence and Energy, and reactions.</p></div>
-            <div class="pd-card"><div class="pd-demo is-crumb" aria-hidden="true"><span>Profile</span><span>Reviews</span><span class="is-on">Filter by</span></div><h4>Patterns</h4><p>A sticky profile bar, filter panels, breadcrumbs and "Explore more" tiles shared across every view-all page.</p></div>
+          <p class="cx-note">Colours sampled from the final screens.</p>
+          <div class="cx-kit">
+            <div class="reveal"><div class="cx-kit-demo"><span class="cx-chip is-blue">Open to hire</span><span class="cx-chip is-green">Verified identity</span><span class="cx-chip is-yellow">Freelancer</span></div><h4>Trust components</h4><p>Verified badges, status chips (Open to hire, Verified identity, Freelancer) and "Verified workplace" tags.</p></div>
+            <div class="reveal"><div class="cx-kit-demo is-col"><span class="cx-bar is-pro" style="--w:70%"></span><span class="cx-bar" style="--w:95%"></span><span class="cx-bar is-con" style="--w:55%"></span><span class="cx-bar" style="--w:80%"></span></div><h4>Review cards</h4><p>Reviewer and relationship, pros and cons with "Read more", ratings for Integrity, Intelligence and Energy, and reactions.</p></div>
+            <div class="reveal"><div class="cx-kit-demo"><span class="cx-crumb">Profile / Reviews</span><span class="cx-filter">Filter by</span></div><h4>Patterns</h4><p>A sticky profile bar, filter panels, breadcrumbs and "Explore more" tiles shared across every view-all page.</p></div>
           </div>
-          <div class="pd-dark pd-final">
-            <div><p class="pd-dark-h">Final design</p><p>See the full profile, the review flows and every "view all" page in the <strong>UX</strong> tab.</p></div>
-            <button type="button" class="pd-btn" onclick="document.getElementById('tab-ux').click();document.querySelector('.cs-ctas').scrollIntoView({behavior:'smooth',block:'center'})">Open the UX tab</button>
-          </div>
+          <button type="button" class="cx-cta reveal" onclick="document.getElementById('tab-ux').click();document.querySelector('.cs-ctas').scrollIntoView({behavior:'smooth',block:'center'})"><span class="cx-label">Final design · Open the UX tab</span><span>See the full profile, the review flows and every "view all" page in the <strong>UX</strong> tab.</span><i aria-hidden="true">→</i></button>
         </section>
 
-        <!-- STEP 05 -->
-        <section class="pd-sec" id="pd-validate">
-          <p class="pd-kicker">Step 05 · Validate</p>
-          <h3 class="pd-h">How I'd validate it</h3>
-          <p class="pd-intro">The next step is testing with real profile owners, reviewers and recruiters. My plan:</p>
-          <div class="pd-modal">
-            <p class="pd-modal-h">Request a review <small>· from real users</small></p>
-            <ul class="pd-todo">
-              <li><b>Recruiter test</b>Give five recruiters a profile and ask them to decide whether to interview the person. Measure time to decision and confidence.</li>
-              <li><b>Reviewer test</b>Ask colleagues to write a review. Check how many complete it, and whether they write genuine cons when visibility is private or anonymous.</li>
-              <li><b>Request test</b>Compare response rates for review requests with and without a personalised note.</li>
-              <li><b>Success metrics</b>Review completion rate, share of reviews with meaningful cons, and profile-to-message conversion.</li>
-            </ul>
-          </div>
+        <!-- 05 VALIDATE -->
+        <section class="cx-sec cx-light cx-tint" id="cx-validate">
+          <div class="cx-chapter"><b>05</b><div><p class="cx-label">Validate</p><h3>How I'd validate it</h3></div></div>
+          <p class="cx-body cx-intro">The next step is testing with real profile owners, reviewers and recruiters. My plan:</p>
+          <ol class="cx-tests">
+            <li class="reveal"><h4>Recruiter test</h4><p>Give five recruiters a profile and ask them to decide whether to interview the person. Measure time to decision and confidence.</p></li>
+            <li class="reveal"><h4>Reviewer test</h4><p>Ask colleagues to write a review. Check how many complete it, and whether they write genuine cons when visibility is private or anonymous.</p></li>
+            <li class="reveal"><h4>Request test</h4><p>Compare response rates for review requests with and without a personalised note.</p></li>
+            <li class="reveal"><h4>Success metrics</h4><p>Review completion rate, share of reviews with meaningful cons, and profile-to-message conversion.</p></li>
+          </ol>
+        </section>
 
-          <h3 class="pd-h">What I learned</h3>
-          <p class="pd-intro">Written the only fitting way: as a Project42 review of my own work.</p>
-          <div class="pd-review pd-self">
-            <div class="pd-rev-who"><i style="--c:#061822">PK</i><div><b>Pranav Kaushik <span class="pd-badge" role="img" aria-label="Verified"></span></b><span>Designed this project · UI/UX Designer</span></div><em class="pd-vis">Public</em></div>
-            <p class="pd-pc is-pro">Pros</p>
-            <p>Designing for trust is designing for honesty — and honesty needs safety. Requiring both pros and cons, and letting reviewers choose who sees their words, mattered more than any visual detail.</p>
-            <p>I also learned to manage density. A career has a lot of sections, so a clear order (trust first), one repeated "view all" pattern and very restrained colour kept the profile scannable.</p>
-            <p class="pd-pc is-con">Cons</p>
-            <p>Next time I'd run interviews earlier to validate the personas before building out all eight flows.</p>
+        <!-- LEARNINGS -->
+        <section class="cx-sec cx-dark cx-learn">
+          <p class="cx-label">What I learned</p>
+          <p class="cx-quote reveal">Designing for trust is designing for honesty — and honesty needs safety.</p>
+          <div class="cx-split reveal">
+            <p class="cx-body">Requiring both pros and cons, and letting reviewers choose who sees their words, mattered more than any visual detail.</p>
+            <p class="cx-body">I also learned to manage density. A career has a lot of sections, so a clear order (trust first), one repeated "view all" pattern and very restrained colour kept the profile scannable. Next time I'd run interviews earlier to validate the personas before building out all eight flows.</p>
           </div>
-
-          <div class="pd-sources">
-            <p class="pd-count">Featured · Sources (6)</p>
+          <div class="cx-sources">
+            <p class="cx-label">Sources</p>
             <ul>
               <li><a href="https://www.resumebuilder.com/1-4-americans-have-lied-on-their-resume/" target="_blank" rel="noopener">ResumeBuilder — 1 in 4 Americans have lied on their résumé (2025)</a></li>
               <li><a href="https://authbridge.com/newsroom/authbridge-releases-workforce-fraud-files-h1-fy26-hiring-discrepancies-persist-across-white-collar-and-gig-workforce/" target="_blank" rel="noopener">AuthBridge — Workforce Fraud Files H1 FY26</a></li>
@@ -303,24 +303,9 @@
               <li><a href="https://techcrunch.com/2023/01/23/hubspot-dharmesh-shah-peerlist-investment-linkedin-alternative/" target="_blank" rel="noopener">TechCrunch — Peerlist, a proof-of-work LinkedIn alternative</a></li>
             </ul>
           </div>
+          <p class="cx-end">Project42<span>Case study · Pranav Kaushik, UI/UX Designer</span></p>
         </section>
-
-        <footer class="pd-foot"><b>Project42</b><span>Case study · Pranav Kaushik, UI/UX Designer</span></footer>
       </article>
-      <script>
-        // Case study tab bar: highlight the section being read
-        (function () {
-          var links = [].slice.call(document.querySelectorAll(".pd-tabs-links a"));
-          if (!links.length || !("IntersectionObserver" in window)) return;
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              links.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id); });
-            });
-          }, { rootMargin: "-35% 0px -60% 0px" });
-          links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
-        })();
-      </script>
     </div>
     </div>
 
