@@ -23,8 +23,17 @@
     .bk-dl { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--lime); color: #1a1015; }
     .bk-dl:hover { filter: brightness(1.06); }
     .bk-pages { display: grid; gap: 0; width: min(1024px, 100%); margin: 28px auto 64px; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); }
-    .bk-pages img { display: block; width: 100%; height: auto; background: #000; }
+    .bk-pages img { display: block; width: 100%; height: auto; background: #000; scroll-margin-top: 64px; }
     @media (max-width: 640px) { .bk-title small, .bk-count { display: none; } .bk-pages { margin-top: 0; border-radius: 0; } }
+    /* Big screens: the brand book and its bar grow with the window, like the rest of the site */
+    @media (min-width: 1441px) {
+      :root { --k: clamp(1px, min(100vw / 1440, 100vh / 900), 1.4px); }
+      body { font-size: calc(15 * var(--k)); }
+      .bk-pages { width: min(calc(1024 * var(--k)), 100%); }
+      .bk-bar { padding: calc(14 * var(--k)) max(16px, calc((100vw - 1024 * var(--k)) / 2)); }
+      .bk-back, .bk-dl { font-size: calc(14 * var(--k)); }
+      .bk-count, .bk-title small { font-size: calc(13 * var(--k)); }
+    }
   </style>
 </head>
 <body>
@@ -36,18 +45,18 @@
   </header>
   <main>
     <div class="bk-pages">
-      <img src="images/sg-book/p01.jpg" width="1536" height="1617" alt="Sri Ganesh brand identity, page 1" />
-      <img src="images/sg-book/p02.jpg" width="1536" height="1576" alt="Sri Ganesh brand identity, page 2" />
-      <img src="images/sg-book/p03.jpg" width="1536" height="1582" alt="Sri Ganesh brand identity, page 3" loading="lazy" />
-      <img src="images/sg-book/p04.jpg" width="1536" height="1750" alt="Sri Ganesh brand identity, page 4" loading="lazy" />
-      <img src="images/sg-book/p05.jpg" width="1536" height="1224" alt="Sri Ganesh brand identity, page 5" loading="lazy" />
-      <img src="images/sg-book/p06.jpg" width="1536" height="1908" alt="Sri Ganesh brand identity, page 6" loading="lazy" />
-      <img src="images/sg-book/p07.jpg" width="1536" height="1810" alt="Sri Ganesh brand identity, page 7" loading="lazy" />
-      <img src="images/sg-book/p08.jpg" width="1536" height="1383" alt="Sri Ganesh brand identity, page 8" loading="lazy" />
-      <img src="images/sg-book/p09.jpg" width="1536" height="2131" alt="Sri Ganesh brand identity, page 9" loading="lazy" />
-      <img src="images/sg-book/p10.jpg" width="1536" height="2143" alt="Sri Ganesh brand identity, page 10" loading="lazy" />
-      <img src="images/sg-book/p11.jpg" width="1536" height="2116" alt="Sri Ganesh brand identity, page 11" loading="lazy" />
-      <img src="images/sg-book/p12.jpg" width="1536" height="1627" alt="Sri Ganesh brand identity, page 12" loading="lazy" />
+      <img src="images/sg-book/p01.jpg" width="1536" height="1617" id="p1" alt="Sri Ganesh brand identity, page 1" />
+      <img src="images/sg-book/p02.jpg" width="1536" height="1576" id="p2" alt="Sri Ganesh brand identity, page 2" />
+      <img src="images/sg-book/p03.jpg" width="1536" height="1582" id="p3" alt="Sri Ganesh brand identity, page 3" loading="lazy" />
+      <img src="images/sg-book/p04.jpg" width="1536" height="1750" id="p4" alt="Sri Ganesh brand identity, page 4" loading="lazy" />
+      <img src="images/sg-book/p05.jpg" width="1536" height="1224" id="p5" alt="Sri Ganesh brand identity, page 5" loading="lazy" />
+      <img src="images/sg-book/p06.jpg" width="1536" height="1908" id="p6" alt="Sri Ganesh brand identity, page 6" loading="lazy" />
+      <img src="images/sg-book/p07.jpg" width="1536" height="1810" id="p7" alt="Sri Ganesh brand identity, page 7" loading="lazy" />
+      <img src="images/sg-book/p08.jpg" width="1536" height="1383" id="p8" alt="Sri Ganesh brand identity, page 8" loading="lazy" />
+      <img src="images/sg-book/p09.jpg" width="1536" height="2131" id="p9" alt="Sri Ganesh brand identity, page 9" loading="lazy" />
+      <img src="images/sg-book/p10.jpg" width="1536" height="2143" id="p10" alt="Sri Ganesh brand identity, page 10" loading="lazy" />
+      <img src="images/sg-book/p11.jpg" width="1536" height="2116" id="p11" alt="Sri Ganesh brand identity, page 11" loading="lazy" />
+      <img src="images/sg-book/p12.jpg" width="1536" height="1627" id="p12" alt="Sri Ganesh brand identity, page 12" loading="lazy" />
     </div>
   </main>
   <script>

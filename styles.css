@@ -1680,3 +1680,260 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .br-open { margin-left: auto; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); transition: background .25s ease, color .25s ease, border-color .25s ease !important; }
 .br-card:hover .br-open { background: var(--purple); border-color: var(--purple); color: var(--on-accent); }
 .br-thumb img { object-position: 50% 0; }
+/* Smaller step icons in the project stories (shrunk around their own centre, a
+   little closer to the line; strokes thickened so they stay crisp at the smaller size) */
+.ps .ps-scene .ps-pop { transform: translateY(8px) scale(.68); }
+.ps .ps-scene .ps-i { stroke-width: 2.8; }
+.ps .ps-scene .ps-ck2 { stroke-width: 3; }
+
+/* ---------- Branding card: an expanding strip gallery (like Visual Electric's).
+   Tall image strips in a row; the one you hover opens wide and shows its label,
+   its neighbours open a little. The first strip is open until you hover. ---------- */
+.sg-card { padding: 14px; border-radius: 26px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 75%, transparent); }
+.sg-strips { display: flex; gap: 10px; height: clamp(320px, 38vw, 460px); }
+.sg-strip {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 16px; background: #0b0607;
+  transition: flex .7s cubic-bezier(.22, .8, .24, 1) !important;
+}
+.sg-strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+  filter: saturate(.8) brightness(.78); transition: filter .6s ease, transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
+.sg-strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 7, 9, .85), rgba(12, 7, 9, 0) 45%); opacity: 0; transition: opacity .5s ease !important; }
+.sg-cap { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; display: grid; gap: 2px; color: #f1eae1;
+  opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s cubic-bezier(.22, .8, .24, 1) !important; white-space: nowrap; }
+.sg-cap b { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.sg-cap span { font-size: 13px; font-style: italic; color: rgba(241, 234, 225, .75); }
+/* open strip: wide, full colour, label in */
+.sg-strip.is-open, .sg-strips:hover .sg-strip:hover { flex-grow: 7; }
+.sg-strips:hover .sg-strip.is-open:not(:hover) { flex-grow: 1; }
+.sg-strips:hover .sg-strip:has(+ .sg-strip:hover), .sg-strips:hover .sg-strip:hover + .sg-strip { flex-grow: 1.7; }
+.sg-strip.is-open img, .sg-strips:hover .sg-strip:hover img { filter: none; transform: scale(1.02); }
+.sg-strips:hover .sg-strip.is-open:not(:hover) img { filter: saturate(.8) brightness(.78); transform: none; }
+.sg-strip.is-open::after, .sg-strips:hover .sg-strip:hover::after { opacity: 1; }
+.sg-strips:hover .sg-strip.is-open:not(:hover)::after { opacity: 0; }
+.sg-strip.is-open .sg-cap, .sg-strips:hover .sg-strip:hover .sg-cap { opacity: 1; transform: none; transition-delay: .18s !important; }
+.sg-strips:hover .sg-strip.is-open:not(:hover) .sg-cap { opacity: 0; transform: translateY(10px); transition-delay: 0s !important; }
+/* meta row under the strips */
+.sg-card .br-meta { margin: 0; padding: 16px 6px 4px; color: var(--text); }
+.sg-card .br-meta:hover .br-open { background: var(--purple); border-color: var(--purple); color: var(--on-accent); }
+@media (max-width: 760px) {
+  .sg-strips { gap: 6px; height: 340px; }
+  .sg-strip:nth-child(n+7) { display: none; }
+  .sg-cap { left: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .sg-strip, .sg-strip img, .sg-cap { transition: none !important; } }
+/* Branding strips: no outer box; one strip per project. Empty strips are placeholders
+   (a soft tint with a big number) until real projects are added. */
+#branding .sg-strips { height: clamp(340px, 40vw, 500px); }
+.sg-empty { background: radial-gradient(120% 80% at 30% 0%, color-mix(in srgb, var(--t) 70%, transparent), transparent 70%), linear-gradient(to top, color-mix(in srgb, var(--t) 45%, #0c0709), color-mix(in srgb, var(--t) 25%, #0c0709)); border: 1px solid var(--line); cursor: default; }
+.sg-num { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font: 600 13px/1 var(--sans); font-style: normal; letter-spacing: .08em; color: rgba(241, 234, 225, .45); transition: left .7s cubic-bezier(.22, .8, .24, 1), transform .7s cubic-bezier(.22, .8, .24, 1), font-size .7s ease, color .4s ease !important; }
+.sg-strips:hover .sg-empty:hover .sg-num { left: 18px; transform: none; font-size: 40px; color: rgba(241, 234, 225, .9); }
+.sg-empty .sg-cap span { font-style: normal; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+
+/* Case study shown as its PDF: the pages stacked edge to edge in one rounded sheet */
+.cs-pdf { margin-top: 48px; }
+.pdf-pages { display: grid; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .7); }
+.pdf-pages img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) { .pdf-pages { border-radius: 12px; } }
+/* Storyboard drawn over the blank storyboard area of the Sublime case study PDF.
+   The SVG's viewBox uses the stacked pages' own pixel space (1440 wide, 43537 tall). */
+.pdf-pages { position: relative; }
+.pdf-story { position: absolute; left: 0; top: calc(16380 / 43537 * 100%); width: 100%; height: auto; pointer-events: none; }
+.pdf-story .sb-n { font: 600 18px "Montserrat", sans-serif; fill: #0f66a6; letter-spacing: .04em; }
+.pdf-story .sb-t { font: 600 24px "Montserrat", sans-serif; fill: #3d3d3d; }
+.pdf-story .sb-b { font: 500 17px "Montserrat", sans-serif; fill: #6b6b6b; }
+.pdf-story .sb-right text { text-anchor: end; }
+.pdf-story .sb-hand { font-family: "Patrick Hand", cursive; fill: #1d1d1d; letter-spacing: .02em; }
+/* Case study titles: 6px smaller (76px → 70px at full size) */
+.cs-page .cs-hero h1 { font-size: clamp(32px, 6.5vw - 6px, 70px); }
+/* Case study PDF: a narrower sheet, centred */
+.pdf-pages { max-width: 1020px; margin-inline: auto; }
+/* Sublime Life: three fact cards (Timeline removed) share the full row */
+@media (min-width: 761px) { .cs-sub .cs-facts { grid-template-columns: repeat(3, 1fr); } }
+/* Case studies: fact cards 1020px wide, centred, lined up with the first visual below */
+.cs-page .cs-facts { max-width: 1020px; margin-inline: auto; }
+/* Case studies: 40px between the fact cards and what comes next */
+.cs-page .cs-hero { padding-bottom: 0; }
+.cs-sub .cs-pdf { margin-top: 40px; }
+.cs-page .cs-panel > .cs-wide:first-child { max-width: 1020px !important; margin-top: 40px; }
+.cs-page .cs-panel > .cs-wide:first-child > figure { margin-top: 0; }
+.cs-page .cs-hero + .container > .phones-hero { margin-top: 40px; }
+
+/* ---------- Adaptive hero (tablet and up): everything in the first screen scales
+   together with the window, by width AND height, so the spacing stays balanced on a
+   small laptop, a split-screen window, a big monitor or a 4K screen.
+   One base size drives it all: 15px on a 1440×900 window, up to 22px on very large
+   screens, never below 11px. Sizes below are that base × the original design sizes. ---------- */
+@media (min-width: 761px) {
+  .hero {
+    font-size: clamp(11px, min(0.55vw + 7px, 1.9svh), 22px);
+    padding-top: max(100px, 6.6em); padding-bottom: 3.2em;
+    padding-inline: max(16px, calc((100% - 72em) / 2));
+  }
+  .hero h1 { font-size: 4.8em; }                                   /* 72px at the base size */
+  .hero-row { margin-top: .8em; gap: 2.4em; }
+  .hero-row .hero-sub { font-size: 1.467em; max-width: 34em; }      /* 22px */
+  .hfacts { font-size: 1em; width: min(100%, 45.4em); border-radius: .93em; }
+  .hfacts > div { padding: .8em 1.07em .87em; }
+  .hfacts dt { font-size: .667em; margin-bottom: .5em; }
+  .hfacts dd b { font-size: 1em; }
+  .hfacts dd span { font-size: .833em; }
+  .hero .logos { max-width: 72em; padding-top: 4.3em; }
+  .hero .logos-track { gap: 4.27em; }
+  .hero .logos-track span { font-size: 1.333em; }                   /* 20px */
+}
+/* Narrow but tall windows (split screen, tablets): let the heading and facts use the width */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero h1 { font-size: max(4.8em, min(7.1vw, 8.5svh)); }
+  .hfacts { font-size: max(1em, 13px); }
+}
+/* Work stack height follows its content (the screen's own height), not the window:
+   no empty band under the projects on tall screens. On short windows it still caps
+   at the window height and the screen shrinks to fit. */
+@media (min-width: 821px) {
+  .work-grid.is-stack {
+    --ws-w: min(1080px, 100vw - 32px);
+    --ws-deck: max(372px, (var(--ws-w) - clamp(28px, 4vw, 56px)) * .401 + 18px);
+    --ws-h: min(113px + var(--ws-deck) + 22px, 100vh - 146px);
+  }
+}
+/* Case study intro, a step smaller: title, line, tags and fact cards */
+.cs-page .cs-hero { padding-top: 132px; }
+.cs-page .cs-hero h1 { font-size: clamp(30px, 5vw - 4px, 56px); margin-top: 14px; }
+.cs-page .cs-hero .hero-sub { margin-top: 14px; font-size: 15px; }
+.cs-page .cs-hero .tags { margin-top: 14px; }
+.cs-page .cs-hero .tags span { font-size: 10.5px; padding: 3px 9px; }
+.cs-page .cs-facts { margin-top: 36px; gap: 12px; }
+.cs-page .cs-facts div { padding: 14px 16px; border-radius: 14px; }
+.cs-page .cs-facts dt { font-size: 10.5px; }
+.cs-page .cs-facts dd { font-size: 14px; margin-top: 3px; }
+.cs-page .cs-hero .back { font-size: 13px; }
+/* Case study fact cards and the content below: narrower, in step with the smaller title */
+.cs-page .cs-facts, .pdf-pages { max-width: 880px; }
+.cs-page .cs-panel > .cs-wide:first-child { max-width: 880px !important; }
+/* UX tab on Sublime: its first screen sits 40px under the fact cards, same width as them */
+.cs-page #panel-ux > .container:first-child { max-width: 880px; margin-top: 40px; }
+.cs-page #panel-ux > .container:first-child > figure { margin-top: 0; }
+/* Case Study / UX buttons: shorter */
+.cs-page .cs-ctas { margin-top: 22px; gap: 10px; }
+.cs-page .cs-btn { padding-block: 9px; font-size: 14px; border-radius: 10px; }
+
+/* ---------- Sublime UX tab: the prototype playing on a laptop (sub-player.js) ---------- */
+.lp-wrap { margin-top: 40px; }
+.laptop { margin: 0; }
+.lp-lid { position: relative; width: 88%; margin: 0 auto; padding: 18px 18px 22px; border-radius: 22px 22px 8px 8px;
+  background: linear-gradient(#1d171a, #120e10); border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.lp-cam { position: absolute; left: 50%; top: 7px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #2c2629; box-shadow: inset 0 0 0 1px #3a3337; }
+.lp-screen { overflow: hidden; border-radius: 6px; background: #fff; }
+.lp-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; background: #efedeb; border-bottom: 1px solid #e0ddda; }
+.lp-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.lp-bar i:nth-child(2) { background: #febc2e; } .lp-bar i:nth-child(3) { background: #28c840; }
+.lp-bar span { margin-left: 10px; padding: 2px 12px; border-radius: 6px; background: #fff; font-size: 11px; color: #777; }
+.lp-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #fbfaf8; }
+.lp-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s ease !important; }
+.lp-slide.is-on { opacity: 1; }
+.lp-slide img { display: block; width: 100%; height: auto; will-change: transform; }
+.lp-base { position: relative; height: 18px; margin: 0 auto; width: 100%;
+  background: linear-gradient(#3a3236, #1b1518 70%); border-radius: 2px 2px 18px 18px; box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .9); }
+.lp-base i { position: absolute; left: 50%; top: 0; width: 16%; height: 7px; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: #120e10; }
+.lp-controls { display: grid; justify-items: center; gap: 14px; margin-top: 26px; }
+.lp-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lp-step { display: grid; gap: 6px; min-width: 84px; padding: 0; border: 0; background: none; color: var(--muted); font: 500 12px/1.2 var(--sans); cursor: pointer; text-align: left; }
+.lp-step i { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.lp-step b { display: block; height: 100%; width: calc(var(--fill, 0) * 100%); background: var(--purple); }
+.lp-step.is-on, .lp-step:hover { color: var(--text); }
+.lp-caps { position: relative; margin: 0; min-height: 1.5em; font-size: 14px; color: var(--muted); text-align: center; }
+.lp-cap { display: none; }
+.lp-cap.is-on { display: inline; }
+.lp-play { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--text); font: 500 12px var(--sans); cursor: pointer; }
+.lp-play:hover { border-color: var(--purple); }
+@media (prefers-reduced-motion: reduce) { .lp-view { overflow-y: auto; } }
+@media (max-width: 640px) {
+  .lp-lid { width: 94%; padding: 10px 10px 14px; border-radius: 14px 14px 6px 6px; }
+  .lp-step { min-width: 64px; font-size: 11px; }
+}
+/* the pointer moving over the prototype screens */
+.lp-pointer { position: absolute; left: 0; top: 0; z-index: 3; width: 22px; height: 22px; margin: -3px 0 0 -5px; pointer-events: none;
+  will-change: transform; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.lp-pointer svg { display: block; width: 100%; height: 100%; }
+.lp-pointer path { fill: #111; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.lp-pointer i { position: absolute; left: 5px; top: 3px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  border: 2px solid rgba(17, 17, 17, .55); opacity: 0; transform: scale(.3); }
+.lp-pointer.is-click i { animation: lp-click .55s ease-out; }
+.lp-pointer.is-click svg { animation: lp-press .3s ease-out; }
+@keyframes lp-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes lp-press { 50% { transform: scale(.86); } }
+@media (prefers-reduced-motion: reduce) { .lp-pointer { display: none; } }
+/* next screen opens like a page load: a soft fade with a slight rise */
+.lp-slide { transform: translateY(10px); transition: opacity .55s ease, transform .7s cubic-bezier(.2, .8, .3, 1) !important; }
+.lp-slide.is-on { transform: none; }
+
+/* ---------- Sublime "User Interface" tab: the shopper's journey. Two screens per
+   section; each screen shown as it is (no device frame), its explanation right below.
+   Long pages scroll inside their box. ---------- */
+.jr { max-width: 880px; margin-top: 110px; }
+.jr-head { text-align: center; max-width: 620px; margin: 0 auto 80px; }
+.jr-head .xp-idx { margin: 0 0 10px; }
+.jr-head h2 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.02em; }
+.jr-head h2 em { font-style: italic; color: var(--accent); }
+.jr-head p:last-child { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.jr-group { padding-top: 56px; border-top: 1px solid var(--line); }
+.jr-group + .jr-group { margin-top: 110px; }
+.jr-group-head { display: grid; gap: 6px; margin-bottom: 36px; }
+.jr-group-head span { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.jr-group-head h3 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; }
+.jr-group-head p { color: var(--muted); font-size: 15px; }
+.jr-screen { margin: 0; max-height: 700px; overflow-y: auto; border-radius: 14px; border: 1px solid var(--line); background: #fbfaf8;
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .8); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent; }
+.jr-screen img { display: block; width: 100%; height: auto; }
+.jr-text { max-width: 640px; margin: 22px 0 0; }
+.jr-text + .jr-screen { margin-top: 64px; }
+.jr-num { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.jr-text h4 { margin-top: 8px; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; letter-spacing: -0.015em; }
+.jr-text p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.jr-text p em { color: var(--text); font-style: italic; }
+.jr-next { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 14px; border-radius: 999px;
+  font-size: 13px; color: var(--text-2); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.jr-next i { font-style: normal; color: var(--accent); }
+.jr-next b { color: var(--text); font-weight: 600; }
+@media (max-width: 760px) { .jr-screen { max-height: 460px; } .jr-group + .jr-group { margin-top: 72px; } }
+/* Journey rows: the screen as it is on the left (full page), its explanation on the
+   right, staying in view while the screen scrolls past */
+.jr { max-width: 1020px; }
+.jr-row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.jr-row + .jr-row { margin-top: 72px; }
+.jr-row .jr-screen { max-height: none; overflow: visible; }
+.jr-row .jr-text { position: sticky; top: 120px; margin: 0; padding-top: 6px; }
+.jr-row .jr-text + .jr-screen { margin-top: 0; }
+@media (max-width: 820px) {
+  .jr-row { grid-template-columns: 1fr; gap: 20px; }
+  .jr-row .jr-text { position: static; }
+  .jr-row .jr-screen { max-height: 520px; overflow-y: auto; }
+}
+.jr-next { display: inline-block; line-height: 1.45; }
+.jr-next i { margin-right: 6px; }
+/* step heading sits in the right column, above the first screen's explanation */
+.jr-text .jr-group-head { margin: 0 0 28px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.jr-text .jr-group-head h3 { font-size: clamp(24px, 2.6vw, 32px); }
+.jr-text .jr-group-head p { font-size: 14px; line-height: 1.55; }
+/* screens with square corners */
+.jr-screen { border-radius: 0; }
+/* next tap: plain text, not a button */
+.jr-text .jr-next { display: block; margin-top: 14px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.jr-text .jr-next i { display: none; }
+/* storyboard-style dotted arrow that draws as you scroll down */
+.jr-arrow { display: block; width: 40px; height: 150px; margin: 22px 0 0 -8px; color: var(--muted); overflow: visible; }
+.jr-arrow, .jr-arrow * { transition: none !important; }
+.jr-arrow-trail { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.jr-arrow-head { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 820px) { .jr-arrow { display: none; } }
+.jr-arrow { color: var(--text); opacity: .75; }
+.jr-arrow-trail { stroke-width: 2.6; }
+.jr-arrow-head { stroke-width: 2.4; }
+/* everything under the facts row lines up with its width */
+.cs-page .lp-lid { width: 100%; }
+.cs-page .lp-base { width: calc(100% + 36px); margin-inline: -18px; }
+.cs-page .jr, .cs-page .next-project { width: min(880px, 100% - 32px); max-width: none; padding-inline: 0; }
+.cs-page .container > .jr { width: 100%; }
+/* step label quiet, step name highlighted */
+.jr-text .jr-group-head span { color: var(--muted); }
+.jr-text .jr-group-head h3 { color: var(--accent); }
