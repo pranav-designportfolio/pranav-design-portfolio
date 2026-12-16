@@ -2,9 +2,9 @@
 // screen recording. On each screen the page scrolls smoothly down to the button the
 // prototype uses to move on, the mouse pointer glides to it and clicks, and the
 // screen it leads to opens:
-//   Home "View all" → Shop → product → Product "Add to cart" → Cart "Checkout" →
-//   Checkout "Continue" → Order placed "Check order status" → My account, heart icon →
-//   Wishlist, logo → Home.
+// Home "View all" → Shop → product → Product "Add to cart" → Cart "Checkout" →
+// Checkout "Continue" → Order placed "Check order status" → My account, heart icon →
+// Wishlist, logo → Home.
 // Button positions come from the Figma frames (in frame pixels, 1280 wide).
 // Plays only while on screen; Pause button; reduced motion = no auto-play.
 (() => {
@@ -19,14 +19,14 @@
 
   // [frame width, frame height, click x, click y]
   const SHOTS = {
-    "Home":         [1280, 4401, 1085, 2025],   // "View All" next to New-in Clean Beauty
-    "Shop":         [1280, 3840,  495,  600],   // the Divine Radiance cleanser card
-    "Product":      [1280, 2960, 1021,  507],   // "ADD TO CART"
-    "Cart":         [1280, 2246, 1000,  972],   // "CHECKOUT"
-    "Checkout":     [1280, 1401,  539, 1081],   // "CONTINUE"
-    "Order placed": [1280, 1009,  640,  631],   // "CHECK ORDER STATUS"
-    "My account":   [1280, 2163,  907,   77],   // wishlist heart in the header
-    "Wishlist":     [1280, 1330,  160,   77]    // logo → back home
+    "Home": [1280, 4401, 1085, 2025], // "View All" next to New-in Clean Beauty
+    "Shop": [1280, 3840, 495, 600], // the Divine Radiance cleanser card
+    "Product": [1280, 2960, 1021, 507], // "ADD TO CART"
+    "Cart": [1280, 2246, 1000, 972], // "CHECKOUT"
+    "Checkout": [1280, 1401, 539, 1081], // "CONTINUE"
+    "Order placed": [1280, 1009, 640, 631], // "CHECK ORDER STATUS"
+    "My account": [1280, 2163, 907, 77], // wishlist heart in the header
+    "Wishlist": [1280, 1330, 160, 77] // logo → back home
   };
   const T = { start: 900, perScreen: 1900, approach: 700, click: 420, after: 650 };
 
