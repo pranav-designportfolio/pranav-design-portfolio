@@ -2237,3 +2237,7 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .cx-quote { font-size: 28px; }
   .cx-end { flex-direction: column; font-size: 22px; }
 }
+
+/* iFlex brand page: the brand yellow (deeper on light backgrounds so it stays readable) */
+.cs-iflex { --accent: #a38600; }
+[data-theme="dark"] .cs-iflex { --accent: #f9d80f; }

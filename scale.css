@@ -1451,4 +1451,6 @@
     .cx-quote { font-size: calc(28 * var(--k)); }
     .cx-end { flex-direction: column; font-size: calc(22 * var(--k)); }
   }
+  .cs-iflex { --accent: #a38600; }
+  [data-theme="dark"] .cs-iflex { --accent: #f9d80f; }
 }
