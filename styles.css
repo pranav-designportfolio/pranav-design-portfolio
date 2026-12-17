@@ -2249,3 +2249,7 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 /* Hammer brand page: the brand coral red (deeper on light backgrounds so it stays readable) */
 .cs-hammer { --accent: #c8323a; }
 [data-theme="dark"] .cs-hammer { --accent: #fa4f52; }
+
+/* Mawka brand page: the brand purple (lighter on dark backgrounds so it stays readable) */
+.cs-mawka { --accent: #ad00b5; }
+[data-theme="dark"] .cs-mawka { --accent: #d96ae0; }

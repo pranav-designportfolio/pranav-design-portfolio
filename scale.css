@@ -1457,4 +1457,6 @@
   [data-theme="dark"] .cs-itguy { --accent: #ff6700; }
   .cs-hammer { --accent: #c8323a; }
   [data-theme="dark"] .cs-hammer { --accent: #fa4f52; }
+  .cs-mawka { --accent: #ad00b5; }
+  [data-theme="dark"] .cs-mawka { --accent: #d96ae0; }
 }
