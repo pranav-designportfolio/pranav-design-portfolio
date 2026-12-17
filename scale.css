@@ -1032,7 +1032,7 @@
   .sg-empty .sg-cap span { font-style: normal; text-transform: uppercase; letter-spacing: .12em; font-size: calc(11 * var(--k)); }
   .cs-pdf { margin-top: calc(48 * var(--k)); }
   .pdf-pages { display: grid; overflow: hidden; border-radius: calc(18 * var(--k)); border: 1px solid var(--line); background: #fff; box-shadow: 0 calc(30 * var(--k)) calc(80 * var(--k)) calc(-40 * var(--k)) rgba(0, 0, 0, .7); }
-  .pdf-pages img { display: block; width: 100%; height: auto; }
+  .pdf-pages img, .pdf-pages video { display: block; width: 100%; height: auto; }
   @media (max-width: 640px) {
     .pdf-pages { border-radius: calc(12 * var(--k)); }
   }

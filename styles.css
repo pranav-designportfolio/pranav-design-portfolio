@@ -1732,7 +1732,7 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 /* Case study shown as its PDF: the pages stacked edge to edge in one rounded sheet */
 .cs-pdf { margin-top: 48px; }
 .pdf-pages { display: grid; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .7); }
-.pdf-pages img { display: block; width: 100%; height: auto; }
+.pdf-pages img, .pdf-pages video { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) { .pdf-pages { border-radius: 12px; } }
 /* Storyboard drawn over the blank storyboard area of the Sublime case study PDF.
    The SVG's viewBox uses the stacked pages' own pixel space (1440 wide, 43537 tall). */
