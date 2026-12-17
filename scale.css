@@ -178,6 +178,17 @@
   .affirmations span:nth-child(3n+1) { background: var(--purple-soft); }
   .affirmations span:nth-child(3n+2) { background: var(--green-soft); }
   .affirmations span:nth-child(3n) { background: var(--orange-soft); }
+  .tools span { display: inline-flex; align-items: center; gap: calc(10 * var(--k)); padding: calc(10 * var(--k)) calc(22 * var(--k)) calc(10 * var(--k)) calc(12 * var(--k)); font-weight: 500; }
+  .tool-ic { flex: none; display: grid; place-items: center; width: calc(28 * var(--k)); height: calc(28 * var(--k)); border-radius: calc(8 * var(--k)); font-style: normal; font-size: calc(13 * var(--k)); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .tool-ic svg { display: block; width: calc(18 * var(--k)); height: calc(18 * var(--k)); }
+  .ti-figma { background: #1e1e1e; }
+  .ti-figma svg { width: calc(12 * var(--k)); }
+  .ti-figjam { background: #9747ff; }
+  .ti-ai { background: #330000; color: #ff9a00; border: 1px solid #ff9a00; }
+  .ti-ps { background: #001e36; color: #31a8ff; border: 1px solid #31a8ff; }
+  .ti-ae { background: #00005b; color: #9999ff; border: 1px solid #9999ff; }
+  .ti-pie { background: #f9559b; }
+  .ti-notion { background: #fff; color: #111; border: 1px solid rgba(0,0,0,.25); font-family: Georgia, "Times New Roman", serif; font-size: calc(16 * var(--k)); }
   .cta { text-align: center; padding: calc(72 * var(--k)) calc(24 * var(--k)); border-radius: calc(28 * var(--k)); background: radial-gradient(50% 80% at 20% 0%, rgb(92 46 59 / calc(var(--glow) * 2)), transparent 70%),
     radial-gradient(50% 80% at 80% 100%, rgb(213 252 101 / calc(var(--glow) * .5)), transparent 70%),
     var(--surface-2); border: 1px solid var(--line); }
