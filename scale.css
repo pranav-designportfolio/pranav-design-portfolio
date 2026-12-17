@@ -1453,4 +1453,6 @@
   }
   .cs-iflex { --accent: #a38600; }
   [data-theme="dark"] .cs-iflex { --accent: #f9d80f; }
+  .cs-itguy { --accent: #c94f00; }
+  [data-theme="dark"] .cs-itguy { --accent: #ff6700; }
 }
