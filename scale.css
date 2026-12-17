@@ -1459,4 +1459,6 @@
   [data-theme="dark"] .cs-hammer { --accent: #fa4f52; }
   .cs-mawka { --accent: #ad00b5; }
   [data-theme="dark"] .cs-mawka { --accent: #d96ae0; }
+  .cs-prakritik { --accent: #008a00; }
+  [data-theme="dark"] .cs-prakritik { --accent: #38e52a; }
 }

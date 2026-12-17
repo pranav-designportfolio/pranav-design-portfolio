@@ -2253,3 +2253,5 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 /* Mawka brand page: the brand purple (lighter on dark backgrounds so it stays readable) */
 .cs-mawka { --accent: #ad00b5; }
 [data-theme="dark"] .cs-mawka { --accent: #d96ae0; }
+.cs-prakritik { --accent: #008a00; }
+[data-theme="dark"] .cs-prakritik { --accent: #38e52a; }
