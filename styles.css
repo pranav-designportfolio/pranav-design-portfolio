@@ -1023,7 +1023,7 @@ h2 { font-weight: 600; }
 /* ---------- About me: cream "day" panel (always light, in both themes) ---------- */
 .about-day {
   --day-bg: #f1eae1; --day-ink: #1a1015; --day-muted: #75666c; --day-plum: #4b2a33; --day-lime: #d5fc65; --day-line: rgba(26, 16, 21, .14);
-  margin-top: 120px; padding: 88px 0 112px; border-radius: 36px 36px 0 0;
+  margin-top: 120px; padding: 88px 0 112px; border-radius: 0;
   background: var(--day-bg); color: var(--day-ink);
 }
 .ad-idx { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--day-muted); margin-bottom: 14px; }
@@ -1255,7 +1255,7 @@ circle.nt { stroke: none; }
 .ad-bio { margin-top: 28px; font-size: 17px; line-height: 1.65; color: #3d3035; max-width: 56ch; }
 
 @media (max-width: 820px) {
-  .about-day { padding: 64px 0 80px; border-radius: 28px 28px 0 0; }
+  .about-day { padding: 64px 0 80px; border-radius: 0; }
   .ad-grid { grid-template-columns: 1fr; }
   .ad-portrait { max-width: 380px; }
 }
