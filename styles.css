@@ -2302,3 +2302,60 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .vd-tiles, .vd-emails { grid-template-columns: 1fr 1fr; }
   .vd-solo { max-width: none; }
 }
+
+/* ---------- Branding: curved carousel ("Beyond the screen") ----------
+   A dark full-width band. Cards sit on the inside of a cylinder: the centre
+   card faces you inside corner marks, the rest curve away to the sides.
+   branding-ring.js places the cards (--cw, --ch, --r) and handles drag. */
+.bc { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: clamp(540px, 46vw, 700px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  overflow: hidden; isolation: isolate; background: #0d0907; color: #f1eae1; user-select: none; -webkit-user-select: none; }
+.bc-bg { position: absolute; inset: -80px; z-index: -2; pointer-events: none; }
+.bc-bg i { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0;
+  filter: blur(42px) saturate(1.15) brightness(.4); transform: scale(1.1); transition: opacity 1s ease !important; }
+.bc-bg i.on { opacity: 1; }
+.bc::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(110% 85% at 50% 48%, rgba(13, 9, 7, 0) 35%, rgba(13, 9, 7, .78) 100%); }
+.bc-tabs { display: flex; gap: 20px; }
+.bc-tabs button { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 15px; letter-spacing: -0.005em;
+  color: rgba(241, 234, 225, .5); cursor: pointer; transition: color .25s ease !important; }
+.bc-tabs button:hover, .bc-tabs button[aria-pressed="true"] { color: #f1eae1; }
+.bc-tabs button:focus-visible, .bc-nav button:focus-visible, .bc-card:focus-visible { outline: 2px solid #d9f99d; outline-offset: 4px; }
+.bc-stage { position: relative; width: 100%; height: calc(var(--ch, 228px) + 48px); flex: none;
+  perspective: var(--r, 1400px); touch-action: pan-y; cursor: grab; }
+.bc.is-dragging .bc-stage { cursor: grabbing; }
+.bc-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(var(--r, 1400px)); }
+.bc-card { position: absolute; left: 0; top: 0; display: block; width: var(--cw, 360px); height: var(--ch, 228px);
+  margin: calc(var(--ch, 228px) / -2) 0 0 calc(var(--cw, 360px) / -2); overflow: hidden; border-radius: 4px;
+  background: #1c1512; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; -webkit-user-drag: none; }
+.bc-card[hidden] { display: none; }
+.bc-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+  pointer-events: none; filter: brightness(var(--lit, .7)); transition: filter .4s ease !important; }
+.bc-card:not(.is-active):hover img { filter: brightness(calc(var(--lit, .7) + .15)); }
+/* corner marks around the centre card */
+.bc-frame { position: absolute; left: 50%; top: 50%; width: calc(var(--cw, 360px) + 20px); height: calc(var(--ch, 228px) + 20px);
+  transform: translate(-50%, -50%); pointer-events: none; z-index: 1; border: 1px solid rgba(241, 234, 225, .14); }
+.bc-frame i { position: absolute; width: 13px; height: 13px; }
+.bc-frame i::before, .bc-frame i::after { content: ""; position: absolute; background: rgba(241, 234, 225, .92); }
+.bc-frame i::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.bc-frame i::after { left: 0; top: 6px; width: 13px; height: 1px; }
+.bc-frame i:nth-child(1) { left: -7px; top: -7px; }
+.bc-frame i:nth-child(2) { right: -7px; top: -7px; }
+.bc-frame i:nth-child(3) { left: -7px; bottom: -7px; }
+.bc-frame i:nth-child(4) { right: -7px; bottom: -7px; }
+.bc-cap { display: grid; gap: 2px; text-align: center; min-height: 54px; transition: opacity .2s ease, transform .3s ease !important; }
+.bc-cap b { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+.bc-cap span { font-size: 15px; color: rgba(241, 234, 225, .62); }
+.bc-cap.swap { opacity: 0; transform: translateY(6px); }
+.bc-nav { display: flex; align-items: center; gap: 16px; font-size: 12px; letter-spacing: .1em; color: rgba(241, 234, 225, .55); font-variant-numeric: tabular-nums; }
+.bc-nav button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(241, 234, 225, .22); background: rgba(255, 255, 255, .04); color: #f1eae1;
+  transition: background-color .25s ease, border-color .25s ease !important; }
+.bc-nav button:hover { background: rgba(255, 255, 255, .12); border-color: rgba(241, 234, 225, .4); }
+.bc-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) {
+  .bc { height: 560px; gap: 18px; }
+  .bc-tabs { gap: 16px; }
+  .bc-cap b { font-size: 19px; }
+  .bc-cap span { font-size: 14px; }
+}
