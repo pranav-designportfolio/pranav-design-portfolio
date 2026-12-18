@@ -1475,4 +1475,16 @@
   [data-theme="dark"] .cs-prakritik { --accent: #38e52a; }
   .cs-vday { --accent: #d30d71; }
   [data-theme="dark"] .cs-vday { --accent: #ee579d; }
+  .vd-other { max-width: calc(880 * var(--k)); margin-inline: auto; }
+  .vd-h { margin: calc(44 * var(--k)) 0 calc(16 * var(--k)); font-size: calc(20 * var(--k)); font-weight: 600; }
+  .vd-h:first-child { margin-top: 0; }
+  .vd-grid { display: grid; gap: calc(16 * var(--k)); align-items: start; }
+  .vd-g2 { grid-template-columns: 1fr 1fr; }
+  .vd-g3 { grid-template-columns: repeat(3, 1fr); }
+  .vd-grid img { display: block; width: 100%; height: auto; border-radius: calc(12 * var(--k)); border: 1px solid var(--line); }
+  @media (max-width: 640px) {
+    .vd-g2:not(.vd-mails), .vd-g3 { grid-template-columns: 1fr; }
+    .vd-grid { gap: calc(12 * var(--k)); }
+    .vd-grid img { border-radius: calc(8 * var(--k)); }
+  }
 }

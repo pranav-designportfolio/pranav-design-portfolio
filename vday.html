@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,500&family=Lora:wght@500&family=Public+Sans:wght@400;600;900&family=Montserrat:wght@500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=181" />
-  <link rel="stylesheet" href="scale.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=182" />
+  <link rel="stylesheet" href="scale.css?v=40" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -48,6 +48,10 @@
       <h1 class="reveal"><em>V-Day</em> Sale — a Valentine's campaign<br />built on old school <em>love</em></h1>
       <p class="hero-sub reveal">#WeAreCommitted was Sublime's Valentine's Day sale campaign. It starts from an "Old School Love" mood board of film photos, love letters and hand-held moments, and turns it into a playful scrapbook kit. Deep pink (#D30D71) and hot pink (#EE579D) sit against soft sky blues, with gradient hearts softened by a Gaussian blur. Playfair Display leads, Avenir carries the body text and a brush script adds the handwritten touch. The kit grows into 3D and 2D elements, patterns and washi-tape stickers, then comes together in the "Valentine's Sale, up to 50% off" banner and a set of #WeAreCommitted hashtag lockups.</p>
       <div class="tags"><span>Campaign</span><span>Art direction</span><span>Sale creatives</span></div>
+      <div class="cs-ctas reveal" role="tablist" aria-label="Choose a view">
+        <button class="cs-btn cs-tab" type="button" role="tab" id="tab-campaign" aria-controls="panel-campaign" aria-selected="true">Sales Campaign</button>
+        <button class="cs-btn cs-tab" type="button" role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false">Other Marketing Collaterals</button>
+      </div>
       <dl class="cs-facts reveal">
         <div><dt>Client</dt><dd>Sublime</dd></div>
         <div><dt>Type</dt><dd>Sale campaign</dd></div>
@@ -55,6 +59,7 @@
       </dl>
     </section>
 
+    <div class="cs-panel" id="panel-campaign" role="tabpanel" aria-labelledby="tab-campaign">
     <div class="container cs-pdf">
       <div class="pdf-pages">
         <img src="images/vday/v01.jpg" width="1440" height="1018" alt="#WeAreCommited, V-Day campaign, over a pink and blue sky" />
@@ -71,6 +76,32 @@
         <img src="images/vday/v12.jpg" width="1440" height="1400" alt="#WeAreCommitted hashtag lockups" loading="lazy" />
         <img src="images/vday/v13.jpg" width="1440" height="716" alt="Final #WeAreCommitted lockup over a pink scribbled heart" loading="lazy" />
       </div>
+    </div>
+    </div>
+
+    <div class="cs-panel" id="panel-other" role="tabpanel" aria-labelledby="tab-other" hidden>
+    <div class="container cs-pdf">
+      <div class="vd-other">
+        <h2 class="vd-h">Web banners</h2>
+        <div class="vd-grid vd-g2">
+          <img src="images/vday/c-ad1.jpg" width="1200" height="628" alt="V-Day Sale web banner: Faith in Nature, buy one get one" loading="lazy" />
+          <img src="images/vday/c-ad2.jpg" width="1200" height="628" alt="V-Day Sale web banner: Acorelle, flat 20% off" loading="lazy" />
+          <img src="images/vday/c-ad3.jpg" width="1200" height="626" alt="V-Day Sale web banner: MartiDerm ampoules in a water splash, up to 25% off" loading="lazy" />
+          <img src="images/vday/c-ad4.jpg" width="1200" height="628" alt="V-Day Sale web banner: MartiDerm ampoules on a pink gradient, up to 25% off" loading="lazy" />
+        </div>
+        <h2 class="vd-h">Social posts</h2>
+        <div class="vd-grid vd-g3">
+          <img src="images/vday/c-sq1.jpg" width="800" height="800" alt="V-Day Sale social post: Faith in Nature, flat 25% off" loading="lazy" />
+          <img src="images/vday/c-sq2.jpg" width="800" height="800" alt="V-Day Sale social post: MartiDerm ampoules in a water splash, flat 25% off" loading="lazy" />
+          <img src="images/vday/c-sq3.jpg" width="800" height="800" alt="V-Day Sale social post: MartiDerm ampoules, flat 25% off" loading="lazy" />
+        </div>
+        <h2 class="vd-h">Emailers</h2>
+        <div class="vd-grid vd-g2 vd-mails">
+          <img src="images/vday/c-mail1.jpg" width="960" height="9598" alt="V-Day emailer: Love is in the pair, Valentine's combos for couples" loading="lazy" />
+          <img src="images/vday/c-mail2.jpg" width="960" height="9468" alt="V-Day emailer: Join the Self Love Club, up to 40% off" loading="lazy" />
+        </div>
+      </div>
+    </div>
     </div>
 
     <section class="container next-project">
