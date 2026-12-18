@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,500;1,14..32,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=190" />
-  <link rel="stylesheet" href="scale.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=189" />
+  <link rel="stylesheet" href="scale.css?v=47" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -356,51 +356,49 @@
     <section id="branding" class="section container br-section">
       <p class="xp-idx reveal">Branding</p>
       <h2 class="xp-title reveal">Beyond the <em>screen</em></h2>
-      <div class="bc reveal" data-bc aria-roledescription="carousel" aria-label="Branding and campaign work">
-        <div class="bc-bg" aria-hidden="true"><i></i><i></i></div>
-        <div class="bc-tabs" role="group" aria-label="Filter work">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="brand" aria-pressed="false">Identity</button>
-          <button type="button" data-f="campaign" aria-pressed="false">Campaigns</button>
-        </div>
-        <div class="bc-stage">
-          <div class="bc-ring">
-            <a class="bc-card" href="branding.html" data-kind="brand" data-title="Sri Ganesh" data-sub="Diamonds &amp; Jewellery" style="--pos:50% 50%" draggable="false">
-              <img src="images/sg-strips/01-necklace-logo.jpg" alt="Sri Ganesh Diamonds &amp; Jewellery logo over a diamond necklace and bracelet" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="iflex.html" data-kind="brand" data-title="iFlex" data-sub="Gym &amp; Fitness Centre" style="--pos:54% 50%" draggable="false">
-              <img src="images/sg-strips/02-iflex.jpg" alt="iFlex gym logo over two athletes lifting dumbbells" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="itguy.html" data-kind="brand" data-title="IT GUY" data-sub="Blockchain &amp; Web Solutions" style="--pos:50% 50%" draggable="false">
-              <img src="images/sg-strips/03-itguy-logo.jpg" alt="IT GUY logo in white over the brand's orange, grey and white chevron pattern" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="hammer.html" data-kind="brand" data-title="Hammer" data-sub="Athleisure Tech Brand" style="--pos:50% 50%" draggable="false">
-              <img src="images/sg-strips/04-hammer-still.jpg" alt="Hammer wordmark over a smiling woman in headphones under pink and blue light" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="mawka.html" data-kind="brand" data-title="Mawka" data-sub="Dating App for Cancer Survivors" style="--pos:50% 50%" draggable="false">
-              <img src="images/sg-strips/05-mawka-logo.jpg" alt="Mawka logo over a couple in silhouette at a window table at dusk" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="prakritik.html" data-kind="brand" data-title="Prakritik Sense" data-sub="Organic Cow-Dung Paint" style="--pos:50% 50%" draggable="false">
-              <img src="images/sg-strips/06-prakritik-logo.jpg" alt="Prakritik Sense logo over a modern house lit up at night" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="vday.html" data-kind="campaign" data-title="V-Day Sale" data-sub="#WeAreCommitted · Sublime" style="--pos:52% 50%" draggable="false">
-              <img src="images/sg-strips/07-vday.jpg" alt="A blue, pink and red gradient heart from the V-Day sale campaign" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="christmas.html" data-kind="campaign" data-title="Christmas Sale" data-sub="Jingle Sale · Sublime" style="--pos:28% 50%" draggable="false">
-              <img src="images/sg-strips/08-xmas.jpg" alt="Skincare products, a satin ribbon and a pine cone on pastel blue, from the Jingle Sale Christmas campaign" loading="lazy" draggable="false" />
-            </a>
-            <a class="bc-card" href="offers.html" data-kind="campaign" data-title="Marketing Collaterals" data-sub="Offer Tiles &amp; Emailers · Sublime" style="--pos:30% 50%" draggable="false">
-              <img src="images/sg-strips/09-offers.jpg" alt="Three pink offer tiles side by side for Fizzy Fern, deconstruct and Earth Rhythm" loading="lazy" draggable="false" />
-            </a>
-          </div>
-          <span class="bc-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </div>
-        <p class="bc-cap" aria-live="polite"><b>Sri Ganesh</b><span>Diamonds &amp; Jewellery</span></p>
-        <div class="bc-nav">
-          <button type="button" class="bc-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <span class="bc-count">01 / 09</span>
-          <button type="button" class="bc-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
+      <div class="sg-strips reveal">
+          <a class="sg-strip is-open" href="branding.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/01-necklace-logo.jpg" alt="Sri Ganesh Diamonds &amp; Jewellery logo over a diamond necklace and bracelet" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/01-necklace-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Sri Ganesh</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="iflex.html" style="--pos:56% 50%" data-cursor="Open">
+            <img src="images/sg-strips/02-iflex.jpg" alt="iFlex gym logo over two athletes lifting dumbbells" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/02-iflex-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>iFlex</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="itguy.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/03-itguy-logo.jpg" alt="IT GUY logo in white over the brand's orange, grey and white chevron pattern" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/03-itguy.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>IT GUY</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="hammer.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/04-hammer-still.jpg" alt="Hammer wordmark over a smiling woman in headphones under pink and blue light" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/04-hammer-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Hammer</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="mawka.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/05-mawka-logo.jpg" alt="Mawka logo over a couple in silhouette at a window table at dusk" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/05-mawka-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Mawka</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="prakritik.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/06-prakritik-logo.jpg" alt="Prakritik Sense logo over a modern house lit up at night" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/06-prakritik-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Prakritik Sense</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="vday.html" style="--pos:52% 50%" data-cursor="Open">
+            <img src="images/sg-strips/07-vday.jpg" alt="A blue, pink and red gradient heart from the V-Day sale campaign" loading="lazy" />
+            <span class="sg-cap"><b>V-Day Sale</b><span>Sale campaign · View campaign book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="christmas.html" style="--pos:28% 50%" data-cursor="Open">
+            <img src="images/sg-strips/08-xmas.jpg" alt="Skincare products, a satin ribbon and a pine cone on pastel blue, from the Jingle Sale Christmas campaign" loading="lazy" />
+            <span class="sg-cap"><b>Christmas Sale</b><span>Jingle Sale · View collaterals ↗</span></span>
+          </a>
+          <a class="sg-strip" href="offers.html" style="--pos:30% 50%" data-cursor="Open">
+            <img src="images/sg-strips/09-offers.jpg" alt="Three pink offer tiles side by side for Fizzy Fern, deconstruct and Earth Rhythm" loading="lazy" />
+            <span class="sg-cap"><b>Marketing Collaterals</b><span>Offer tiles · View collaterals ↗</span></span>
+          </a>
       </div>
     </section>
 
@@ -505,7 +503,6 @@
   <script src="work-stack.js?v=13"></script>
   <script src="music.js?v=3"></script>
   <script src="ask.js?v=5"></script>
-  <script src="branding-ring.js?v=2"></script>
   <script src="script.js?v=8"></script>
 </body>
 </html>
