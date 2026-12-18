@@ -1477,6 +1477,8 @@
   [data-theme="dark"] .cs-vday { --accent: #ee579d; }
   .cs-xmas { --accent: #0f5a99; }
   [data-theme="dark"] .cs-xmas { --accent: #6fb8f0; }
+  .cs-offers { --accent: #d6457c; }
+  [data-theme="dark"] .cs-offers { --accent: #f59ab8; }
   .vd-other { max-width: calc(880 * var(--k)); margin-inline: auto; }
   .vd-h { margin: calc(44 * var(--k)) 0 calc(16 * var(--k)); font-size: calc(20 * var(--k)); font-weight: 600; }
   .vd-h:first-child { margin-top: 0; }
@@ -1493,5 +1495,8 @@
     .vd-g2:not(.vd-mails), .vd-g3 { grid-template-columns: 1fr; }
     .vd-grid { gap: calc(12 * var(--k)); }
     .vd-grid img { border-radius: calc(8 * var(--k)); }
+  }
+  @media (max-width: 640px) {
+    .vd-tiles { grid-template-columns: 1fr 1fr; }
   }
 }

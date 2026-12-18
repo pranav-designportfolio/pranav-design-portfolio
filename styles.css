@@ -2273,6 +2273,7 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .cs-vday { --accent: #d30d71; }
 [data-theme="dark"] .cs-vday { --accent: #ee579d; }
 .cs-xmas { --accent: #0f5a99; } [data-theme="dark"] .cs-xmas { --accent: #6fb8f0; }
+.cs-offers { --accent: #d6457c; } [data-theme="dark"] .cs-offers { --accent: #f59ab8; }
 /* V-Day: other marketing collaterals (banners, posts, emailers) */
 .vd-other { max-width: 880px; margin-inline: auto; }
 .vd-h { margin: 44px 0 16px; font-size: 20px; font-weight: 600; }
@@ -2291,3 +2292,4 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .vd-grid { gap: 12px; }
   .vd-grid img { border-radius: 8px; }
 }
+@media (max-width: 640px) { .vd-tiles { grid-template-columns: 1fr 1fr; } }
