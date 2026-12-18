@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,500;1,14..32,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=129" />
+  <link rel="stylesheet" href="styles.css?v=189" />
+  <link rel="stylesheet" href="scale.css?v=47" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -60,51 +61,6 @@
         <div class="logos-track" aria-hidden="true">
           <span>User research</span><span>Interaction design</span><span>UI design</span><span>AR experiences</span><span>Design systems</span><span>Prototyping</span>
           <span>User research</span><span>Interaction design</span><span>UI design</span><span>AR experiences</span><span>Design systems</span><span>Prototyping</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="wall-section">
-      <div class="wall">
-        <p class="wall-hint">psst… you can drag things around ✋</p>
-
-        <div class="w-card w-music drag" style="--x:4%;--y:8%;--r:-4deg">
-          <div class="cover"></div>
-          <div>
-            <strong>Currently on repeat</strong>
-            <small>Song name — Artist</small>
-            <div class="bar"><i></i></div>
-          </div>
-        </div>
-
-        <div class="w-card w-window drag" style="--x:40%;--y:10%;--r:3deg">
-          <div class="win-dots"><i></i><i></i><i></i></div>
-          <p>Know more<br />about me…</p>
-        </div>
-
-        <div class="w-card w-sign drag" style="--x:76%;--y:4%;--r:6deg">
-          <div class="sign-string"></div>
-          <div class="sign-board">Welcome to my wall</div>
-        </div>
-
-        <svg class="doodle drag" style="--x:14%;--y:44%;--r:-8deg" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="28" r="3"/><circle cx="45" cy="28" r="3"/><path d="M22 44q13 12 26 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-
-        <svg class="doodle drag" style="--x:80%;--y:42%;--r:10deg" width="64" height="64" viewBox="0 0 64 64"><path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-
-        <div class="w-card w-photo drag" style="--x:33%;--y:38%;--r:-2deg">
-          <span class="pronoun">Hi, I'm Pranav</span>
-          <div class="photo-ph">Add your photo<br /><small>photo.jpg</small></div>
-          <div class="badge-medal">★</div>
-        </div>
-
-        <div class="w-card w-award drag" style="--x:5%;--y:66%;--r:-6deg">
-          <div class="trophy">🏆</div>
-          <p>Award or achievement<br />goes here</p>
-        </div>
-
-        <div class="w-card w-note drag" style="--x:72%;--y:64%;--r:4deg">
-          <p>This portfolio is always a work in progress — just like me.</p>
-          <p>Scroll down to see what I've been building :)</p>
         </div>
       </div>
     </section>
@@ -355,14 +311,50 @@
     <section id="branding" class="section container br-section">
       <p class="xp-idx reveal">Branding</p>
       <h2 class="xp-title reveal">Beyond the <em>screen</em></h2>
-      <a class="br-card reveal" href="branding.html" data-cursor="Open">
-        <span class="br-thumb"><img src="images/sg-cover.jpg" alt="Sri Ganesh campaign posters: 'With Ever Jewel We Deliver Trust' with a gold chain on black stone, and the gold wordmark" loading="lazy" /></span>
-        <span class="br-meta">
-          <span class="br-name">Sri Ganesh <small>Diamonds &amp; Jewellery</small></span>
-          <span class="br-sub">Brand identity · 12 pages</span>
-          <span class="br-open">View brand book <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
+      <div class="sg-strips reveal">
+          <a class="sg-strip is-open" href="branding.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/01-necklace-logo.jpg" alt="Sri Ganesh Diamonds &amp; Jewellery logo over a diamond necklace and bracelet" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/01-necklace-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Sri Ganesh</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="iflex.html" style="--pos:56% 50%" data-cursor="Open">
+            <img src="images/sg-strips/02-iflex.jpg" alt="iFlex gym logo over two athletes lifting dumbbells" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/02-iflex-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>iFlex</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="itguy.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/03-itguy-logo.jpg" alt="IT GUY logo in white over the brand's orange, grey and white chevron pattern" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/03-itguy.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>IT GUY</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="hammer.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/04-hammer-still.jpg" alt="Hammer wordmark over a smiling woman in headphones under pink and blue light" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/04-hammer-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Hammer</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="mawka.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/05-mawka-logo.jpg" alt="Mawka logo over a couple in silhouette at a window table at dusk" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/05-mawka-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Mawka</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="prakritik.html" style="--pos:50% 50%" data-cursor="Open">
+            <img src="images/sg-strips/06-prakritik-logo.jpg" alt="Prakritik Sense logo over a modern house lit up at night" loading="lazy" />
+            <img class="sg-closed" src="images/sg-strips/06-prakritik-plain.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <span class="sg-cap"><b>Prakritik Sense</b><span>Brand identity · View brand book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="vday.html" style="--pos:52% 50%" data-cursor="Open">
+            <img src="images/sg-strips/07-vday.jpg" alt="A blue, pink and red gradient heart from the V-Day sale campaign" loading="lazy" />
+            <span class="sg-cap"><b>V-Day Sale</b><span>Sale campaign · View campaign book ↗</span></span>
+          </a>
+          <a class="sg-strip" href="christmas.html" style="--pos:28% 50%" data-cursor="Open">
+            <img src="images/sg-strips/08-xmas.jpg" alt="Skincare products, a satin ribbon and a pine cone on pastel blue, from the Jingle Sale Christmas campaign" loading="lazy" />
+            <span class="sg-cap"><b>Christmas Sale</b><span>Jingle Sale · View collaterals ↗</span></span>
+          </a>
+          <a class="sg-strip" href="offers.html" style="--pos:30% 50%" data-cursor="Open">
+            <img src="images/sg-strips/09-offers.jpg" alt="Three pink offer tiles side by side for Fizzy Fern, deconstruct and Earth Rhythm" loading="lazy" />
+            <span class="sg-cap"><b>Marketing Collaterals</b><span>Offer tiles · View collaterals ↗</span></span>
+          </a>
+      </div>
     </section>
 
     <section id="experience" class="section container xp-section">
@@ -376,7 +368,7 @@
     </section>
 
     <!-- ABOUT ME: cream "day" panel with statement, portrait card and an animated "off the clock" scene -->
-    <section id="about-me" class="about-day" aria-label="About me">
+    <section id="about" class="about-day" aria-label="About me">
       <div class="container">
         <p class="ad-idx reveal">About</p>
         <p class="ad-statement reveal">I turn messy, complex problems<br />into calm, <em>simple</em> experiences<br />people actually enjoy using.</p>
@@ -414,18 +406,16 @@
       </div>
     </section>
 
-    <!-- AFFIRMATIONS -->
+    <!-- TOOLS -->
     <section class="section">
-      <p class="container affirm-title">Some affirmations for you…</p>
-      <div class="marquee affirmations">
+      <p class="container affirm-title">Tools I use…</p>
+      <div class="marquee affirmations tools">
         <div class="marquee-track" id="affirm-track">
-          <span>You're doing better than you think.</span>
-          <span>Small steps still move you forward.</span>
-          <span>Your ideas are worth sharing.</span>
-          <span>Rest is part of the process.</span>
-          <span>You belong in the room.</span>
-          <span>Progress over perfection.</span>
-          <span>Today is a fresh start.</span>
+          <span><i class="tool-ic ti-figma" aria-hidden="true"><svg viewBox="0 0 16 24"><path fill="#F24E1E" d="M0 4a4 4 0 0 1 4-4h4v8H4a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M8 0h4a4 4 0 0 1 0 8H8z"/><path fill="#A259FF" d="M0 12a4 4 0 0 1 4-4h4v8H4a4 4 0 0 1-4-4z"/><circle fill="#1ABCFE" cx="12" cy="12" r="4"/><path fill="#0ACF83" d="M0 20a4 4 0 0 1 4-4h4v4a4 4 0 0 1-8 0z"/></svg></i>Figma</span>
+          <span><i class="tool-ic ti-figjam" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11" rx="2.5" fill="#FFC700"/><circle cx="16" cy="16" r="5.5" fill="#fff"/></svg></i>FigJam</span>
+          <span><i class="tool-ic ti-ai" aria-hidden="true">Ai</i>Illustrator</span>
+          <span><i class="tool-ic ti-ps" aria-hidden="true">Ps</i>Photoshop</span>
+          <span><i class="tool-ic ti-ae" aria-hidden="true">Ae</i>After Effects</span>
         </div>
       </div>
     </section>
@@ -433,7 +423,7 @@
     <!-- CONTACT -->
     <section id="contact" class="section container">
       <div class="cta reveal">
-        <h2>Let's talk, maybe?</h2>
+        <h2>Let’s Talk, to know more about me</h2>
         <p>Want to chat about design, ideas, a project, or just say hi? My inbox is always open.</p>
         <div class="contact-links">
           <a class="cl-card" href="mailto:11kaushik21@gmail.com" data-cursor="Say hi">
