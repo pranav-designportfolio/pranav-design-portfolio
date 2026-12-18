@@ -2272,6 +2272,7 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 [data-theme="dark"] .cs-prakritik { --accent: #38e52a; }
 .cs-vday { --accent: #d30d71; }
 [data-theme="dark"] .cs-vday { --accent: #ee579d; }
+.cs-xmas { --accent: #0f5a99; } [data-theme="dark"] .cs-xmas { --accent: #6fb8f0; }
 /* V-Day: other marketing collaterals (banners, posts, emailers) */
 .vd-other { max-width: 880px; margin-inline: auto; }
 .vd-h { margin: 44px 0 16px; font-size: 20px; font-weight: 600; }
