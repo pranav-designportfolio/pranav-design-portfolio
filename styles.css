@@ -1727,6 +1727,10 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .sg-strips:hover .sg-strip.is-open:not(:hover)::after { opacity: 0; }
 .sg-strip.is-open .sg-cap, .sg-strips:hover .sg-strip:hover .sg-cap { opacity: 1; transform: none; transition-delay: .18s !important; }
 .sg-strips:hover .sg-strip.is-open:not(:hover) .sg-cap { opacity: 0; transform: translateY(10px); transition-delay: 0s !important; }
+/* optional second image shown only while a strip is collapsed */
+.sg-strip .sg-closed { opacity: 1; transition: opacity .5s ease, filter .6s ease, transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
+.sg-strip.is-open .sg-closed, .sg-strips:hover .sg-strip:hover .sg-closed { opacity: 0; }
+.sg-strips:hover .sg-strip.is-open:not(:hover) .sg-closed { opacity: 1; }
 /* meta row under the strips */
 .sg-card .br-meta { margin: 0; padding: 16px 6px 4px; color: var(--text); }
 .sg-card .br-meta:hover .br-open { background: var(--purple); border-color: var(--purple); color: var(--on-accent); }

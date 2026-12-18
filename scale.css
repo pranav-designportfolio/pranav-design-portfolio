@@ -1027,6 +1027,9 @@
   .sg-strips:hover .sg-strip.is-open:not(:hover)::after { opacity: 0; }
   .sg-strip.is-open .sg-cap, .sg-strips:hover .sg-strip:hover .sg-cap { opacity: 1; transform: none; transition-delay: .18s !important; }
   .sg-strips:hover .sg-strip.is-open:not(:hover) .sg-cap { opacity: 0; transform: translateY(calc(10 * var(--k))); transition-delay: 0s !important; }
+  .sg-strip .sg-closed { opacity: 1; transition: opacity .5s ease, filter .6s ease, transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
+  .sg-strip.is-open .sg-closed, .sg-strips:hover .sg-strip:hover .sg-closed { opacity: 0; }
+  .sg-strips:hover .sg-strip.is-open:not(:hover) .sg-closed { opacity: 1; }
   .sg-card .br-meta { margin: 0; padding: calc(16 * var(--k)) calc(6 * var(--k)) calc(4 * var(--k)); color: var(--text); }
   .sg-card .br-meta:hover .br-open { background: var(--purple); border-color: var(--purple); color: var(--on-accent); }
   @media (max-width: 760px) {
