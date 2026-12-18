@@ -1482,6 +1482,11 @@
   .vd-g2 { grid-template-columns: 1fr 1fr; }
   .vd-g3 { grid-template-columns: repeat(3, 1fr); }
   .vd-grid img { display: block; width: 100%; height: auto; border-radius: calc(12 * var(--k)); border: 1px solid var(--line); }
+  .vd-grid + .vd-grid { margin-top: calc(16 * var(--k)); }
+  .vd-sub { margin: calc(-6 * var(--k)) 0 calc(18 * var(--k)); color: var(--muted); font-size: calc(15 * var(--k)); }
+  .vd-fig { margin: 0; }
+  .vd-fig figcaption { margin-top: calc(8 * var(--k)); font-size: calc(13 * var(--k)); color: var(--muted); }
+  .vd-tall { grid-template-columns: .5625fr .6489fr; }
   @media (max-width: 640px) {
     .vd-g2:not(.vd-mails), .vd-g3 { grid-template-columns: 1fr; }
     .vd-grid { gap: calc(12 * var(--k)); }

@@ -2280,6 +2280,11 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .vd-g2 { grid-template-columns: 1fr 1fr; }
 .vd-g3 { grid-template-columns: repeat(3, 1fr); }
 .vd-grid img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.vd-grid + .vd-grid { margin-top: 16px; }
+.vd-sub { margin: -6px 0 18px; color: var(--muted); font-size: 15px; }
+.vd-fig { margin: 0; }
+.vd-fig figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.vd-tall { grid-template-columns: .5625fr .6489fr; }
 @media (max-width: 640px) {
   .vd-g2:not(.vd-mails), .vd-g3 { grid-template-columns: 1fr; }
   .vd-grid { gap: 12px; }
