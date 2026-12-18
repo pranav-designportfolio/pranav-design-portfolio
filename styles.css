@@ -2293,12 +2293,8 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .vd-grid img { border-radius: 8px; }
 }
 .vd-emails { grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
-.vd-scroll { height: 560px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; scrollbar-width: thin; }
-.vd-grid .vd-scroll img { border: 0; border-radius: 0; }
-.vd-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .vd-solo { grid-template-columns: 1fr; max-width: calc(50% - 8px); margin-inline: auto; }
 @media (max-width: 640px) {
   .vd-tiles, .vd-emails { grid-template-columns: 1fr 1fr; }
-  .vd-scroll { height: 420px; }
   .vd-solo { max-width: none; }
 }
