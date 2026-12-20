@@ -2312,3 +2312,32 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .ms-full img { display: block; width: 100%; height: auto; }
 .ms-hint { margin: 0; padding: 16px; font-size: 14px; color: var(--muted); text-align: center; }
 .ms-hint a { color: var(--accent); }
+
+/* ---------- Merlin Ask AI project page (merlin-ask-ai.html) ---------- */
+.cs-askai { --accent: #23915a; }
+[data-theme="dark"] .cs-askai { --accent: #5fd197; }
+.ai-cover, .ai-shot { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #f6f6f7;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+.ai-cover img, .ai-shot img { display: block; width: 100%; height: auto; }
+.ai-cover { max-width: 1020px; margin-inline: auto; }
+.ai-cap { max-width: 640px; margin: 16px auto 0; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.ai-flow { max-width: 1020px; margin-top: 110px; }
+.ai-role { padding-top: 56px; border-top: 1px solid var(--line); }
+.ai-role + .ai-role { margin-top: 110px; }
+.ai-role-head { display: grid; gap: 6px; max-width: 640px; }
+.ai-role-head span { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ai-role-head h3 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; }
+.ai-role-head h3 em { font-style: italic; color: var(--accent); }
+.ai-role-head p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.ai-step { margin-top: 64px; }
+.ai-step-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 48px; align-items: start; margin-bottom: 24px; }
+.ai-num { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.ai-step h4 { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; letter-spacing: -0.015em; }
+.ai-step p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.ai-step .ai-ask { display: table; margin-top: 12px; padding: 10px 16px; border-radius: 14px 14px 14px 4px; font-size: 15px; line-height: 1.45; color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+@media (max-width: 760px) {
+  .ai-step-text { grid-template-columns: 1fr; }
+  .ai-role + .ai-role { margin-top: 72px; }
+  .ai-step { margin-top: 48px; }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merlin Ask AI • Pranav</title>
+  <meta name="description" content="Ask AI, the agentic assistant inside Merlin, designed by Pranav Kaushik: CEOs, buyers, sales, project managers and finance ask in plain words and get the work done, from purchase orders to invoice matches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=196" />
+  <link rel="stylesheet" href="scale.css?v=54" />
+  <script>
+    // Apply saved theme (or the system setting) before the page paints
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="cs-page cs-askai">
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a href="index.html" class="logo">PRANAV</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#work" class="active">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="resume-btn">Resume</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container cs-hero">
+      <a href="index.html#work" class="back">← Back to work</a>
+      <h1 class="reveal"><em>Ask AI</em> — Merlin’s agent<br />for every <em>role</em></h1>
+      <p class="hero-sub reveal">Ask AI is the agentic assistant inside Merlin, the execution platform for construction. Instead of digging through dashboards, a CEO, a buyer, a salesperson, a project manager or a finance lead asks in plain words, and the agent comes back with the work done: a snapshot, a purchase order, a proposal, an invoice match or a moved meeting, ready to approve.</p>
+      <div class="tags"><span>Product design</span><span>Agentic AI</span><span>B2B SaaS</span></div>
+      <dl class="cs-facts reveal">
+        <div><dt>Client</dt><dd>Merlin AI</dd></div>
+        <div><dt>Feature</dt><dd>Ask AI (Beta)</dd></div>
+        <div><dt>Designed for</dt><dd>5 roles, 14 tasks</dd></div>
+      </dl>
+    </section>
+
+    <div class="container cs-pdf">
+      <figure class="ai-cover reveal"><img src="images/ask-ai/00-start.jpg" width="2040" height="1450" alt="Ask AI start screen: 'Good afternoon, Sneha. What’s on your mind?' with one box to ask anything and suggested questions below" /></figure>
+      <p class="ai-cap">Every conversation starts here: a greeting by name, one box to ask anything, and suggested questions for the person’s role.</p>
+    </div>
+
+    <!-- THE FLOWS: one section per role, each step is the question, what the agent does, and the screen -->
+    <div class="container ai-flow">
+      <header class="jr-head reveal">
+        <p class="xp-idx">Five roles, one assistant</p>
+        <h2>Ask a question, get the <em>work done</em></h2>
+        <p>Each role asks what it needs in its own words. Every answer comes back as cards it can act on, not a wall of text.</p>
+      </header>
+      <section class="ai-role">
+        <div class="ai-role-head reveal"><span>Role 1 · CEO</span><h3>Sneha’s <em>morning</em></h3><p>The CEO starts the day by asking, not by opening five dashboards.</p></div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">01 · Daily snapshot</span><p class="ai-ask">What did we achieve yesterday?</p></div>
+            <div><h4>Yesterday, across the board</h4><p>One answer pulls the whole business together: homes completed, foundations finished, deliveries received, a vendor delay flagged and payments collected. Suggested follow-up questions sit right below it.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/01-snapshot.jpg" width="2040" height="1450" alt="Ask AI answering ‘What did we achieve yesterday?’ with project milestones, procurement updates and financials, plus suggested follow-up questions" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">02 · Meetings</span><p class="ai-ask">What are my meetings today?</p></div>
+            <div><h4>The day’s agenda, with the files attached</h4><p>Each meeting card shows the time, who is joining, what it’s about and the document to read first, and whether it’s on Google Meet, Zoom or Teams.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/02-meetings.jpg" width="2040" height="1450" alt="Ask AI listing three meetings for today as cards with times, attendees, agenda notes, attached files and the meeting app" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">03 · Priorities</span><p class="ai-ask">What are my top 3 priorities today?</p></div>
+            <div><h4>Priorities she can act on</h4><p>Merlin ranks what needs her: approve a revised draw schedule, address a vendor delay, review receivables. Each opens with the project, the issue and the file, with Approve and View Timeline right in the chat.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/03-priorities.jpg" width="2040" height="1450" alt="Ask AI showing three priorities as expandable cards, the first open with the project, issue, attached file and Approve and View Timeline buttons" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">04 · Take action</span><p class="ai-ask">Can you please reschedule Project Delivery Sync to 1 PM and update the joinees?</p></div>
+            <div><h4>Done, not just answered</h4><p>The agent moves the meeting, sends the updated invites to everyone on it and confirms the new time with a calendar invite.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/04-reschedule.jpg" width="2040" height="1450" alt="Ask AI confirming that Project Delivery Sync moved to 1 PM, with the attendees who got updated invites and the new calendar invite" loading="lazy" /></figure>
+        </div>
+      </section>
+      <section class="ai-role">
+        <div class="ai-role-head reveal"><span>Role 2 · Procurement</span><h3>Pradim <em>orders</em> and chases</h3><p>The buyer drafts purchase orders and keeps deliveries on track from one conversation.</p></div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">05 · Draft a PO</span><p class="ai-ask">Create a PO for cabinets for Walsh project.</p></div>
+            <div><h4>A purchase order, drafted</h4><p>Merlin fills in the vendor, the project site, the items, quantities, prices and tax, then asks whether to submit it or edit the items first.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/05-po-draft.jpg" width="2040" height="1450" alt="Ask AI drafting a purchase order for cabinets for the Walsh Residence from CabinetKing USA, with items, quantities, prices and a $16,786 total" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">06 · Submit</span><p class="ai-ask">Yes, this sounds good. Submit this PO.</p></div>
+            <div><h4>Sent with one reply</h4><p>The order goes to CabinetKing USA for the Walsh Residence, and the buyer moves straight on to the next question.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/06-po-submitted.jpg" width="2040" height="1450" alt="Ask AI confirming that purchase order WALSH-CAB-001 was submitted to CabinetKing USA" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">07 · Delays</span><p class="ai-ask">What POs are delayed right now?</p></div>
+            <div><h4>Every late order, side by side</h4><p>Each delayed PO shows the project, the item, how many days late it is and what it holds up. Merlin offers to escalate, remind the vendor or loop in the project managers on site.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/07-po-delays.jpg" width="2040" height="1450" alt="Ask AI showing two delayed purchase orders side by side with the project, item, days delayed and original delivery date" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">08 · Deliveries</span><p class="ai-ask">What materials are scheduled for delivery today?</p></div>
+            <div><h4>Today’s deliveries, by the hour</h4><p>Every delivery lists the items, the project and the site contact, with a note on anything partial or unconfirmed, and an offer to tell each project manager.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/08-deliveries.jpg" width="2040" height="1450" alt="Ask AI listing three deliveries for today by time, with items, project, site contact and a status note for each" loading="lazy" /></figure>
+        </div>
+      </section>
+      <section class="ai-role">
+        <div class="ai-role-head reveal"><span>Role 3 · Sales</span><h3>Manish <em>closes</em> deals</h3><p>The salesperson checks the pipeline and sends proposals without leaving the chat.</p></div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">09 · Leads</span><p class="ai-ask">What’s the status of my leads?</p></div>
+            <div><h4>The pipeline in four lines</h4><p>Active leads, proposals out, leads gone cold and walkthroughs booked, then the next step: send follow-ups to the cold ones or share a summary report.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/09-leads.jpg" width="2040" height="1450" alt="Ask AI summarising 12 active leads, 3 in proposal stage, 5 gone cold and 2 walkthroughs booked this week" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">10 · Proposal</span><p class="ai-ask">Send a proposal to Mrs. Hernandez for the Shearer project.</p></div>
+            <div><h4>A proposal, ready to send</h4><p>Merlin drafts it from the latest estimate and plans: the estimate breakdown, the scope of work, a cover letter and the drawings. Then it asks whether to email it or share a download link.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/10-proposal.jpg" width="2040" height="1450" alt="Ask AI drafting a proposal for Mrs. Hernandez for the Shearer project, with a proposal PDF and what it includes" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">11 · This month</span><p class="ai-ask">How’s my pipeline looking this month?</p></div>
+            <div><h4>The month at a glance</h4><p>New leads, proposals sent, deals closed and the conversion rate, with how each person on the team is doing.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/11-pipeline.jpg" width="2040" height="1450" alt="Ask AI showing this month’s pipeline: 4 new leads, 3 proposals sent, 2 deals closed worth $520K and a 27% conversion rate, with a team comparison" loading="lazy" /></figure>
+        </div>
+      </section>
+      <section class="ai-role">
+        <div class="ai-role-head reveal"><span>Role 4 · Project management</span><h3>Erik <em>runs</em> the sites</h3><p>The project manager sees every build’s progress and what is about to slip.</p></div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">12 · Active projects</span><p class="ai-ask">What’s the status of our active projects?</p></div>
+            <div><h4>Every site’s progress</h4><p>One card per project with its phase, progress, notes from site and a status tag. The Shearer project is flagged: weather halted the slab pour, and Merlin suggests pushing the inspection.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/12-projects.jpg" width="2040" height="1450" alt="Ask AI showing four active projects as cards with phase, progress bars, site notes and status, one flagged for a weather delay" loading="lazy" /></figure>
+        </div>
+      </section>
+      <section class="ai-role">
+        <div class="ai-role-head reveal"><span>Role 5 · Finance</span><h3>Kumar <em>pays</em> on time</h3><p>The finance lead matches invoices and keeps vendors paid without the spreadsheet work.</p></div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">13 · Match an invoice</span><p class="ai-ask">Match the CabinetKing PO with the latest invoice we received.</p></div>
+            <div><h4>A three-way match in seconds</h4><p>Merlin checks the items, quantities, unit prices and delivery confirmation against the invoice, then shows what’s owed and when. One tap marks it ready to pay, opens it for review or sends it for approval.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/13-invoice-match.jpg" width="2040" height="1450" alt="Ask AI matching a purchase order with a CabinetKing invoice: items, quantity and prices all matched, $16,786 unpaid and due by Aug 15, with buttons to mark it ready to pay" loading="lazy" /></figure>
+        </div>
+        <div class="ai-step reveal">
+          <div class="ai-step-text">
+            <div><span class="ai-num">14 · Overdue</span><p class="ai-ask">Which vendor invoices are overdue this month?</p></div>
+            <div><h4>What’s overdue, and what’s next</h4><p>Overdue invoices by vendor, with days late and amounts, an offer to notify finance or start the late-fee workflow, and a quick read on income, pending payments and the next bill due.</p></div>
+          </div>
+          <figure class="ai-shot"><img src="images/ask-ai/14-overdue.jpg" width="2040" height="1450" alt="Ask AI listing three overdue vendor invoices with days overdue and amounts, then income, pending and last paid vendor totals" loading="lazy" /></figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="container next-project">
+      <div class="cta">
+        <p class="aside">Up next</p>
+        <h2><a href="merlin-site.html">Merlin AI — Marketing website →</a></h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </div>
+    <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
+  </footer>
+
+  <script src="music.js?v=3"></script>
+  <script src="ask.js?v=5"></script>
+  <script src="script.js?v=8"></script>
+</body>
+</html>
