@@ -1505,4 +1505,11 @@
     .vd-tiles, .vd-emails { grid-template-columns: 1fr 1fr; }
     .vd-solo { max-width: none; }
   }
+  .cs-msite { --accent: #6b3fa0; }
+  [data-theme="dark"] .cs-msite { --accent: #b48ce6; }
+  .vd-other.ms-wide { max-width: calc(1120 * var(--k)); }
+  .ms-phones { grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--k)) calc(16 * var(--k)); }
+  @media (max-width: 640px) {
+    .ms-phones { grid-template-columns: 1fr 1fr; }
+  }
 }

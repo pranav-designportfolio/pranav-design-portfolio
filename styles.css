@@ -2302,3 +2302,12 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .vd-tiles, .vd-emails { grid-template-columns: 1fr 1fr; }
   .vd-solo { max-width: none; }
 }
+
+/* ---------- Merlin website project page (merlin-site.html) ---------- */
+.cs-msite { --accent: #6b3fa0; }
+[data-theme="dark"] .cs-msite { --accent: #b48ce6; }
+.vd-other.ms-wide { max-width: 1120px; }
+.ms-phones { grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
+@media (max-width: 640px) {
+  .ms-phones { grid-template-columns: 1fr 1fr; }
+}
