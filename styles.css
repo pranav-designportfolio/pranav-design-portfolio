@@ -2306,8 +2306,12 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 /* ---------- Merlin website project page (merlin-site.html) ---------- */
 .cs-msite { --accent: #6b3fa0; }
 [data-theme="dark"] .cs-msite { --accent: #b48ce6; }
-.vd-other.ms-wide { max-width: 1120px; }
-.ms-phones { grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
+/* the live site in a frame */
+.ms-live { max-width: 1120px; margin-inline: auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: var(--surface); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+.ms-stage { background: #f4f2ee; }
+.ms-frame { display: block; width: 100%; height: min(82vh, 860px); border: 0; background: #fff; }
+.ms-hint { margin: 0; padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); text-align: center; }
 @media (max-width: 640px) {
-  .ms-phones { grid-template-columns: 1fr 1fr; }
+  .ms-frame { height: 72vh; }
 }
