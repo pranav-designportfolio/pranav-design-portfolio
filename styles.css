@@ -2314,8 +2314,8 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .ms-hint a { color: var(--accent); }
 
 /* ---------- Merlin Ask AI project page (merlin-ask-ai.html) ---------- */
-.cs-askai { --accent: #23915a; }
-[data-theme="dark"] .cs-askai { --accent: #5fd197; }
+.cs-askai { --accent: #6e3785; }
+[data-theme="dark"] .cs-askai { --accent: #6e3785; }
 .ai-cover, .ai-shot { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #f6f6f7;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
 .ai-cover img, .ai-shot img { display: block; width: 100%; height: auto; }
