@@ -1507,11 +1507,10 @@
   }
   .cs-msite { --accent: #6b3fa0; }
   [data-theme="dark"] .cs-msite { --accent: #b48ce6; }
-  .ms-live { max-width: calc(1120 * var(--k)); margin-inline: auto; border: 1px solid var(--line); border-radius: calc(10 * var(--k)); overflow: hidden; background: var(--surface); box-shadow: 0 calc(30 * var(--k)) calc(60 * var(--k)) calc(-30 * var(--k)) rgba(0, 0, 0, .55); }
+  .ms-live { width: 100vw; margin-left: calc(50% - 50vw); }
   .ms-stage { background: #f4f2ee; }
-  .ms-frame { display: block; width: 100%; height: min(82vh, calc(860 * var(--k))); border: 0; background: #fff; }
-  .ms-hint { margin: 0; padding: calc(10 * var(--k)) calc(14 * var(--k)); font-size: calc(13 * var(--k)); color: var(--muted); border-top: 1px solid var(--line); text-align: center; }
-  @media (max-width: 640px) {
-    .ms-frame { height: 72vh; }
-  }
+  .ms-frame { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; background: #fff; }
+  .ms-hint { margin: 0; padding: calc(12 * var(--k)) calc(16 * var(--k)); font-size: calc(13 * var(--k)); color: var(--muted); text-align: center; }
+  .nav-wrap { transition: opacity .3s ease, transform .3s ease !important; }
+  body.ms-full .nav-wrap { opacity: 0; transform: translateY(calc(-16 * var(--k))); pointer-events: none; }
 }

@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=192" />
-  <link rel="stylesheet" href="scale.css?v=50" />
+  <link rel="stylesheet" href="styles.css?v=193" />
+  <link rel="stylesheet" href="scale.css?v=51" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -82,6 +82,16 @@
     <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
   </footer>
 
+  <script>
+    // Hide the floating nav while the live Merlin site fills the screen, so it doesn't cover the site's own header
+    (function () {
+      var frame = document.querySelector(".ms-frame");
+      if (!frame || !("IntersectionObserver" in window)) return;
+      new IntersectionObserver(function (entries) {
+        document.body.classList.toggle("ms-full", entries[0].intersectionRatio > 0.85);
+      }, { threshold: [0, 0.85, 1] }).observe(frame);
+    })();
+  </script>
   <script src="music.js?v=3"></script>
   <script src="ask.js?v=5"></script>
   <script src="script.js?v=8"></script>
