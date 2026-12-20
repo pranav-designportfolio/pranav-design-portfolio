@@ -1507,7 +1507,7 @@
   }
   .cs-msite { --accent: #6b3fa0; }
   [data-theme="dark"] .cs-msite { --accent: #b48ce6; }
-  .ms-full { width: 100vw; margin-left: calc(50% - 50vw); background: #fff; }
+  .ms-full { max-width: calc(880 * var(--k)); margin-inline: auto; background: #fff; border: 1px solid var(--line); border-radius: calc(10 * var(--k)); overflow: hidden; box-shadow: 0 calc(30 * var(--k)) calc(60 * var(--k)) calc(-30 * var(--k)) rgba(0, 0, 0, .55); }
   .ms-full img { display: block; width: 100%; height: auto; }
   .ms-hint { margin: 0; padding: calc(16 * var(--k)); font-size: calc(14 * var(--k)); color: var(--muted); text-align: center; }
   .ms-hint a { color: var(--accent); }
