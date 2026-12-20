@@ -2306,10 +2306,8 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 /* ---------- Merlin website project page (merlin-site.html) ---------- */
 .cs-msite { --accent: #6b3fa0; }
 [data-theme="dark"] .cs-msite { --accent: #b48ce6; }
-/* the live site, full screen and edge to edge; the portfolio nav steps aside while it fills the window */
-.ms-live { width: 100vw; margin-left: calc(50% - 50vw); }
-.ms-stage { background: #f4f2ee; }
-.ms-frame { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; background: #fff; }
-.ms-hint { margin: 0; padding: 12px 16px; font-size: 13px; color: var(--muted); text-align: center; }
-.nav-wrap { transition: opacity .3s ease, transform .3s ease !important; }
-body.ms-full .nav-wrap { opacity: 0; transform: translateY(-16px); pointer-events: none; }
+/* the whole home page, full length and edge to edge, as one seamless run of images */
+.ms-full { width: 100vw; margin-left: calc(50% - 50vw); background: #fff; }
+.ms-full img { display: block; width: 100%; height: auto; }
+.ms-hint { margin: 0; padding: 16px; font-size: 14px; color: var(--muted); text-align: center; }
+.ms-hint a { color: var(--accent); }

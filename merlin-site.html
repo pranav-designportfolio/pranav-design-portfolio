@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=193" />
-  <link rel="stylesheet" href="scale.css?v=51" />
+  <link rel="stylesheet" href="styles.css?v=194" />
+  <link rel="stylesheet" href="scale.css?v=52" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -46,7 +46,7 @@
     <section class="container cs-hero">
       <a href="index.html#work" class="back">← Back to work</a>
       <h1 class="reveal"><em>Merlin</em> website — deliver real estate<br />in real <em>time</em></h1>
-      <p class="hero-sub reveal">Merlin is the execution platform for the built world. Its website has a big idea to explain to manufacturers, contractors and developers: one platform that coordinates the materials, labour, information, decisions and capital behind a building. The home page tells that story in order, from a full-screen video hero to the three pillars of Design, Operations and Finance, a drawing take-off by the Merlin agent, the project lifecycle and the agents that keep work moving, with a way to book a demo at every step. Explore the live site below.</p>
+      <p class="hero-sub reveal">Merlin is the execution platform for the built world. Its website has a big idea to explain to manufacturers, contractors and developers: one platform that coordinates the materials, labour, information, decisions and capital behind a building. The home page tells that story in order, from a full-screen video hero to the three pillars of Design, Operations and Finance, a drawing take-off by the Merlin agent, the project lifecycle and the agents that keep work moving, with a way to book a demo at every step. Below is the full home page, top to bottom.</p>
       <div class="tags"><span>Website design</span><span>B2B SaaS · AI</span><span>Responsive</span></div>
       <div class="cs-ctas reveal">
         <a class="cs-btn" href="https://merlinai.co/" target="_blank" rel="noopener" data-cursor="Visit">Visit the live site ↗</a>
@@ -59,12 +59,21 @@
     </section>
 
     <div class="container cs-pdf">
-      <div class="ms-live">
-        <div class="ms-stage">
-          <iframe class="ms-frame" src="https://merlinai.co/" title="The live Merlin AI website" allow="autoplay; fullscreen; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-        <p class="ms-hint">This is the live site. Scroll inside the frame to play through every section and interaction.</p>
+      <div class="ms-full" role="group" aria-label="The Merlin AI home page, full length">
+        <img src="images/merlin-site/full-00.jpg" width="2160" height="1350" alt="Hero: 'Deliver real estate in real time', a Book a Demo button and an aerial video of a modular building being placed on site" />
+        <img src="images/merlin-site/full-01.jpg" width="2160" height="2452" alt="Three pillars of automation: Design, Operations and Finance, a customer video in a hexagon frame, and a green 'Merlin manages the complexity people can't' banner" loading="lazy" />
+        <img src="images/merlin-site/full-02.jpg" width="2160" height="1406" alt="Coordination: 'Real estate isn't short of software. It's short of coordination.' with the jobs Merlin takes on beside a colour-coded floor plan" loading="lazy" />
+        <img src="images/merlin-site/full-03.jpg" width="2160" height="1868" alt="Project lifecycle: Design, Operations and Finance cards above a twelve-stage construction lifecycle, with the Merlin agent domains underneath" loading="lazy" />
+        <img src="images/merlin-site/full-04.jpg" width="2160" height="2032" alt="Intelligence: 'From software that records the work to intelligence that moves it forward' with illustrations for design, production, customer and finance" loading="lazy" />
+        <img src="images/merlin-site/full-05.jpg" width="2160" height="1586" alt="Agentic operations: labour, materials, information, decisions and capital arrive out of step and leave the Merlin agents layer in step" loading="lazy" />
+        <img src="images/merlin-site/full-06.jpg" width="2160" height="1438" alt="Built for: photo cards for manufacturers, contractors, and developers and project teams" loading="lazy" />
+        <img src="images/merlin-site/full-07.jpg" width="2160" height="502" alt="Orange banner: 'Supervise your supply chain with Merlin' with a Book a Merlin Demo button" loading="lazy" />
+        <img src="images/merlin-site/full-08.jpg" width="2160" height="770" alt="'The cost of coordination is hiding in your business' with a customer video in a hexagon frame" loading="lazy" />
+        <img src="images/merlin-site/full-09.jpg" width="2160" height="568" alt="Purple banner: 'Keep what makes you good. Replace what slows you down.'" loading="lazy" />
+        <img src="images/merlin-site/full-10.jpg" width="2160" height="590" alt="Newsletter sign-up: 'Get the latest, stay inspired'" loading="lazy" />
+        <img src="images/merlin-site/full-11.jpg" width="2160" height="1080" alt="Closing section: 'Ready to deliver real estate in real time?' with a Book a Merlin Demo button" loading="lazy" />
       </div>
+      <p class="ms-hint">The full merlinai.co home page, top to bottom. <a href="https://merlinai.co/" target="_blank" rel="noopener" data-cursor="Visit">Visit the live site ↗</a> to try every scroll animation and interaction.</p>
     </div>
 
     <section class="container next-project">
@@ -82,16 +91,6 @@
     <p>© <span id="year"></span>. Pranav. Handcrafted with 🖤</p>
   </footer>
 
-  <script>
-    // Hide the floating nav while the live Merlin site fills the screen, so it doesn't cover the site's own header
-    (function () {
-      var frame = document.querySelector(".ms-frame");
-      if (!frame || !("IntersectionObserver" in window)) return;
-      new IntersectionObserver(function (entries) {
-        document.body.classList.toggle("ms-full", entries[0].intersectionRatio > 0.85);
-      }, { threshold: [0, 0.85, 1] }).observe(frame);
-    })();
-  </script>
   <script src="music.js?v=3"></script>
   <script src="ask.js?v=5"></script>
   <script src="script.js?v=8"></script>
