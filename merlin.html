@@ -120,7 +120,7 @@
     }
 
     /* hand-drawn tower crane in a section's spare left column: the rope lowers as you scroll down, lifts as you scroll up */
-    .crane { display: block; width: 150px; height: auto; margin-top: 24px; color: var(--muted); overflow: visible; }
+    .crane { display: block; width: 150px; height: auto; margin-top: 18px; color: var(--muted); overflow: visible; }
     .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
     .crane .c-thin { stroke-width: 1.9; }
     .crane .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
@@ -418,7 +418,7 @@
     .sec-body .quote { font-size: calc(24 * var(--k)); }
     .sec-body .hmw p { font-size: calc(22 * var(--k)); }
   }
-  .crane { display: block; width: calc(150 * var(--k)); height: auto; margin-top: calc(24 * var(--k)); color: var(--muted); overflow: visible; }
+  .crane { display: block; width: calc(150 * var(--k)); height: auto; margin-top: calc(18 * var(--k)); color: var(--muted); overflow: visible; }
   .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .crane .c-thin { stroke-width: 1.9; }
   .crane .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
@@ -1066,7 +1066,7 @@
   (function () {
     var heads = [].slice.call(document.querySelectorAll('.split > .sec-head'));
     if (!heads.length) return;
-    var SVG = '<svg class="crane" viewBox="0 0 230 210" aria-hidden="true" focusable="false"><g filter="url(#crane-rough)"><path class="c-l c-thin" d="M48 30 L224 38 M48 46 L224 46 L224 38 M48 46 L62 30.6 M62 30.6 L76 46 M76 46 L90 31.9 M90 31.9 L104 46 M104 46 L118 33.2 M118 33.2 L132 46 M132 46 L146 34.5 M146 34.5 L160 46 M160 46 L174 35.7 M174 35.7 L188 46 M188 46 L202 37 M202 37 L216 46 M216 46 L224 38 M34 30 L4 36 M34 46 L4 46 L4 36 M34 46 L22 33 M22 46 L10 35 M34 30 L41 6 L48 30 M41 6 L224 38 M41 6 L4 36"/><path class="c-l" d="M34 200 V36 M48 200 V36 M34 200 L48 182 L34 164 L48 146 L34 128 L48 110 L34 92 L48 74 L34 56 L48 38 M22 200 H60"/><path class="c-l c-fill" d="M5 47 H21 V62 H5 Z M48 47 H61 V58 H48 M146 46.5 H158 V51 H146 Z"/><g class="c-swing"><line class="c-l c-rope" x1="152" y1="51" x2="152" y2="65"/><g class="c-hang" transform="translate(0 14)"><path class="c-l" d="M152 51 V57 C152 62 145.5 62 145.5 57.5"/><path class="c-l c-thin" d="M152 59 L133 71 M152 59 L171 71"/><path class="c-load" d="M129 71 H175 V74 H155 V80 H175 V83 H129 V80 H149 V74 H129 Z"/></g></g></g><path class="c-l c-ground" d="M0 201.5 H230"/></svg>';
+    var SVG = '<svg class="crane" viewBox="0 0 230 330" aria-hidden="true" focusable="false"><g filter="url(#crane-rough)"><path class="c-l c-thin" d="M48 30 L224 38 M48 46 L224 46 L224 38 M48 46 L62 30.6 M62 30.6 L76 46 M76 46 L90 31.9 M90 31.9 L104 46 M104 46 L118 33.2 M118 33.2 L132 46 M132 46 L146 34.5 M146 34.5 L160 46 M160 46 L174 35.7 M174 35.7 L188 46 M188 46 L202 37 M202 37 L216 46 M216 46 L224 38 M34 30 L4 36 M34 46 L4 46 L4 36 M34 46 L22 33 M22 46 L10 35 M34 30 L41 6 L48 30 M41 6 L224 38 M41 6 L4 36"/><path class="c-l" d="M34 320 V36 M48 320 V36 M34 320 L48 302 L34 284 L48 266 L34 248 L48 230 L34 212 L48 194 L34 176 L48 158 L34 140 L48 122 L34 104 L48 86 L34 68 L48 50 M22 320 H60"/><path class="c-l c-fill" d="M5 47 H21 V62 H5 Z M48 47 H61 V58 H48 M146 46.5 H158 V51 H146 Z"/><g class="c-swing"><line class="c-l c-rope" x1="152" y1="51" x2="152" y2="65"/><g class="c-hang" transform="translate(0 14)"><path class="c-l" d="M152 51 V57 C152 62 145.5 62 145.5 57.5"/><path class="c-l c-thin" d="M152 59 L133 71 M152 59 L171 71"/><path class="c-load" d="M129 71 H175 V74 H155 V80 H175 V83 H129 V80 H149 V74 H129 Z"/></g></g></g><path class="c-l c-ground" d="M0 321.5 H230"/></svg>';
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var wide = window.matchMedia('(min-width: 900px)');
     var defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -1100,7 +1100,7 @@
       ask();
     }
 
-    var MIN = 14, MAX = 112, angle = 0, vel = 0, lastY = scrollY, raf = 0;
+    var MIN = 14, MAX = 226, angle = 0, vel = 0, lastY = scrollY, raf = 0;
     function frame() {
       raf = 0;
       var vh = innerHeight, dy = scrollY - lastY;
