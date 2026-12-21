@@ -120,12 +120,12 @@
     }
 
     /* hand-drawn tower crane in a section's spare left column: the rope lowers as you scroll down, lifts as you scroll up */
-    .crane { display: block; width: 220px; height: auto; margin-top: 28px; color: var(--muted); overflow: visible; }
-    .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .crane .c-thin { stroke-width: 1.4; }
+    .crane { display: block; width: 150px; height: auto; margin-top: 24px; color: var(--muted); overflow: visible; }
+    .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .crane .c-thin { stroke-width: 1.9; }
     .crane .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
-    .crane .c-rope { stroke-width: 1.5; }
-    .crane .c-ground { stroke-dasharray: 2 7; stroke-width: 1.6; }
+    .crane .c-rope { stroke-width: 2; }
+    .crane .c-ground { stroke-dasharray: 3 9; stroke-width: 2.2; }
     .crane .c-load { fill: var(--acc); }
     @media (max-width: 899px) { .crane { display: none !important; } }
     @media (max-width: 760px) { .mh-facts { grid-template-columns: 1fr 1fr; } }
@@ -418,12 +418,12 @@
     .sec-body .quote { font-size: calc(24 * var(--k)); }
     .sec-body .hmw p { font-size: calc(22 * var(--k)); }
   }
-  .crane { display: block; width: calc(220 * var(--k)); height: auto; margin-top: calc(28 * var(--k)); color: var(--muted); overflow: visible; }
-  .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .crane .c-thin { stroke-width: 1.4; }
+  .crane { display: block; width: calc(150 * var(--k)); height: auto; margin-top: calc(24 * var(--k)); color: var(--muted); overflow: visible; }
+  .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .crane .c-thin { stroke-width: 1.9; }
   .crane .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
-  .crane .c-rope { stroke-width: 1.5; }
-  .crane .c-ground { stroke-dasharray: 2 7; stroke-width: 1.6; }
+  .crane .c-rope { stroke-width: 2; }
+  .crane .c-ground { stroke-dasharray: 3 9; stroke-width: 2.2; }
   .crane .c-load { fill: var(--acc); }
   @media (max-width: 899px) {
     .crane { display: none !important; }
