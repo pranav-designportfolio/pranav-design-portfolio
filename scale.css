@@ -1014,7 +1014,15 @@
   .bw-card { display: block; color: inherit; }
   .bw-media { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: calc(6 * var(--k)); background: #0b0607; }
   .bw-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform .8s cubic-bezier(.22, .8, .24, 1) !important; }
-  .bw-card:is(:hover, :focus-visible) .bw-media img { transform: scale(1.04); }
+  .bw-media > video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, .8, .24, 1) !important; }
+  .bw-card:is(:hover, :focus-visible) .bw-media > :is(img, video) { transform: scale(1.04); }
+  .bw-mosaic { position: relative; container-type: inline-size; background: #171314; }
+  .bw-cols { position: absolute; left: 50%; top: 50%; display: flex; gap: 1.8cqw; width: 170cqw; height: 150cqw; justify-content: center; transform: translate(-50%, -50%) rotate(32deg); }
+  .bw-col { flex: none; width: 17cqw; }
+  .bw-track { display: block; animation: bw-drift var(--d, 70s) linear infinite; will-change: transform; }
+  .bw-col:nth-child(even) .bw-track { animation-direction: reverse; }
+  .bw-track img { display: block; width: 100%; height: auto; }
+  .bw-card:is(:hover, :focus-visible) .bw-track { animation-play-state: paused; }
   .bw-row { display: flex; align-items: baseline; justify-content: space-between; gap: calc(16 * var(--k)); margin-top: calc(12 * var(--k)); line-height: 1.25; }
   .bw-name { font-size: calc(19 * var(--k)); font-weight: 400; color: var(--text); }
   .bw-meta { flex: none; font-size: calc(14 * var(--k)); color: var(--muted); }
@@ -1025,6 +1033,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .bw-media img { transition: none !important; }
+    .bw-track { animation: none; }
   }
   .cs-pdf { margin-top: calc(48 * var(--k)); }
   .pdf-pages { display: grid; overflow: hidden; border-radius: calc(8 * var(--k)); border: 1px solid var(--line); background: #fff; box-shadow: 0 calc(30 * var(--k)) calc(80 * var(--k)) calc(-40 * var(--k)) rgba(0, 0, 0, .7); }
