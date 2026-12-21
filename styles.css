@@ -1703,22 +1703,22 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 
 /* ---------- Branding: two projects per row, each a 3:2 thumbnail with its name and a
    two-line summary below. Hover zooms the picture a little. ---------- */
-.br-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); row-gap: clamp(40px, 4.5vw, 64px); margin-top: 44px; }
-.br-card { display: block; color: inherit; }
-.br-media { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #0b0607; }
-.br-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+.bw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); row-gap: clamp(40px, 4.5vw, 64px); margin-top: 44px; }
+.bw-card { display: block; color: inherit; }
+.bw-media { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #0b0607; }
+.bw-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
   transition: transform .8s cubic-bezier(.22, .8, .24, 1) !important; }
-.br-card:is(:hover, :focus-visible) .br-media img { transform: scale(1.04); }
-.br-row2 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 18px; }
-.br-name { font-size: 19px; font-weight: 400; color: var(--text); }
-.br-meta { flex: none; font-size: 14px; color: var(--muted); }
-.br-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-  margin-top: 6px; max-width: 52ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.bw-card:is(:hover, :focus-visible) .bw-media img { transform: scale(1.04); }
+.bw-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 12px; line-height: 1.25; }
+.bw-name { font-size: 19px; font-weight: 400; color: var(--text); }
+.bw-meta { flex: none; font-size: 14px; color: var(--muted); }
+.bw-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin-top: 4px; max-width: 52ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 600px) {
-  .br-grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 32px; }
-  .br-name { font-size: 17px; }
+  .bw-grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 32px; }
+  .bw-name { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .br-media img { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bw-media img { transition: none !important; } }
 
 /* Case study shown as its PDF: the pages stacked edge to edge in one rounded sheet */
 .cs-pdf { margin-top: 48px; }
