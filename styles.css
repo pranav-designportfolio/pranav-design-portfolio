@@ -1045,6 +1045,7 @@ h2 { font-weight: 400; }
 .ad-statement { font-size: clamp(30px, 4.6vw, 58px); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; }
 .ad-statement em { font-style: italic; color: var(--day-plum); }
 .ad-grid { display: grid; grid-template-columns: minmax(0, 400px) 1fr; gap: clamp(28px, 6vw, 72px); margin-top: clamp(40px, 6vw, 72px); align-items: start; }
+.ad-grid:not(:has(.ad-portrait)) { grid-template-columns: minmax(0, 1fr); } /* portrait card taken out for now: the story runs full width */
 
 /* Portrait card */
 .ad-portrait { margin: 0; }

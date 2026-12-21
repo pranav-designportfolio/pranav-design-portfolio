@@ -659,6 +659,7 @@
   .ad-statement { font-size: clamp(calc(30 * var(--k)), 4.6vw, calc(58 * var(--k))); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; }
   .ad-statement em { font-style: italic; color: var(--day-plum); }
   .ad-grid { display: grid; grid-template-columns: minmax(0, calc(400 * var(--k))) 1fr; gap: clamp(calc(28 * var(--k)), 6vw, calc(72 * var(--k))); margin-top: clamp(calc(40 * var(--k)), 6vw, calc(72 * var(--k))); align-items: start; }
+  .ad-grid:not(:has(.ad-portrait)) { grid-template-columns: minmax(0, 1fr); }
   .ad-portrait { margin: 0; }
   .ad-card { position: relative; aspect-ratio: 400 / 440; border-radius: calc(8 * var(--k)); overflow: hidden; background: radial-gradient(circle at 50% 55%, #6b3a48, #3a1f28 60%, #2a161d); box-shadow: 0 calc(30 * var(--k)) calc(60 * var(--k)) calc(-30 * var(--k)) rgba(26, 16, 21, .6); }
   .ad-art { position: absolute; inset: 0; width: 100%; height: 100%; }
