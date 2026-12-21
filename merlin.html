@@ -105,7 +105,8 @@
     @media (min-width: 900px) {
       .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
       .split > :not(.sec-head):not(.sec-body) { grid-column: 1 / -1; }
-      .sec-head { grid-column: 1; position: sticky; top: 100px; }
+      .sec-head { grid-column: 1; }
+      .sec-head:has(+ .sec-body) { position: sticky; top: 100px; } /* only pin a heading beside its own text column, never above full-width blocks */
       .sec-body { grid-column: 2; }
       .no-head .sec-body { grid-column: 2; }
       .sec-head h2 { margin-bottom: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.12; }
@@ -404,7 +405,8 @@
   @media (min-width: 900px) {
     .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(calc(40 * var(--k)), 5vw, calc(80 * var(--k))); align-items: start; }
     .split > :not(.sec-head):not(.sec-body) { grid-column: 1 / -1; }
-    .sec-head { grid-column: 1; position: sticky; top: calc(100 * var(--k)); }
+    .sec-head { grid-column: 1; }
+    .sec-head:has(+ .sec-body) { position: sticky; top: calc(100 * var(--k)); }
     .sec-body { grid-column: 2; }
     .no-head .sec-body { grid-column: 2; }
     .sec-head h2 { margin-bottom: 0; font-size: clamp(calc(30 * var(--k)), 3.2vw, calc(42 * var(--k))); line-height: 1.12; }
