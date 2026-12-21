@@ -1701,36 +1701,24 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .ps .ps-scene .ps-i { stroke-width: 2.8; }
 .ps .ps-scene .ps-ck2 { stroke-width: 3; }
 
-/* ---------- Branding: a two-row tile slider (like digitalmakers.nl's case slider).
-   Full-width rows of 3:2 tiles; as the page scrolls the top row drifts left and the
-   bottom row drifts right (br-slider.js). Hover a tile to zoom it and show its name. ---------- */
-.br-slider { --gap: clamp(14px, 1.7vw, 26px); width: 100vw; margin: 44px 0 0 calc(50% - 50vw); display: grid; gap: var(--gap); overflow: hidden; }
-.br-row { display: flex; gap: var(--gap); width: max-content; will-change: transform; }
-.br-row:first-child { transform: translate3d(-3%, 0, 0); }
-.br-row:last-child { transform: translate3d(-16%, 0, 0); }
-.br-tile { position: relative; flex: none; display: block; width: clamp(260px, 34.4vw, 640px); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #0b0607; }
-.br-tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
-  transition: transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
-.br-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 7, 9, .8), rgba(12, 7, 9, 0) 50%);
-  opacity: 0; transition: opacity .45s ease !important; }
-.br-cap { position: absolute; left: 22px; right: 22px; bottom: 18px; z-index: 1; display: grid; gap: 2px; color: #f1eae1;
-  opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s cubic-bezier(.22, .8, .24, 1) !important; }
-.br-cap b { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
-.br-cap span { font-size: 13px; color: rgba(241, 234, 225, .75); }
-.br-tile:is(:hover, :focus-visible) img { transform: scale(1.04); }
-.br-tile:is(:hover, :focus-visible)::after { opacity: 1; }
-.br-tile:is(:hover, :focus-visible) .br-cap { opacity: 1; transform: none; }
-@media (hover: none) {
-  .br-tile::after, .br-cap { opacity: 1; transform: none; }
+/* ---------- Branding: two projects per row, each a 3:2 thumbnail with its name and a
+   two-line summary below. Hover zooms the picture a little. ---------- */
+.br-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); row-gap: clamp(40px, 4.5vw, 64px); margin-top: 44px; }
+.br-card { display: block; color: inherit; }
+.br-media { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #0b0607; }
+.br-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+  transition: transform .8s cubic-bezier(.22, .8, .24, 1) !important; }
+.br-card:is(:hover, :focus-visible) .br-media img { transform: scale(1.04); }
+.br-row2 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.br-name { font-size: 19px; font-weight: 400; color: var(--text); }
+.br-meta { flex: none; font-size: 14px; color: var(--muted); }
+.br-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin-top: 6px; max-width: 52ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 600px) {
+  .br-grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 32px; }
+  .br-name { font-size: 17px; }
 }
-@media (max-width: 760px) {
-  .br-slider { margin-top: 32px; }
-  .br-tile { width: 72vw; }
-  .br-cap { left: 14px; bottom: 12px; }
-  .br-cap b { font-size: 16px; }
-  .br-cap span { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .br-tile img, .br-cap, .br-tile::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .br-media img { transition: none !important; } }
 
 /* Case study shown as its PDF: the pages stacked edge to edge in one rounded sheet */
 .cs-pdf { margin-top: 48px; }
