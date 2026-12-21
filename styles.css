@@ -1738,6 +1738,17 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .bw-name { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .bw-media img { transition: none !important; } .bw-track { animation: none; } }
+/* V-Day thumbnail: animated #WeAreCommitted title over the clean sky */
+.wac { position: relative; container-type: inline-size; }
+.wac-t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #17121a; pointer-events: none; }
+.wac-h { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 400; font-size: 8.4cqw; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; }
+.wac-h i { display: inline-block; font-style: inherit; opacity: 0; animation: wacIn 7s cubic-bezier(.2,.7,.2,1) infinite; animation-delay: calc(var(--i) * 60ms); }
+.wac-s { margin-top: .15em; font-family: "Yellowtail", cursive; font-size: 5cqw; line-height: 1.2; padding: 0 .2em; clip-path: inset(0 100% 0 0); animation: wacWrite 7s ease-in-out infinite; }
+.wac-hearts b { position: absolute; left: var(--x); bottom: 8%; font-size: 3.2cqw; font-weight: 400; color: #e8579d; opacity: 0; animation: wacFloat 7s ease-out infinite; animation-delay: var(--d); }
+@keyframes wacIn { 0% { opacity: 0; transform: translateY(.45em) rotate(8deg); filter: blur(6px); } 10%, 84% { opacity: 1; transform: none; filter: blur(0); } 94%, 100% { opacity: 0; transform: translateY(-.2em); filter: blur(4px); } }
+@keyframes wacWrite { 0%, 16% { clip-path: inset(0 100% 0 0); opacity: 1; } 32%, 86% { clip-path: inset(0 0 0 0); opacity: 1; } 96%, 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes wacFloat { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: .9; } 60% { opacity: 0; transform: translateY(-9cqw) scale(1); } 100% { opacity: 0; transform: translateY(-9cqw); } }
+@media (prefers-reduced-motion: reduce) { .wac-h i, .wac-s { animation: none; opacity: 1; clip-path: none; } .wac-hearts { display: none; } }
 /* Branding head: the title on the left, a "View all" link on the right that opens branding-all.html */
 .bw-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: clamp(28px, 5vw, 56px); }
 .bw-head .xp-title { margin-bottom: 0; }
