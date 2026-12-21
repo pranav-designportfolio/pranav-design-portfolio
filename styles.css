@@ -1701,52 +1701,36 @@ html.ws-snapping { scroll-snap-type: y proximity; }
 .ps .ps-scene .ps-i { stroke-width: 2.8; }
 .ps .ps-scene .ps-ck2 { stroke-width: 3; }
 
-/* ---------- Branding card: an expanding strip gallery (like Visual Electric's).
-   Tall image strips in a row; the one you hover opens wide and shows its label,
-   its neighbours open a little. The first strip is open until you hover. ---------- */
-.sg-card { padding: 14px; border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 75%, transparent); }
-.sg-strips { display: flex; gap: 10px; height: clamp(320px, 38vw, 460px); }
-.sg-strip {
-  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 8px; background: #0b0607;
-  transition: flex .7s cubic-bezier(.22, .8, .24, 1) !important;
+/* ---------- Branding: a two-row tile slider (like digitalmakers.nl's case slider).
+   Full-width rows of 3:2 tiles; as the page scrolls the top row drifts left and the
+   bottom row drifts right (br-slider.js). Hover a tile to zoom it and show its name. ---------- */
+.br-slider { --gap: clamp(14px, 1.7vw, 26px); width: 100vw; margin: 44px 0 0 calc(50% - 50vw); display: grid; gap: var(--gap); overflow: hidden; }
+.br-row { display: flex; gap: var(--gap); width: max-content; will-change: transform; }
+.br-row:first-child { transform: translate3d(-3%, 0, 0); }
+.br-row:last-child { transform: translate3d(-16%, 0, 0); }
+.br-tile { position: relative; flex: none; display: block; width: clamp(260px, 34.4vw, 640px); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #0b0607; }
+.br-tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+  transition: transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
+.br-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 7, 9, .8), rgba(12, 7, 9, 0) 50%);
+  opacity: 0; transition: opacity .45s ease !important; }
+.br-cap { position: absolute; left: 22px; right: 22px; bottom: 18px; z-index: 1; display: grid; gap: 2px; color: #f1eae1;
+  opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s cubic-bezier(.22, .8, .24, 1) !important; }
+.br-cap b { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.br-cap span { font-size: 13px; color: rgba(241, 234, 225, .75); }
+.br-tile:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.br-tile:is(:hover, :focus-visible)::after { opacity: 1; }
+.br-tile:is(:hover, :focus-visible) .br-cap { opacity: 1; transform: none; }
+@media (hover: none) {
+  .br-tile::after, .br-cap { opacity: 1; transform: none; }
 }
-.sg-strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
-  filter: saturate(.8) brightness(.78); transition: filter .6s ease, transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
-.sg-strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 7, 9, .85), rgba(12, 7, 9, 0) 45%); opacity: 0; transition: opacity .5s ease !important; }
-.sg-cap { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; display: grid; gap: 2px; color: #f1eae1;
-  opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .5s cubic-bezier(.22, .8, .24, 1) !important; white-space: nowrap; }
-.sg-cap b { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.sg-cap span { font-size: 13px; font-style: italic; color: rgba(241, 234, 225, .75); }
-/* open strip: wide, full colour, label in */
-.sg-strip.is-open, .sg-strips:hover .sg-strip:hover { flex-grow: 7; }
-.sg-strips:hover .sg-strip.is-open:not(:hover) { flex-grow: 1; }
-.sg-strips:hover .sg-strip:has(+ .sg-strip:hover), .sg-strips:hover .sg-strip:hover + .sg-strip { flex-grow: 1.7; }
-.sg-strip.is-open img, .sg-strips:hover .sg-strip:hover img { filter: none; transform: scale(1.02); }
-.sg-strips:hover .sg-strip.is-open:not(:hover) img { filter: saturate(.8) brightness(.78); transform: none; }
-.sg-strip.is-open::after, .sg-strips:hover .sg-strip:hover::after { opacity: 1; }
-.sg-strips:hover .sg-strip.is-open:not(:hover)::after { opacity: 0; }
-.sg-strip.is-open .sg-cap, .sg-strips:hover .sg-strip:hover .sg-cap { opacity: 1; transform: none; transition-delay: .18s !important; }
-.sg-strips:hover .sg-strip.is-open:not(:hover) .sg-cap { opacity: 0; transform: translateY(10px); transition-delay: 0s !important; }
-/* optional second image shown only while a strip is collapsed */
-.sg-strip .sg-closed { opacity: 1; transition: opacity .5s ease, filter .6s ease, transform .9s cubic-bezier(.22, .8, .24, 1) !important; }
-.sg-strip.is-open .sg-closed, .sg-strips:hover .sg-strip:hover .sg-closed { opacity: 0; }
-.sg-strips:hover .sg-strip.is-open:not(:hover) .sg-closed { opacity: 1; }
-/* meta row under the strips */
-.sg-card .br-meta { margin: 0; padding: 16px 6px 4px; color: var(--text); }
-.sg-card .br-meta:hover .br-open { background: var(--purple); border-color: var(--purple); color: var(--on-accent); }
 @media (max-width: 760px) {
-  .sg-strips { gap: 6px; height: 340px; }
-  .sg-strip:nth-child(n+7) { display: none; }
-  .sg-cap { left: 12px; bottom: 12px; }
+  .br-slider { margin-top: 32px; }
+  .br-tile { width: 72vw; }
+  .br-cap { left: 14px; bottom: 12px; }
+  .br-cap b { font-size: 16px; }
+  .br-cap span { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .sg-strip, .sg-strip img, .sg-cap { transition: none !important; } }
-/* Branding strips: no outer box; one strip per project. Empty strips are placeholders
-   (a soft tint with a big number) until real projects are added. */
-#branding .sg-strips { height: clamp(340px, 40vw, 500px); }
-.sg-empty { background: radial-gradient(120% 80% at 30% 0%, color-mix(in srgb, var(--t) 70%, transparent), transparent 70%), linear-gradient(to top, color-mix(in srgb, var(--t) 45%, #0c0709), color-mix(in srgb, var(--t) 25%, #0c0709)); border: 1px solid var(--line); cursor: default; }
-.sg-num { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font: 600 13px/1 var(--sans); font-style: normal; letter-spacing: .08em; color: rgba(241, 234, 225, .45); transition: left .7s cubic-bezier(.22, .8, .24, 1), transform .7s cubic-bezier(.22, .8, .24, 1), font-size .7s ease, color .4s ease !important; }
-.sg-strips:hover .sg-empty:hover .sg-num { left: 18px; transform: none; font-size: 40px; color: rgba(241, 234, 225, .9); }
-.sg-empty .sg-cap span { font-style: normal; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .br-tile img, .br-cap, .br-tile::after { transition: none !important; } }
 
 /* Case study shown as its PDF: the pages stacked edge to edge in one rounded sheet */
 .cs-pdf { margin-top: 48px; }
