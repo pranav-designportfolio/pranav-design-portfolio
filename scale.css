@@ -1037,10 +1037,7 @@
   }
   .bw-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: calc(16 * var(--k)) calc(24 * var(--k)); margin-bottom: clamp(calc(28 * var(--k)), 5vw, calc(56 * var(--k))); }
   .bw-head .xp-title { margin-bottom: 0; }
-  .bw-all { flex: none; display: inline-flex; align-items: center; gap: calc(6 * var(--k)); padding: calc(9 * var(--k)) calc(18 * var(--k)); border: 1px solid var(--line); border-radius: calc(999 * var(--k)); font-size: calc(15 * var(--k)); line-height: 1.2; color: var(--text); transition: color .2s, border-color .2s, background-color .2s; }
-  .bw-all span { transition: transform .2s; }
-  .bw-all:is(:hover, :focus-visible) { color: var(--purple); border-color: var(--purple); }
-  .bw-all:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
+  .bw-all { flex: none; }
   .ba-hero { padding: calc(150 * var(--k)) 0 calc(110 * var(--k)); }
   .ba-hero .back { display: inline-block; margin-bottom: calc(28 * var(--k)); }
   .ba-hero .xp-title { margin-bottom: calc(16 * var(--k)); }
