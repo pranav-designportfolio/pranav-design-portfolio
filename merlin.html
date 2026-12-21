@@ -117,6 +117,16 @@
       .sec-body .quote { font-size: 24px; }
       .sec-body .hmw p { font-size: 22px; }
     }
+
+    /* hand-drawn tower crane in a section's spare left column: the rope lowers as you scroll down, lifts as you scroll up */
+    .crane { display: block; width: 220px; height: auto; margin-top: 28px; color: var(--muted); overflow: visible; }
+    .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .crane .c-thin { stroke-width: 1.4; }
+    .crane .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
+    .crane .c-rope { stroke-width: 1.5; }
+    .crane .c-ground { stroke-dasharray: 2 7; stroke-width: 1.6; }
+    .crane .c-load { fill: var(--acc); }
+    @media (max-width: 899px) { .crane { display: none !important; } }
     @media (max-width: 760px) { .mh-facts { grid-template-columns: 1fr 1fr; } }
 
     /* sections */
@@ -405,6 +415,16 @@
     .sec-head:has(> .label) + .sec-body { padding-top: calc(34 * var(--k)); }
     .sec-body .quote { font-size: calc(24 * var(--k)); }
     .sec-body .hmw p { font-size: calc(22 * var(--k)); }
+  }
+  .crane { display: block; width: calc(220 * var(--k)); height: auto; margin-top: calc(28 * var(--k)); color: var(--muted); overflow: visible; }
+  .crane .c-l { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .crane .c-thin { stroke-width: 1.4; }
+  .crane .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
+  .crane .c-rope { stroke-width: 1.5; }
+  .crane .c-ground { stroke-dasharray: 2 7; stroke-width: 1.6; }
+  .crane .c-load { fill: var(--acc); }
+  @media (max-width: 899px) {
+    .crane { display: none !important; }
   }
   @media (max-width: 760px) {
     .mh-facts { grid-template-columns: 1fr 1fr; }
@@ -1075,5 +1095,81 @@
   <footer>
     <div class="wrap"><span>Pranav · UX / Product Designer</span><a href="index.html">← Back to portfolio</a></div>
   </footer>
+  <script>
+  /* Sections: a hand-drawn tower crane sits under the heading wherever the left column has room.
+     Its rope lowers the yellow beam as you scroll down through the section and lifts it as you scroll back up,
+     and the load swings a little with the speed of the scroll. */
+  (function () {
+    var heads = [].slice.call(document.querySelectorAll('.split > .sec-head'));
+    if (!heads.length) return;
+    var SVG = '<svg class="crane" viewBox="0 0 230 210" aria-hidden="true" focusable="false"><g filter="url(#crane-rough)"><path class="c-l c-thin" d="M48 30 L224 38 M48 46 L224 46 L224 38 M48 46 L62 30.6 M62 30.6 L76 46 M76 46 L90 31.9 M90 31.9 L104 46 M104 46 L118 33.2 M118 33.2 L132 46 M132 46 L146 34.5 M146 34.5 L160 46 M160 46 L174 35.7 M174 35.7 L188 46 M188 46 L202 37 M202 37 L216 46 M216 46 L224 38 M34 30 L4 36 M34 46 L4 46 L4 36 M34 46 L22 33 M22 46 L10 35 M34 30 L41 6 L48 30 M41 6 L224 38 M41 6 L4 36"/><path class="c-l" d="M34 200 V36 M48 200 V36 M34 200 L48 182 L34 164 L48 146 L34 128 L48 110 L34 92 L48 74 L34 56 L48 38 M22 200 H60"/><path class="c-l c-fill" d="M5 47 H21 V62 H5 Z M48 47 H61 V58 H48 M146 46.5 H158 V51 H146 Z"/><g class="c-swing"><line class="c-l c-rope" x1="152" y1="51" x2="152" y2="65"/><g class="c-hang" transform="translate(0 14)"><path class="c-l" d="M152 51 V57 C152 62 145.5 62 145.5 57.5"/><path class="c-l c-thin" d="M152 59 L133 71 M152 59 L171 71"/><path class="c-load" d="M129 71 H175 V74 H155 V80 H175 V83 H129 V80 H149 V74 H129 Z"/></g></g></g><path class="c-l c-ground" d="M0 201.5 H230"/></svg>';
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wide = window.matchMedia('(min-width: 900px)');
+    var defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.setAttribute('aria-hidden', 'true');
+    defs.style.position = 'absolute';
+    defs.innerHTML = '<filter id="crane-rough" x="-10%" y="-10%" width="120%" height="120%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>';
+    document.body.appendChild(defs);
+
+    var items = heads.map(function (h) {
+      var body = h.nextElementSibling;
+      if (!body || !body.classList.contains('sec-body')) return null;
+      h.insertAdjacentHTML('beforeend', SVG);
+      var svg = h.lastElementChild;
+      return { h: h, body: body, box: h.parentElement, svg: svg, rope: svg.querySelector('.c-rope'),
+               hang: svg.querySelector('.c-hang'), swing: svg.querySelector('.c-swing'), on: false, L: -1 };
+    }).filter(Boolean);
+
+    // show a crane only where the story column is tall enough to leave room under the heading
+    function fit() {
+      items.forEach(function (it) {
+        it.svg.style.display = 'none';
+        if (!wide.matches) { it.on = false; return; }
+        var room = it.body.offsetHeight - it.h.offsetHeight;
+        it.svg.style.display = '';
+        var need = it.svg.getBoundingClientRect().height + parseFloat(getComputedStyle(it.svg).marginTop);
+        it.on = room >= need;
+        if (!it.on) it.svg.style.display = 'none';
+      });
+      ask();
+    }
+
+    var MIN = 14, MAX = 112, angle = 0, vel = 0, lastY = scrollY, raf = 0;
+    function frame() {
+      raf = 0;
+      var vh = innerHeight, dy = scrollY - lastY;
+      lastY = scrollY;
+      if (!still) {
+        vel += Math.max(-1.5, Math.min(1.5, dy * 0.03));   // a push from the scroll
+        vel += -0.07 * angle;                              // pulled back to hanging straight
+        vel *= 0.9;
+        angle = Math.max(-9, Math.min(9, angle + vel));
+      }
+      items.forEach(function (it) {
+        if (!it.on) return;
+        var r = it.box.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var p = still ? 0.6 : Math.max(0, Math.min(1, (vh - r.top) / (r.height + vh * 0.35)));
+        var L = MIN + (MAX - MIN) * p;
+        if (Math.abs(L - it.L) > 0.1) {
+          it.L = L;
+          it.rope.setAttribute('y2', (51 + L).toFixed(1));
+          it.hang.setAttribute('transform', 'translate(0 ' + L.toFixed(1) + ')');
+        }
+        it.swing.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 152 51)');
+      });
+      if (Math.abs(angle) > 0.03 || Math.abs(vel) > 0.03) ask();
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', fit);
+    if (wide.addEventListener) wide.addEventListener('change', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('load', fit);
+    fit();
+  })();
+  </script>
 </body>
 </html>
