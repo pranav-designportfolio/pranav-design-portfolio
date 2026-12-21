@@ -554,9 +554,9 @@
   .intro-count { position: relative; font-weight: 300; font-size: clamp(calc(72 * var(--k)), 18vw, calc(208 * var(--k))); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   .intro-label { position: absolute; left: max(calc(24 * var(--k)), env(safe-area-inset-left, 0px)); bottom: calc(calc(24 * var(--k)) + env(safe-area-inset-bottom, 0px)); margin: 0; font-size: calc(11 * var(--k)); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--intro-muted); }
   .intro-bar { position: absolute; left: 0; bottom: 0; height: calc(3 * var(--k)); width: 0; background: var(--intro-accent); box-shadow: 0 0 calc(12 * var(--k)) rgba(213, 252, 101, .6); }
-  h1, h2, .big { letter-spacing: -0.025em; }
-  h1 { font-weight: 600; }
-  h2 { font-weight: 600; }
+  h1, h2, .big { letter-spacing: -0.04em; }
+  h1 { font-weight: 400; }
+  h2 { font-weight: 400; }
   .wall-hint, .aside, .scroll-hint { font-size: calc(14 * var(--k)); }
   .affirm-title { font-size: calc(17 * var(--k)); }
   .w-note { font-size: calc(14 * var(--k)); line-height: 1.45; }
@@ -1536,4 +1536,14 @@
     .ai-role + .ai-role { margin-top: calc(72 * var(--k)); }
     .ai-step { margin-top: calc(48 * var(--k)); }
   }
+  :root { --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }
+  :is(h1, h2, h3, h4, h5, .big):not(.cx *) { font-weight: 400 !important; }
+  :is(h1, h2, h3, h4):not(.cx *) :is(b, strong, em, i) { font-weight: 400 !important; }
+  :is(h1, h2, .big, .xp-title):not(.cx *) { letter-spacing: -0.04em !important; }
+  :is(h3, h4):not(.cx *) { letter-spacing: -0.02em; }
+  :is(b, strong):not(.cx *) { font-weight: 500; }
+  .cursor span, .hfacts dt, .cs-facts dt, .cs-card .label, .journey b, .journey dt, .type-spec small,
+.mx-lifecycle b, .mx-po-head span, .intro-label, .xp-idx, .xp-when, .ad-idx, .ad-portrait figcaption b,
+.ad-life figcaption, .ad-words small, .ad-stats span, .about-day .lf .lf-s, .sg-empty .sg-cap span,
+.jr-group-head span, .jr-num, .ai-role-head span, .ai-num, .ps .ps-lbl { font-family: var(--mono) !important; font-weight: 500 !important; letter-spacing: .1em !important; }
 }

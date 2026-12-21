@@ -891,10 +891,10 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 40
   box-shadow: 0 0 12px rgba(213, 252, 101, .6);
 }
 
-/* ---------- Inter everywhere: tune sizes that were set for the old display/handwriting faces ---------- */
-h1, h2, .big { letter-spacing: -0.025em; }
-h1 { font-weight: 600; }
-h2 { font-weight: 600; }
+/* ---------- Type: sizes tuned for one sans face (weights and tracking set in the digitalmakers block at the end) ---------- */
+h1, h2, .big { letter-spacing: -0.04em; }
+h1 { font-weight: 400; }
+h2 { font-weight: 400; }
 .wall-hint, .aside, .scroll-hint { font-size: 14px; }
 .affirm-title { font-size: 17px; }
 .w-note { font-size: 14px; line-height: 1.45; }
@@ -2341,3 +2341,17 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .ai-role + .ai-role { margin-top: 72px; }
   .ai-step { margin-top: 48px; }
 }
+
+/* ---------- Type system as on digitalmakers.nl: Poppins headings at regular weight with tight
+   tracking, medium for emphasis, and small uppercase labels in IBM Plex Mono ---------- */
+:root { --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }
+:is(h1, h2, h3, h4, h5, .big):not(.cx *) { font-weight: 400 !important; }
+:is(h1, h2, h3, h4):not(.cx *) :is(b, strong, em, i) { font-weight: 400 !important; }
+:is(h1, h2, .big, .xp-title):not(.cx *) { letter-spacing: -0.04em !important; }
+:is(h3, h4):not(.cx *) { letter-spacing: -0.02em; }
+:is(b, strong):not(.cx *) { font-weight: 500; }
+.cursor span, .hfacts dt, .cs-facts dt, .cs-card .label, .journey b, .journey dt, .type-spec small,
+.mx-lifecycle b, .mx-po-head span, .intro-label, .xp-idx, .xp-when, .ad-idx, .ad-portrait figcaption b,
+.ad-life figcaption, .ad-words small, .ad-stats span, .about-day .lf .lf-s, .sg-empty .sg-cap span,
+.jr-group-head span, .jr-num, .ai-role-head span, .ai-num, .ps .ps-lbl {
+  font-family: var(--mono) !important; font-weight: 500 !important; letter-spacing: .1em !important; }
