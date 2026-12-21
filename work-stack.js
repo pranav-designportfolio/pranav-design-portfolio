@@ -1,4 +1,4 @@
-// "Stories I would like to share": while the section is pinned, scrolling down
+// "Selected Works": while the section is pinned, scrolling down
 // moves the projects sideways like a normal horizontal scroll: the projects sit
 // side by side and the row slides left, one project at a time. Scrolling up moves
 // it back. The movement follows the scroll directly. Desktop only; on small screens (or
