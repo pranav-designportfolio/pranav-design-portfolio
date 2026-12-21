@@ -1061,21 +1061,21 @@
   .cs-page .cs-panel > .cs-wide:first-child > figure { margin-top: 0; }
   .cs-page .cs-hero + .container > .phones-hero { margin-top: calc(40 * var(--k)); }
   @media (min-width: 761px) {
-    .hero { font-size: clamp(calc(11 * var(--k)), min(0.55vw + calc(7 * var(--k)), 1.9svh), calc(22 * var(--k))); padding-top: max(calc(100 * var(--k)), 6.6em); padding-bottom: 3.2em; padding-inline: max(calc(24 * var(--k)), 3vw); }
-    .hero h1 { font-size: min(8.1vw, 15svh); }
+    .hero { font-size: clamp(calc(11 * var(--k)), min(0.55vw + calc(7 * var(--k)), 1.9svh), calc(22 * var(--k))); padding-top: max(calc(100 * var(--k)), 6.6em); padding-bottom: 3.2em; padding-inline: max(calc(16 * var(--k)), calc((100% - 72em) / 2)); }
+    .hero h1 { font-size: 4.8em; }
     .hero-row { margin-top: .8em; gap: 2.4em; }
     .hero-row .hero-sub { font-size: 1.467em; max-width: 34em; }
-    .hfacts { font-size: 1em; width: 100%; border-radius: calc(8 * var(--k)); }
-    .hfacts > div { padding: .8em 1.6em .87em; }
+    .hfacts { font-size: 1em; width: min(100%, 45.4em); border-radius: calc(8 * var(--k)); }
+    .hfacts > div { padding: .8em 1.07em .87em; }
     .hfacts dt { font-size: .667em; margin-bottom: .5em; }
     .hfacts dd b { font-size: 1em; }
     .hfacts dd span { font-size: .833em; }
-    .hero .logos { max-width: none; padding-top: 4.3em; }
+    .hero .logos { max-width: 72em; padding-top: 4.3em; }
     .hero .logos-track { gap: 4.27em; }
     .hero .logos-track span { font-size: 1.333em; }
   }
   @media (min-width: 761px) and (max-width: 1100px) {
-    .hero h1 { font-size: min(8.1vw, 15svh); }
+    .hero h1 { font-size: max(4.8em, min(7.1vw, 8.5svh)); }
     .hfacts { font-size: max(1em, calc(13 * var(--k))); }
   }
   @media (min-width: 821px) {

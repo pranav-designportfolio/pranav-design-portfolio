@@ -1770,25 +1770,23 @@ html.ws-snapping { scroll-snap-type: y proximity; }
   .hero {
     font-size: clamp(11px, min(0.55vw + 7px, 1.9svh), 22px);
     padding-top: max(100px, 6.6em); padding-bottom: 3.2em;
-    padding-inline: max(24px, 3vw);
+    padding-inline: max(16px, calc((100% - 72em) / 2));
   }
-  /* the heading spans the full screen width (its longest line is about 11.5em wide),
-     capped by the window height so the first screen still fits */
-  .hero h1 { font-size: min(8.1vw, 15svh); }
+  .hero h1 { font-size: 4.8em; } /* 72px at the base size */
   .hero-row { margin-top: .8em; gap: 2.4em; }
   .hero-row .hero-sub { font-size: 1.467em; max-width: 34em; } /* 22px */
-  .hfacts { font-size: 1em; width: 100%; border-radius: 8px; }
-  .hfacts > div { padding: .8em 1.6em .87em; }
+  .hfacts { font-size: 1em; width: min(100%, 45.4em); border-radius: 8px; }
+  .hfacts > div { padding: .8em 1.07em .87em; }
   .hfacts dt { font-size: .667em; margin-bottom: .5em; }
   .hfacts dd b { font-size: 1em; }
   .hfacts dd span { font-size: .833em; }
-  .hero .logos { max-width: none; padding-top: 4.3em; }
+  .hero .logos { max-width: 72em; padding-top: 4.3em; }
   .hero .logos-track { gap: 4.27em; }
   .hero .logos-track span { font-size: 1.333em; } /* 20px */
 }
 /* Narrow but tall windows (split screen, tablets): let the heading and facts use the width */
 @media (min-width: 761px) and (max-width: 1100px) {
-  .hero h1 { font-size: min(8.1vw, 15svh); }
+  .hero h1 { font-size: max(4.8em, min(7.1vw, 8.5svh)); }
   .hfacts { font-size: max(1em, 13px); }
 }
 /* Work stack height follows its content (the screen's own height), not the window:
