@@ -412,6 +412,8 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 40
 .ti-ai { background: #330000; color: #ff9a00; border: 1px solid #ff9a00; }
 .ti-ps { background: #001e36; color: #31a8ff; border: 1px solid #31a8ff; }
 .ti-ae { background: #00005b; color: #9999ff; border: 1px solid #9999ff; }
+.ti-cc { background: #da1f26; }
+.ti-claude { background: #f5f0e6; }
 .ti-pie { background: #f9559b; }
 .ti-notion { background: #fff; color: #111; border: 1px solid rgba(0,0,0,.25); font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
 
