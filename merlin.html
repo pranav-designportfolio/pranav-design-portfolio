@@ -98,6 +98,25 @@
     .mh-facts dd { margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.6; }
     .hero .tldr { text-align: left; }
     section[id] { scroll-margin-top: 90px; }
+
+    /* sections: heading on the left (stays in view), story on the right, wide visuals run full width below */
+    .split > * { max-width: none; }
+    .sec-body > p, .sec-body > ul { max-width: 64ch; }
+    @media (min-width: 900px) {
+      .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
+      .split > :not(.sec-head):not(.sec-body) { grid-column: 1 / -1; }
+      .sec-head { grid-column: 1; position: sticky; top: 100px; }
+      .sec-body { grid-column: 2; }
+      .no-head .sec-body { grid-column: 2; }
+      .sec-head h2 { margin-bottom: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.12; }
+      .sec-head h3 { margin-top: 4px; font-size: 19px; line-height: 1.35; }
+      .sec-head .label + h3 { margin-top: 12px; }
+      .sec-body > :first-child { margin-top: 0; }
+      .split > .sec-head + :not(.sec-body) { margin-top: 36px; }
+      .sec-head:has(> .label) + .sec-body { padding-top: 34px; }
+      .sec-body .quote { font-size: 24px; }
+      .sec-body .hmw p { font-size: 22px; }
+    }
     @media (max-width: 760px) { .mh-facts { grid-template-columns: 1fr 1fr; } }
 
     /* sections */
@@ -370,6 +389,23 @@
   .mh-facts dd { margin-top: calc(3 * var(--k)); font-size: calc(14 * var(--k)); font-weight: 500; line-height: 1.6; }
   .hero .tldr { text-align: left; }
   section[id] { scroll-margin-top: calc(90 * var(--k)); }
+  .split > * { max-width: none; }
+  .sec-body > p, .sec-body > ul { max-width: 64ch; }
+  @media (min-width: 900px) {
+    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(calc(40 * var(--k)), 5vw, calc(80 * var(--k))); align-items: start; }
+    .split > :not(.sec-head):not(.sec-body) { grid-column: 1 / -1; }
+    .sec-head { grid-column: 1; position: sticky; top: calc(100 * var(--k)); }
+    .sec-body { grid-column: 2; }
+    .no-head .sec-body { grid-column: 2; }
+    .sec-head h2 { margin-bottom: 0; font-size: clamp(calc(30 * var(--k)), 3.2vw, calc(42 * var(--k))); line-height: 1.12; }
+    .sec-head h3 { margin-top: calc(4 * var(--k)); font-size: calc(19 * var(--k)); line-height: 1.35; }
+    .sec-head .label + h3 { margin-top: calc(12 * var(--k)); }
+    .sec-body > :first-child { margin-top: 0; }
+    .split > .sec-head + :not(.sec-body) { margin-top: calc(36 * var(--k)); }
+    .sec-head:has(> .label) + .sec-body { padding-top: calc(34 * var(--k)); }
+    .sec-body .quote { font-size: calc(24 * var(--k)); }
+    .sec-body .hmw p { font-size: calc(22 * var(--k)); }
+  }
   @media (max-width: 760px) {
     .mh-facts { grid-template-columns: 1fr 1fr; }
   }
@@ -632,33 +668,43 @@
 
     <!-- CONTEXT -->
     <section>
-      <div class="wrap read">
-        <span class="label"><b>00</b> Context</span>
-        <h2>About Merlin</h2>
-        <p>Merlin describes itself as the execution platform for the built world. A building is delivered by dozens of organisations: manufacturers, contractors, subcontractors, suppliers, consultants and developers. Merlin connects their materials, labour, information, decisions and money in one system, and uses AI agents to take on the repetitive coordination work in between.</p>
-        <p>It serves three kinds of business: <strong>manufacturers</strong> running make-to-order production (like modular and prefab), <strong>contractors</strong> juggling many jobs, and <strong>developers &amp; project teams</strong> connecting everyone needed to deliver real estate.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>00</b> Context</span>
+          <h2>About Merlin</h2>
+        </div>
+        <div class="sec-body">
+          <p>Merlin describes itself as the execution platform for the built world. A building is delivered by dozens of organisations: manufacturers, contractors, subcontractors, suppliers, consultants and developers. Merlin connects their materials, labour, information, decisions and money in one system, and uses AI agents to take on the repetitive coordination work in between.</p>
+          <p>It serves three kinds of business: <strong>manufacturers</strong> running make-to-order production (like modular and prefab), <strong>contractors</strong> juggling many jobs, and <strong>developers &amp; project teams</strong> connecting everyone needed to deliver real estate.</p>
+        </div>
       </div>
     </section>
 
     <!-- PROBLEM -->
     <section id="problem">
-      <div class="wrap read">
-        <span class="label"><b>01</b> The problem</span>
-        <h2>Projects don't fail on site. They fail in the handoffs.</h2>
-        <p>A single purchase order can pass through a spreadsheet, an email thread, a supplier portal and an accounting tool before anyone gets paid. Each handoff is a chance for information to go missing: a drawing revision, a late delivery, an invoice that doesn't match. Teams usually find out weeks later, when the margin is already gone.</p>
-        <div class="quote">“Construction doesn't fail from lack of effort. It fails from lack of coordination.”<small>The belief Merlin was founded on</small></div>
-        <div class="hmw">
-          <span class="tag">How might we</span>
-          <p>…give construction teams one live view of every project, and let AI handle the coordination work, while keeping people in control of every decision that costs money?</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>01</b> The problem</span>
+          <h2>Projects don't fail on site. They fail in the handoffs.</h2>
+        </div>
+        <div class="sec-body">
+          <p>A single purchase order can pass through a spreadsheet, an email thread, a supplier portal and an accounting tool before anyone gets paid. Each handoff is a chance for information to go missing: a drawing revision, a late delivery, an invoice that doesn't match. Teams usually find out weeks later, when the margin is already gone.</p>
+          <div class="quote">“Construction doesn't fail from lack of effort. It fails from lack of coordination.”<small>The belief Merlin was founded on</small></div>
+          <div class="hmw">
+            <span class="tag">How might we</span>
+            <p>…give construction teams one live view of every project, and let AI handle the coordination work, while keeping people in control of every decision that costs money?</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- PROCESS -->
     <section>
-      <div class="wrap">
-        <span class="label"><b>02</b> Process</span>
-        <h2>How I approached it</h2>
+      <div class="wrap split">
+        <div class="sec-head">
+          <span class="label"><b>02</b> Process</span>
+          <h2>How I approached it</h2>
+        </div>
         <div class="process">
           <div><b>01 · Discover</b><h3>Research</h3><p>Stakeholder interviews, contextual inquiry, workflow and spreadsheet audit, competitor analysis</p></div>
           <div><b>02 · Define</b><h3>Synthesise</h3><p>Affinity mapping, personas, as-is journey map, problem statements, design principles</p></div>
@@ -671,10 +717,14 @@
 
     <!-- RESEARCH -->
     <section id="research">
-      <div class="wrap read">
-        <span class="label"><b>03</b> Discover</span>
-        <h2>Learning how a building actually gets built</h2>
-        <p>Construction is a deep domain with its own language: RFQs, submittals, cost codes, 3-way match, retention. Before drawing anything, I needed to understand how work really moves between people, and where it gets stuck.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>03</b> Discover</span>
+          <h2>Learning how a building actually gets built</h2>
+        </div>
+        <div class="sec-body">
+          <p>Construction is a deep domain with its own language: RFQs, submittals, cost codes, 3-way match, retention. Before drawing anything, I needed to understand how work really moves between people, and where it gets stuck.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="grid g4">
@@ -686,9 +736,13 @@
         <p class="note">the number of interviews and sessions you ran, and who took part (roles and company types).</p>
       </div>
 
-      <div class="wrap read" style="margin-top:56px">
-        <h3 style="font-size:22px">Competitive landscape</h3>
-        <p class="muted" style="margin-top:6px;font-size:15px">Teams don't use one tool. They use four or five, and the gaps between them are where coordination breaks.</p>
+      <div class="wrap read split" style="margin-top:56px">
+        <div class="sec-head">
+          <h3 style="font-size:22px">Competitive landscape</h3>
+        </div>
+        <div class="sec-body">
+          <p class="muted" style="margin-top:6px;font-size:15px">Teams don't use one tool. They use four or five, and the gaps between them are where coordination breaks.</p>
+        </div>
       </div>
       <div class="wrap table-wrap">
         <table class="table">
@@ -704,24 +758,32 @@
         <p class="note">name the specific competitors you studied (for example Procore, Buildertrend, Autodesk Build) and adjust the ratings to match your own analysis.</p>
       </div>
 
-      <div class="wrap read" style="margin-top:56px">
-        <h3 style="font-size:22px">Key insights</h3>
-        <div style="margin-top:16px">
-          <div class="insight"><span>1</span><div><h3>The work is chasing, not building.</h3><p>Much of a project manager's or procurement lead's day goes on follow-ups: asking suppliers for dates, checking whether something arrived, finding the latest drawing.</p></div></div>
-          <div class="insight"><span>2</span><div><h3>The same data is typed three times.</h3><p>A purchase order is entered in a spreadsheet, again in the accounting tool, and again on an invoice check. Every copy can drift.</p></div></div>
-          <div class="insight"><span>3</span><div><h3>Profit is known too late.</h3><p>Most teams only learn whether a job made money after month-end close, long after they could have acted.</p></div></div>
-          <div class="insight"><span>4</span><div><h3>People won't trust a black box.</h3><p>Estimators and finance teams liked the idea of AI help, but wouldn't send a number they couldn't trace back to a drawing or document.</p></div></div>
-          <div class="insight"><span>5</span><div><h3>The site doesn't do forms.</h3><p>Supervisors have the freshest information but no time or clean hands for typing. Updates arrive late, by phone call or photo.</p></div></div>
+      <div class="wrap read split" style="margin-top:56px">
+        <div class="sec-head">
+          <h3 style="font-size:22px">Key insights</h3>
+        </div>
+        <div class="sec-body">
+          <div style="margin-top:16px">
+            <div class="insight"><span>1</span><div><h3>The work is chasing, not building.</h3><p>Much of a project manager's or procurement lead's day goes on follow-ups: asking suppliers for dates, checking whether something arrived, finding the latest drawing.</p></div></div>
+            <div class="insight"><span>2</span><div><h3>The same data is typed three times.</h3><p>A purchase order is entered in a spreadsheet, again in the accounting tool, and again on an invoice check. Every copy can drift.</p></div></div>
+            <div class="insight"><span>3</span><div><h3>Profit is known too late.</h3><p>Most teams only learn whether a job made money after month-end close, long after they could have acted.</p></div></div>
+            <div class="insight"><span>4</span><div><h3>People won't trust a black box.</h3><p>Estimators and finance teams liked the idea of AI help, but wouldn't send a number they couldn't trace back to a drawing or document.</p></div></div>
+            <div class="insight"><span>5</span><div><h3>The site doesn't do forms.</h3><p>Supervisors have the freshest information but no time or clean hands for typing. Updates arrive late, by phone call or photo.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DEFINE -->
     <section id="define">
-      <div class="wrap read">
-        <span class="label"><b>04</b> Define</span>
-        <h2>Who we're designing for</h2>
-        <p>I turned the research into three personas. They represent the roles a project passes through on its way from order to payment.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>04</b> Define</span>
+          <h2>Who we're designing for</h2>
+        </div>
+        <div class="sec-body">
+          <p>I turned the research into three personas. They represent the roles a project passes through on its way from order to payment.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="grid g3">
@@ -741,9 +803,13 @@
         <p class="note">replace with personas from your own research if you made them, or keep these as proto-personas and say so.</p>
       </div>
 
-      <div class="wrap read" style="margin-top:64px">
-        <h2>As-is journey: one purchase order</h2>
-        <p>Following a single order from request to payment showed exactly where time and trust were lost. The dips in the line are the moments people told us were most frustrating.</p>
+      <div class="wrap read split" style="margin-top:64px">
+        <div class="sec-head">
+          <h2>As-is journey: one purchase order</h2>
+        </div>
+        <div class="sec-body">
+          <p>Following a single order from request to payment showed exactly where time and trust were lost. The dips in the line are the moments people told us were most frustrating.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="journey" tabindex="0" aria-label="Journey map of one purchase order, scroll sideways on small screens">
@@ -764,9 +830,13 @@
         </div>
       </div>
 
-      <div class="wrap read" style="margin-top:64px">
-        <h2>Design principles</h2>
-        <p>Five principles came out of the research. We used them to settle debates and review every design.</p>
+      <div class="wrap read split" style="margin-top:64px">
+        <div class="sec-head">
+          <h2>Design principles</h2>
+        </div>
+        <div class="sec-body">
+          <p>Five principles came out of the research. We used them to settle debates and review every design.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="grid g3">
@@ -782,10 +852,14 @@
 
     <!-- IDEATE -->
     <section>
-      <div class="wrap read">
-        <span class="label"><b>05</b> Ideate</span>
-        <h2>Structure: one lifecycle, three pillars</h2>
-        <p>Mapping real work with the team showed that people think about work in project stages, not in software modules. So the information architecture follows twelve lifecycle stages grouped into three pillars, all sharing the same project data.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>05</b> Ideate</span>
+          <h2>Structure: one lifecycle, three pillars</h2>
+        </div>
+        <div class="sec-body">
+          <p>Mapping real work with the team showed that people think about work in project stages, not in software modules. So the information architecture follows twelve lifecycle stages grouped into three pillars, all sharing the same project data.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="grid g3">
@@ -795,9 +869,13 @@
         </div>
       </div>
 
-      <div class="wrap read" style="margin-top:64px">
-        <h2>Iteration: earning trust in AI</h2>
-        <p>The first version of "Ask Merlin" did what we thought people wanted: it read a drawing and updated the budget automatically. In testing, estimators kept stopping to ask <em>“where did that number come from?”</em> We redesigned it around evidence and consent.</p>
+      <div class="wrap read split" style="margin-top:64px">
+        <div class="sec-head">
+          <h2>Iteration: earning trust in AI</h2>
+        </div>
+        <div class="sec-body">
+          <p>The first version of "Ask Merlin" did what we thought people wanted: it read a drawing and updated the budget automatically. In testing, estimators kept stopping to ask <em>“where did that number come from?”</em> We redesigned it around evidence and consent.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="iter">
@@ -827,10 +905,14 @@
 
     <!-- DESIGN -->
     <section id="design">
-      <div class="wrap read">
-        <span class="label"><b>06</b> Design</span>
-        <h2>Final designs</h2>
-        <p><strong>Ask Merlin · AI takeoff.</strong> Merlin scans a drawing sheet, highlights each condition on the plan, explains what it found, and flags where the drawing and estimate disagree. It updates the budget and drafts the proposal, but sending it to the builder is always the user's call.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>06</b> Design</span>
+          <h2>Final designs</h2>
+        </div>
+        <div class="sec-body">
+          <p><strong>Ask Merlin · AI takeoff.</strong> Merlin scans a drawing sheet, highlights each condition on the plan, explains what it found, and flags where the drawing and estimate disagree. It updates the budget and drafts the proposal, but sending it to the builder is always the user's call.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="stage">
@@ -866,8 +948,10 @@
         </div>
       </div>
 
-      <div class="wrap read" style="margin-top:56px">
-        <p><strong>Procure-to-pay.</strong> Each order is one row with a plain status line: raised → received → 3-way match → paid. The Finance Agent matches invoices to orders and delivery notes, so finance only looks at the rows that don't match.</p>
+      <div class="wrap read split no-head" style="margin-top:56px">
+        <div class="sec-body">
+          <p><strong>Procure-to-pay.</strong> Each order is one row with a plain status line: raised → received → 3-way match → paid. The Finance Agent matches invoices to orders and delivery notes, so finance only looks at the rows that don't match.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="win" style="margin-top:24px" role="img" aria-label="Purchase order list with four orders; one is flagged with a variance of 1,240 dollars">
@@ -880,8 +964,10 @@
         </div>
       </div>
 
-      <div class="wrap read" style="margin-top:56px">
-        <p><strong>Voice site updates.</strong> On mobile, a supervisor holds one big button and talks. Merlin reads back what it understood as clear tags before saving, and a spoken delivery closes the "Received" step for procurement and finance.</p>
+      <div class="wrap read split no-head" style="margin-top:56px">
+        <div class="sec-body">
+          <p><strong>Voice site updates.</strong> On mobile, a supervisor holds one big button and talks. Merlin reads back what it understood as clear tags before saving, and a spoken delivery closes the "Received" step for procurement and finance.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="phone-row">
@@ -902,9 +988,13 @@
         </div>
       </div>
 
-      <div class="wrap read" style="margin-top:64px">
-        <h2>Visual language</h2>
-        <p>Merlin's world is drawings, sites and spreadsheets, so the UI borrows from blueprints: warm paper neutrals, thin lines and tabular numbers. A single bright yellow marks where AI did work or a decision is needed.</p>
+      <div class="wrap read split" style="margin-top:64px">
+        <div class="sec-head">
+          <h2>Visual language</h2>
+        </div>
+        <div class="sec-body">
+          <p>Merlin's world is drawings, sites and spreadsheets, so the UI borrows from blueprints: warm paper neutrals, thin lines and tabular numbers. A single bright yellow marks where AI did work or a decision is needed.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="swatches">
@@ -921,10 +1011,14 @@
 
     <!-- TESTING -->
     <section id="testing">
-      <div class="wrap read">
-        <span class="label"><b>07</b> Test</span>
-        <h2>Usability testing</h2>
-        <p>We tested prototypes with customers doing real tasks, in short cycles alongside engineering. Each round changed the design.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>07</b> Test</span>
+          <h2>Usability testing</h2>
+        </div>
+        <div class="sec-body">
+          <p>We tested prototypes with customers doing real tasks, in short cycles alongside engineering. Each round changed the design.</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="test">
@@ -940,10 +1034,14 @@
 
     <!-- IMPACT -->
     <section id="impact">
-      <div class="wrap read">
-        <span class="label"><b>08</b> Impact</span>
-        <h2>Results</h2>
-        <p>Merlin's published customer story with <strong>Mandeville Modular</strong>, a modular builder, shows what connected workflows make possible:</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>08</b> Impact</span>
+          <h2>Results</h2>
+        </div>
+        <div class="sec-body">
+          <p>Merlin's published customer story with <strong>Mandeville Modular</strong>, a modular builder, shows what connected workflows make possible:</p>
+        </div>
       </div>
       <div class="wrap">
         <div class="stats">
@@ -956,16 +1054,20 @@
 
     <!-- REFLECTION -->
     <section>
-      <div class="wrap read">
-        <span class="label"><b>09</b> Reflection</span>
-        <h2>What I learned</h2>
-        <ul class="clean">
-          <li><strong>Learn the language first.</strong> In a domain this deep, sitting with people who'd run a factory floor taught me more than any competitor teardown.</li>
-          <li><strong>Trust is the real AI feature.</strong> Users accepted automation once they could see why it made each decision and could step in at any point.</li>
-          <li><strong>Design the system, not just the screen.</strong> One purchase order touches four modules. Getting that shared record right mattered more than any single layout.</li>
-          <li><strong>Test early, even when it's messy.</strong> Version 1 of Ask Merlin looked finished, and was wrong. Testing it early saved weeks.</li>
-        </ul>
-        <p class="note">a personal note: the hardest decision you made, something you'd do differently, and what's next for Merlin.</p>
+      <div class="wrap read split">
+        <div class="sec-head">
+          <span class="label"><b>09</b> Reflection</span>
+          <h2>What I learned</h2>
+        </div>
+        <div class="sec-body">
+          <ul class="clean">
+            <li><strong>Learn the language first.</strong> In a domain this deep, sitting with people who'd run a factory floor taught me more than any competitor teardown.</li>
+            <li><strong>Trust is the real AI feature.</strong> Users accepted automation once they could see why it made each decision and could step in at any point.</li>
+            <li><strong>Design the system, not just the screen.</strong> One purchase order touches four modules. Getting that shared record right mattered more than any single layout.</li>
+            <li><strong>Test early, even when it's messy.</strong> Version 1 of Ask Merlin looked finished, and was wrong. Testing it early saved weeks.</li>
+          </ul>
+          <p class="note">a personal note: the hardest decision you made, something you'd do differently, and what's next for Merlin.</p>
+        </div>
       </div>
     </section>
   </main>
