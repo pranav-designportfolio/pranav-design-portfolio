@@ -1359,8 +1359,10 @@ circle.nt { stroke: none; }
 .ws-dots i.on { width: 26px; background: var(--purple); }
 
 /* Work section heading: smaller and medium weight */
-.section-head h2 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; letter-spacing: -0.015em; }
-#work .section-head { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.section-head h2:not(.xp-title) { font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; letter-spacing: -0.015em; }
+/* Selected Works head matches Branding: small label, big title with an italic word, View all at the bottom right */
+#work .section-head { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; margin-bottom: 32px; }
+#work .section-head .xp-title { margin-bottom: 0; }
 
 /* Project thumbnails: just the screens, no coloured box behind them */
 .work-card > .work-visual { background: none; padding-top: 0; border-radius: 8px; box-shadow: none; overflow: visible; align-items: stretch; }

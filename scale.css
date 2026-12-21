@@ -798,8 +798,9 @@
   .ws-dots { position: absolute; left: 0; bottom: calc(8 * var(--k)); display: flex; gap: calc(8 * var(--k)); }
   .ws-dots i { width: calc(8 * var(--k)); height: calc(8 * var(--k)); border-radius: calc(8 * var(--k)); background: var(--line); cursor: pointer; transition: width .3s ease, background .3s ease !important; }
   .ws-dots i.on { width: calc(26 * var(--k)); background: var(--purple); }
-  .section-head h2 { font-size: clamp(calc(24 * var(--k)), 2.4vw, calc(30 * var(--k))); font-weight: 500; letter-spacing: -0.015em; }
-  #work .section-head { padding-bottom: calc(20 * var(--k)); border-bottom: 1px solid var(--line); margin-bottom: calc(32 * var(--k)); }
+  .section-head h2:not(.xp-title) { font-size: clamp(calc(24 * var(--k)), 2.4vw, calc(30 * var(--k))); font-weight: 500; letter-spacing: -0.015em; }
+  #work .section-head { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: calc(16 * var(--k)) calc(24 * var(--k)); margin-bottom: calc(32 * var(--k)); }
+  #work .section-head .xp-title { margin-bottom: 0; }
   .work-card > .work-visual { background: none; padding-top: 0; border-radius: calc(8 * var(--k)); box-shadow: none; overflow: visible; align-items: stretch; }
   .work-card:hover > .work-visual { box-shadow: none; }
   .work-card > .work-visual .work-shot { width: 100%; height: 100%; border-radius: calc(8 * var(--k)); border: 1px solid var(--line); box-shadow: 0 calc(24 * var(--k)) calc(50 * var(--k)) calc(-24 * var(--k)) rgba(0, 0, 0, .6); }
