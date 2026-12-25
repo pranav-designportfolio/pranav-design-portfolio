@@ -101,11 +101,11 @@
        leaving the sky clear above it; a few of the city's own low buildings (cut from the same photo)
        stand in front of its bottom edge */
     .hero { overflow-x: clip; }
-    .mh-scene { position: relative; left: 50%; width: min(100vw, 1440px); margin-top: 28px; transform: translateX(-50%); aspect-ratio: 16 / 9; overflow: hidden; }
+    .mh-scene { position: relative; left: 50%; width: min(100vw, 1440px); margin-top: 28px; transform: translateX(-50%); aspect-ratio: 4 / 3; overflow: hidden; }
     .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none;
-      -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 91%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(transparent, #000 18%, #000 91%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); mask-composite: intersect; }
-    .mh-screen { position: absolute; left: 23%; top: 27.78%; width: 54%; height: auto; box-shadow: 0 0 80px rgba(170, 195, 255, .14); }
+      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); mask-composite: intersect; }
+    .mh-screen { position: absolute; left: 23%; top: 45.83%; width: 54%; height: auto; box-shadow: 0 0 80px rgba(170, 195, 255, .14); }
     section[id] { scroll-margin-top: 90px; }
 
     /* sections: heading on the left (stays in view), story on the right, wide visuals run full width below */
@@ -420,9 +420,9 @@
   .mh-facts dd { margin-top: calc(3 * var(--k)); font-size: calc(14 * var(--k)); font-weight: 500; line-height: 1.6; }
   .hero .tldr { text-align: left; }
   .hero { overflow-x: clip; }
-  .mh-scene { position: relative; left: 50%; width: min(100vw, calc(1440 * var(--k))); margin-top: calc(28 * var(--k)); transform: translateX(-50%); aspect-ratio: 16 / 9; overflow: hidden; }
-  .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 91%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 18%, #000 91%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); mask-composite: intersect; }
-  .mh-screen { position: absolute; left: 23%; top: 27.78%; width: 54%; height: auto; box-shadow: 0 0 80px rgba(170, 195, 255, .14); }
+  .mh-scene { position: relative; left: 50%; width: min(100vw, calc(1440 * var(--k))); margin-top: calc(28 * var(--k)); transform: translateX(-50%); aspect-ratio: 4 / 3; overflow: hidden; }
+  .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); mask-composite: intersect; }
+  .mh-screen { position: absolute; left: 23%; top: 45.83%; width: 54%; height: auto; box-shadow: 0 0 80px rgba(170, 195, 255, .14); }
   section[id] { scroll-margin-top: calc(90 * var(--k)); }
   .split > * { max-width: none; }
   .sec-body > p, .sec-body > ul { max-width: 64ch; }
@@ -710,9 +710,9 @@
           <a class="mh-btn" href="https://merlinai.co" target="_blank" rel="noopener">Visit merlinai.co ↗</a>
         </div>
         <div class="mh-scene">
-          <img class="mh-city" src="images/merlin/hero-city.webp" width="2880" height="1620" alt="" />
+          <img class="mh-city" src="images/merlin/hero-city.webp" width="2880" height="2160" alt="" />
           <img class="mh-screen" src="images/merlin/hero-screen.webp" width="1800" height="1170" alt="The Merlin Expense Reports screen over a city at night" />
-          <img class="mh-front" src="images/merlin/hero-front.webp" width="2880" height="1620" alt="" />
+          <img class="mh-front" src="images/merlin/hero-front.webp" width="2880" height="2160" alt="" />
         </div>
         <dl class="mh-facts">
           <div><dt>Role</dt><dd>UX / Product Designer</dd></div>
