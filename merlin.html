@@ -93,6 +93,11 @@
     .mh-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
     .mh-btn.is-on { color: var(--acc-on); background: var(--acc); }
     .mh-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; text-align: left; }
+    /* graph-paper grid in the band below the hero screen: the city fades into it and it runs behind the facts row */
+    .mh-facts { position: relative; }
+    .mh-facts::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -260px; bottom: -80px; width: min(100vw, 1440px); transform: translateX(-50%); pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 40px 40px; background-position: center top;
+      -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
     .mh-facts div { padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
     .mh-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
     .mh-facts dd { margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.6; }
@@ -421,6 +426,10 @@
   .mh-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: calc(3 * var(--k)); }
   .mh-btn.is-on { color: var(--acc-on); background: var(--acc); }
   .mh-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(12 * var(--k)); margin-top: calc(36 * var(--k)); text-align: left; }
+  .mh-facts { position: relative; }
+  .mh-facts::before { content: ""; position: absolute; z-index: -1; left: 50%; top: calc(-260 * var(--k)); bottom: calc(-80 * var(--k)); width: min(100vw, calc(1440 * var(--k))); transform: translateX(-50%); pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: calc(40 * var(--k)) calc(40 * var(--k)); background-position: center top;
+    -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
   .mh-facts div { padding: calc(14 * var(--k)) calc(16 * var(--k)); border-radius: calc(8 * var(--k)); background: var(--surface-2); }
   .mh-facts dt { font-family: var(--mono); font-size: calc(10.5 * var(--k)); font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
   .mh-facts dd { margin-top: calc(3 * var(--k)); font-size: calc(14 * var(--k)); font-weight: 500; line-height: 1.6; }
