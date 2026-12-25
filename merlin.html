@@ -97,20 +97,18 @@
     .mh-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
     .mh-facts dd { margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.6; }
     .hero .tldr { text-align: left; }
-    /* hero scene: product screen in a night city, small buildings over its bottom corners */
+    /* hero scene: product screen set into a night city; the city's own near towers are cut out
+       as a front layer so they stand in front of the screen's bottom edge */
     .hero { overflow-x: clip; }
-    .mh-scene { position: relative; left: 50%; width: min(100vw, 1440px); margin-top: 28px; transform: translateX(-50%); aspect-ratio: 2000 / 1299; }
-    .mh-city { display: block; width: 100%; height: 100%; object-fit: cover;
-      -webkit-mask-image: radial-gradient(ellipse 72% 64% at 50% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 64% at 50% 48%, #000 62%, transparent 100%); }
-    .mh-screen { position: absolute; left: 27.4%; top: 27.8%; width: 45%; height: auto; border-radius: 4px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 60px rgba(70, 140, 255, .18); }
-    .mh-bld { position: absolute; bottom: 13.8%; width: 21%; height: auto; pointer-events: none;
-      -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent);
-      filter: drop-shadow(0 -6px 24px rgba(0, 0, 0, .35)); animation: mhRise 1.4s cubic-bezier(.2, .7, .2, 1) .2s both; }
-    .mh-bld-l { left: 21.5%; }
-    .mh-bld-r { right: 20.5%; }
-    @keyframes mhRise { from { opacity: 0; transform: translateY(14%); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .mh-bld { animation: none; } }
+    .mh-scene { position: relative; left: 50%; width: min(100vw, 1440px); margin-top: 28px; transform: translateX(-50%); aspect-ratio: 16 / 9; }
+    .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+      -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 60%, transparent 100%); }
+    .mh-front { pointer-events: none; }
+    .mh-screen { position: absolute; left: 27.5%; top: 28.9%; width: 45%; height: auto; border-radius: 4px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 60px rgba(255, 170, 80, .16);
+      animation: mhRise 1.4s cubic-bezier(.2, .7, .2, 1) .2s both; }
+    @keyframes mhRise { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .mh-screen { animation: none; } }
     section[id] { scroll-margin-top: 90px; }
 
     /* sections: heading on the left (stays in view), story on the right, wide visuals run full width below */
@@ -425,14 +423,12 @@
   .mh-facts dd { margin-top: calc(3 * var(--k)); font-size: calc(14 * var(--k)); font-weight: 500; line-height: 1.6; }
   .hero .tldr { text-align: left; }
   .hero { overflow-x: clip; }
-  .mh-scene { position: relative; left: 50%; width: min(100vw, calc(1440 * var(--k))); margin-top: calc(28 * var(--k)); transform: translateX(-50%); aspect-ratio: 2000 / 1299; }
-  .mh-city { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: radial-gradient(ellipse 72% 64% at 50% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 64% at 50% 48%, #000 62%, transparent 100%); }
-  .mh-screen { position: absolute; left: 27.4%; top: 27.8%; width: 45%; height: auto; border-radius: calc(4 * var(--k)); box-shadow: 0 calc(30 * var(--k)) calc(80 * var(--k)) rgba(0, 0, 0, .65), 0 0 calc(60 * var(--k)) rgba(70, 140, 255, .18); }
-  .mh-bld { position: absolute; bottom: 13.8%; width: 21%; height: auto; pointer-events: none; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); filter: drop-shadow(0 calc(-6 * var(--k)) calc(24 * var(--k)) rgba(0, 0, 0, .35)); animation: mhRise 1.4s cubic-bezier(.2, .7, .2, 1) .2s both; }
-  .mh-bld-l { left: 21.5%; }
-  .mh-bld-r { right: 20.5%; }
+  .mh-scene { position: relative; left: 50%; width: min(100vw, calc(1440 * var(--k))); margin-top: calc(28 * var(--k)); transform: translateX(-50%); aspect-ratio: 16 / 9; }
+  .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 60%, transparent 100%); }
+  .mh-front { pointer-events: none; }
+  .mh-screen { position: absolute; left: 27.5%; top: 28.9%; width: 45%; height: auto; border-radius: calc(4 * var(--k)); box-shadow: 0 calc(30 * var(--k)) calc(80 * var(--k)) rgba(0, 0, 0, .65), 0 0 calc(60 * var(--k)) rgba(255, 170, 80, .16); animation: mhRise 1.4s cubic-bezier(.2, .7, .2, 1) .2s both; }
   @media (prefers-reduced-motion: reduce) {
-    .mh-bld { animation: none; }
+    .mh-screen { animation: none; }
   }
   section[id] { scroll-margin-top: calc(90 * var(--k)); }
   .split > * { max-width: none; }
@@ -722,9 +718,8 @@
         </div>
         <div class="mh-scene">
           <img class="mh-city" src="images/merlin/hero-city.webp" width="2880" height="1620" alt="" fetchpriority="high" />
-          <img class="mh-screen" src="images/merlin/hero-screen.webp" width="900" height="585" alt="The Merlin Expense Reports screen in front of a city at night" />
-          <img class="mh-bld mh-bld-l" src="images/merlin/hero-bld-l.webp" width="760" height="735" alt="" />
-          <img class="mh-bld mh-bld-r" src="images/merlin/hero-bld-r.webp" width="760" height="742" alt="" />
+          <img class="mh-screen" src="images/merlin/hero-screen.webp" width="900" height="585" alt="The Merlin Expense Reports screen set into a city at night" />
+          <img class="mh-front" src="images/merlin/hero-front.webp" width="2880" height="1620" alt="" />
         </div>
         <dl class="mh-facts">
           <div><dt>Role</dt><dd>UX / Product Designer</dd></div>
