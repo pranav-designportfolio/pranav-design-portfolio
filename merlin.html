@@ -98,13 +98,12 @@
     .mh-facts dd { margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.6; }
     .hero .tldr { text-align: left; }
     /* hero scene: night-city photo whose top and edges fade into the page; the Merlin screen sits low,
-       leaving the sky clear above it, and the city's own low buildings along the bottom (cut from the
-       same photo) stand in front of its lower corners while its bottom fades into the street */
+       leaving the sky clear above it, and its bottom fades into the street */
     .hero { overflow-x: clip; }
     .mh-scene { position: relative; left: 50%; width: min(100vw, 1440px); margin-top: 28px; transform: translateX(-50%); aspect-ratio: 16 / 9; overflow: hidden;
       -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
       mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); mask-composite: intersect; }
-    .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+    .mh-city { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
     .mh-screen { position: absolute; left: 23%; top: 33%; width: 54%; height: auto;
       -webkit-mask-image: linear-gradient(#000 84%, transparent 100%); mask-image: linear-gradient(#000 84%, transparent 100%); }
     section[id] { scroll-margin-top: 90px; }
@@ -422,7 +421,7 @@
   .hero .tldr { text-align: left; }
   .hero { overflow-x: clip; }
   .mh-scene { position: relative; left: 50%; width: min(100vw, calc(1440 * var(--k))); margin-top: calc(28 * var(--k)); transform: translateX(-50%); aspect-ratio: 16 / 9; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), radial-gradient(ellipse 78% 95% at 50% 50%, #000 60%, transparent 100%); mask-composite: intersect; }
-  .mh-city, .mh-front { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .mh-city { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
   .mh-screen { position: absolute; left: 23%; top: 33%; width: 54%; height: auto; -webkit-mask-image: linear-gradient(#000 84%, transparent 100%); mask-image: linear-gradient(#000 84%, transparent 100%); }
   section[id] { scroll-margin-top: calc(90 * var(--k)); }
   .split > * { max-width: none; }
@@ -712,8 +711,7 @@
         </div>
         <div class="mh-scene">
           <img class="mh-city" src="images/merlin/hero-city.webp" width="2880" height="1620" alt="" />
-          <img class="mh-screen" src="images/merlin/hero-screen.webp" width="1800" height="1170" alt="The Merlin Expense Reports screen set behind towers in a city at night" />
-          <img class="mh-front" src="images/merlin/hero-front.webp" width="2880" height="1620" alt="" />
+          <img class="mh-screen" src="images/merlin/hero-screen.webp" width="1800" height="1170" alt="The Merlin Expense Reports screen over a city at night" />
         </div>
         <dl class="mh-facts">
           <div><dt>Role</dt><dd>UX / Product Designer</dd></div>
