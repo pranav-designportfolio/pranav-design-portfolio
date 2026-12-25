@@ -565,6 +565,8 @@
   .sign-board { font-size: calc(16 * var(--k)); font-weight: 600; }
   .hero { min-height: 100svh; display: flex; flex-direction: column; padding-top: calc(130 * var(--k)); padding-bottom: calc(48 * var(--k)); }
   .hero h1 { margin-top: auto; }
+  .hero .hero-hi { margin-top: auto; margin-bottom: calc(18 * var(--k)); color: var(--muted); font-size: calc(17 * var(--k)); letter-spacing: .01em; }
+  .hero .hero-hi + h1 { margin-top: 0; }
   .hero-row { margin-top: calc(12 * var(--k)); gap: calc(36 * var(--k)); }
   .hero .logos { margin-top: auto; padding-top: calc(64 * var(--k)); width: 100%; }
   @media (max-width: 760px) {

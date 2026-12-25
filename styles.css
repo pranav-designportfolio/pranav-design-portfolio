@@ -905,6 +905,8 @@ h2 { font-weight: 400; }
 /* Hero fills the screen: heading, line and facts centred in the space, logo strip at the bottom */
 .hero { min-height: 100svh; display: flex; flex-direction: column; padding-top: 130px; padding-bottom: 48px; }
 .hero h1 { margin-top: auto; }
+.hero .hero-hi { margin-top: auto; margin-bottom: 18px; color: var(--muted); font-size: 17px; letter-spacing: .01em; }
+.hero .hero-hi + h1 { margin-top: 0; }
 .hero-row { margin-top: 12px; gap: 36px; }
 .hero .logos { margin-top: auto; padding-top: 64px; width: 100%; }
 @media (max-width: 760px) {
