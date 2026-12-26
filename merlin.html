@@ -602,24 +602,22 @@
     .pd-learn .pd-bubbles p::after { left: -11px; top: 50%; bottom: auto; width: 12px; height: 22px; transform: translateY(-50%); border-radius: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); z-index: 0; }
     .pd-learn { position: relative; --learn-line: color-mix(in srgb, var(--ink) 34%, transparent); }
     .pd-learn-art { display: flex; justify-content: center; align-self: center; }
-    .pd-learn-art svg { flex: none; width: 190px; height: auto; overflow: visible; color: var(--muted); }
-    .pd-learn-art .ln { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-    .pd-learn-art .thin { stroke-width: 2; }
-    .pd-learn-art .fl { fill: color-mix(in srgb, currentColor 18%, transparent); }
-    .pd-learn-art .hair { fill: color-mix(in srgb, currentColor 50%, transparent); }
-    .pd-learn-art .dot { fill: currentColor; }
-    .pd-learn-art .ground { stroke-dasharray: 3 9; stroke-width: 2.2; }
-    .pd-learn-art .bulb .ln { stroke: var(--gold); }
+    .pd-learn-art svg { flex: none; width: 230px; height: auto; overflow: visible; }
+    .pd-learn-art .ol path, .pd-learn-art .bulb path { fill: none; stroke: color-mix(in srgb, var(--ink) 82%, transparent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pd-learn-art .bulb path { stroke: var(--gold); }
     .pd-learn-art .bulb path:first-child { fill: color-mix(in srgb, var(--gold) 22%, transparent); }
+    .pd-learn.js-learn .pd-learn-art .ol path, .pd-learn.js-learn .pd-learn-art .bulb path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out, fill-opacity .6s; }
+    .pd-learn.js-learn .pd-learn-art .bulb path { transition-delay: 1.4s; transition-duration: 1s; }
+    .pd-learn.is-drawn .pd-learn-art .ol path, .pd-learn.is-drawn .pd-learn-art .bulb path { stroke-dashoffset: 0; }
     .pd-learn-art .anc { fill: none; }
     .pd-learn-art .glow { transform-box: fill-box; transform-origin: center; animation: learn-glow 3.2s ease-in-out infinite; }
     @keyframes learn-glow { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
     .pd-learn-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .pd-learn-links path { fill: none; stroke: var(--learn-line); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease; }
-    .pd-learn-links path:nth-child(2) { transition-delay: .1s; } .pd-learn-links path:nth-child(3) { transition-delay: .2s; } .pd-learn-links path:nth-child(4) { transition-delay: .3s; } .pd-learn-links path:nth-child(5) { transition-delay: .4s; } .pd-learn-links path:nth-child(6) { transition-delay: .5s; }
+    .pd-learn-links path { transition-delay: 2.2s; } .pd-learn-links path:nth-child(2) { transition-delay: 2.3s; } .pd-learn-links path:nth-child(3) { transition-delay: 2.4s; } .pd-learn-links path:nth-child(4) { transition-delay: 2.5s; } .pd-learn-links path:nth-child(5) { transition-delay: 2.6s; } .pd-learn-links path:nth-child(6) { transition-delay: 2.7s; }
     .pd-learn.is-drawn .pd-learn-links path { stroke-dashoffset: 0; }
-    @media (prefers-reduced-motion: reduce) { .pd-learn-art .glow { animation: none; } .pd-learn-links path { transition: none; stroke-dashoffset: 0; } }
-    @media (max-width: 900px) { .pd-learn { row-gap: 28px; } .pd-learn-links { display: none; } .pd-learn-art svg { width: 150px; } .pd-learn .pd-bubbles { padding-left: 11px; } }
+    @media (prefers-reduced-motion: reduce) { .pd-learn-art .glow { animation: none; } .pd-learn-links path, .pd-learn.js-learn .pd-learn-art .ol path, .pd-learn.js-learn .pd-learn-art .bulb path { transition: none; stroke-dashoffset: 0; } }
+    @media (max-width: 900px) { .pd-learn { row-gap: 28px; } .pd-learn-links { display: none; } .pd-learn-art svg { width: 190px; } .pd-learn .pd-bubbles { padding-left: 11px; } }
     .pd-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 72px; align-items: start; }
     .pd-people > div { position: relative; padding: 52px 22px 24px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--acc) 40%, var(--line)); background: var(--surface); }
     .pd-face { position: absolute; left: 50%; top: -46px; width: 72px; height: 72px; transform: translateX(-50%); border-radius: 50%; background: var(--gold); overflow: hidden; }
@@ -1644,7 +1642,7 @@
   .pd-learn .pd-bubbles { grid-template-columns: 1fr; gap: calc(28 * var(--k)); margin: 0; }
   .pd .pd-learn .pd-bubbles p:nth-child(n) { margin: 0; border-radius: calc(16 * var(--k)); font-size: calc(15 * var(--k)); }
   .pd-learn .pd-bubbles p::after { left: calc(-11 * var(--k)); top: 50%; bottom: auto; width: calc(12 * var(--k)); height: calc(22 * var(--k)); transform: translateY(-50%); border-radius: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); z-index: 0; }
-  .pd-learn-art svg { width: calc(190 * var(--k)); }
+  .pd-learn-art svg { width: calc(230 * var(--k)); }
   .pd-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--k)); margin-top: calc(72 * var(--k)); align-items: start; }
   .pd-people > div { position: relative; padding: calc(52 * var(--k)) calc(22 * var(--k)) calc(24 * var(--k)); border-radius: calc(12 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--acc) 40%, var(--line)); background: var(--surface); }
   .pd-face { position: absolute; left: 50%; top: calc(-46 * var(--k)); width: calc(72 * var(--k)); height: calc(72 * var(--k)); transform: translateX(-50%); border-radius: 50%; background: var(--gold); overflow: hidden; }
@@ -2424,31 +2422,24 @@
           <p>After the survey I grouped the answers into a few clear outcomes. The problem was never a lack of software; it was the work <em>between</em> the software.</p>
           </div>
           <div class="pd-learn-art">
-            <svg viewBox="56 0 164 304" aria-hidden="true">
+            <svg viewBox="0 0 220 250" aria-hidden="true">
               <defs>
-                <filter id="learn-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
                 <radialGradient id="learn-glow"><stop offset="0" stop-color="#f4d77e" stop-opacity=".8"/><stop offset=".45" stop-color="#f4d77e" stop-opacity=".28"/><stop offset="1" stop-color="#f4d77e" stop-opacity="0"/></radialGradient>
               </defs>
-              <circle class="glow" cx="165" cy="44" r="50" fill="url(#learn-glow)"/>
-              <g filter="url(#learn-rough)">
-                <path class="ln fl" d="M78 166Q84 152 110 150Q136 152 142 166L148 240H72Z"/>
-                <path class="ln" d="M106 140V151M116 139V151"/>
-                <circle class="ln fl" cx="110" cy="118" r="22"/>
-                <path class="ln hair" d="M88 114Q90 95 110 95Q130 95 132 112Q121 104 108 106Q96 107 88 114Z"/>
-                <circle class="dot" cx="120" cy="114" r="1.8"/>
-                <path class="ln" d="M80 167L84 204Q86 212 96 212L150 209M140 167L152 206L127 147"/>
-                <circle class="ln fl" cx="124" cy="141" r="6"/>
-                <path class="ln" d="M94 240L90 298M126 240L130 298M78 298H94M126 298H144"/>
-                <path class="ln ground" d="M58 300H218"/>
-                <circle class="dot" cx="133" cy="99" r="2.4"/>
-                <circle class="dot" cx="143" cy="84" r="3.4"/>
-                <g class="bulb">
-                  <path class="ln" d="M165 18C151 18 143 28 143 40c0 8 5 13 9 17 3 3 4 6 4 10h18c0-4 1-7 4-10 4-4 9-9 9-17 0-12-8-22-22-22Z"/>
-                  <path class="ln thin" d="M161 67V58l-4-11q2.5-4 5 0q2.5-4 5 0q2.5-4 5 0l-4 11v9M157 73h16M159 79h12"/>
-                  <path class="ln thin" d="M165 1v8M134 12l6 6M196 12l-6 6M120 40h9"/>
-                </g>
+              <circle class="glow" cx="190" cy="42" r="42" fill="url(#learn-glow)"/>
+              <g class="ol">
+                <path pathLength="1" d="M6 248C14 222 24 200 44 190C58 183 64 176 66 164C68 152 60 146 56 136C46 116 46 90 58 74C72 54 100 46 122 54C140 60 150 76 150 92C150 98 148 102 152 108L158 118C156 121 152 122 150 122C152 126 151 130 148 132C150 136 148 140 144 142C140 146 132 144 128 148C122 154 126 162 134 162C140 162 144 158 144 152"/>
+                <path pathLength="1" d="M144 154C147 176 147 196 141 210C137 221 116 220 115 208C117 192 123 176 128 161M129 153C133 152 137 153 141 155"/>
+                <path pathLength="1" d="M40 222C70 214 98 220 115 214M142 212C152 210 162 208 170 211M44 236C82 231 130 236 172 227M152 172C178 180 198 204 210 248"/>
+                <path pathLength="1" d="M58 74C40 70 34 90 48 98C56 102 64 94 57 87M70 66C90 59 110 66 124 80"/>
+                <path pathLength="1" d="M80 108C70 106 69 124 81 125M127 95C131 92 137 92 141 95"/>
               </g>
-              <circle class="anc" cx="194" cy="42" r="0.5"/>
+              <g class="bulb">
+                <path pathLength="1" d="M190 18C178 18 170 27 170 38C170 46 175 51 179 55C181 57 182 60 182 63H198C198 60 199 57 201 55C205 51 210 46 210 38C210 27 202 18 190 18Z"/>
+                <path pathLength="1" d="M185 62V50q0-5 5-5t5 5V62M182 68h16M184 73h12M187 78h6"/>
+                <path pathLength="1" d="M190 4v7M167 13l5 5M213 13l-5 5"/>
+              </g>
+              <circle class="anc" cx="213" cy="40" r="0.5"/>
             </svg>
           </div>
         <div class="pd-bubbles">
@@ -3302,6 +3293,7 @@
       const paths = bubbles.map(() => svg.appendChild(document.createElementNS(NS, 'path')));
       paths.forEach((p) => p.setAttribute('pathLength', '1'));
       row.appendChild(svg);
+      row.classList.add('js-learn');
       const f = (n) => n.toFixed(1);
       const draw = () => {
         const r = row.getBoundingClientRect();
