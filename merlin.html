@@ -100,9 +100,20 @@
        Its top is left auto so it starts at the facts row; it is very tall and main (its containing block) clips it at the end of the page. */
     main { position: relative; overflow: clip; }
     .hero { position: static; }
-    .mh-facts::before { content: ""; position: absolute; z-index: -1; left: 50%; margin-top: -260px; height: 100000px; width: 100vw; transform: translateX(-50%); pointer-events: none;
-      background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 40px 40px; background-position: center top;
+    .mh-facts::before, .mh-facts::after { content: ""; position: absolute; z-index: -1; left: 50%; margin-top: -260px; pointer-events: none;
+      background-size: 20px 20px; }
+    .mh-facts { --gr: 220px; }
+    .mh-facts::before { height: 100000px; width: 100vw; transform: translateX(-50%); background-position: 0 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
       -webkit-mask-image: linear-gradient(transparent, #000 420px); mask-image: linear-gradient(transparent, #000 420px); }
+    /* brighter copy of the grid in a circle that follows the mouse; it lines up with the grid above by offsetting its background */
+    .mh-facts::after { width: calc(var(--gr) * 2); height: calc(var(--gr) * 2); opacity: var(--ga, 0); transition: opacity .3s ease;
+      transform: translate(calc(-50vw + var(--gx, 0px) - var(--gr)), calc(var(--gy, 0px) - var(--gr)));
+      background-position: calc(var(--gr) - var(--gx, 0px)) calc(var(--gr) - var(--gy, 0px));
+      background-image: linear-gradient(rgba(255, 255, 255, .2) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .2) 1px, transparent 1px);
+      -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+    /* the grid fades out at the end of the page */
+    main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
     .hero .tldr { text-align: left; }
     /* hero scene: night-city photo whose top and edges fade into the page; the Merlin screen sits low,
        leaving the sky clear above it; a few of the city's own low buildings (cut from the same photo)
@@ -442,9 +453,20 @@
   .mh-facts dd { margin-top: calc(3 * var(--k)); font-size: calc(14 * var(--k)); font-weight: 500; line-height: 1.6; }
   main { position: relative; overflow: clip; }
   .hero { position: static; }
-  .mh-facts::before { content: ""; position: absolute; z-index: -1; left: 50%; margin-top: calc(-260 * var(--k)); height: 100000px; width: 100vw; transform: translateX(-50%); pointer-events: none;
-    background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: calc(40 * var(--k)) calc(40 * var(--k)); background-position: center top;
+  .mh-facts::before, .mh-facts::after { content: ""; position: absolute; z-index: -1; left: 50%; margin-top: calc(-260 * var(--k)); pointer-events: none;
+    background-size: calc(20 * var(--k)) calc(20 * var(--k)); }
+  .mh-facts { --gr: calc(220 * var(--k)); }
+  .mh-facts::before { height: 100000px; width: 100vw; transform: translateX(-50%); background-position: 0 0;
+    background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
     -webkit-mask-image: linear-gradient(transparent, #000 calc(420 * var(--k))); mask-image: linear-gradient(transparent, #000 calc(420 * var(--k))); }
+  /* brighter copy of the grid in a circle that follows the mouse; it lines up with the grid above by offsetting its background */
+  .mh-facts::after { width: calc(var(--gr) * 2); height: calc(var(--gr) * 2); opacity: var(--ga, 0); transition: opacity .3s ease;
+    transform: translate(calc(-50vw + var(--gx, 0px) - var(--gr)), calc(var(--gy, 0px) - var(--gr)));
+    background-position: calc(var(--gr) - var(--gx, 0px)) calc(var(--gr) - var(--gy, 0px));
+    background-image: linear-gradient(rgba(255, 255, 255, .2) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .2) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+  /* the grid fades out at the end of the page */
+  main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(360 * var(--k)); pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
   .hero .tldr { text-align: left; }
   .hero { overflow-x: clip; }
   .hero .back, .hero h1, .mh-sub, .mh-tags, .mh-ctas { position: relative; z-index: 1; }
@@ -1256,6 +1278,23 @@
         if (!raf) raf = requestAnimationFrame(tick);
       });
       hero.addEventListener('pointerleave', () => scene.classList.remove('lit'));
+    })();
+    // grid highlight: a brighter patch of the graph-paper grid under the mouse
+    (() => {
+      const facts = document.querySelector('.mh-facts'), main = facts && facts.closest('main');
+      if (!main || !matchMedia('(hover: hover)').matches) return;
+      let cx = 0, cy = 0, raf = 0;
+      const draw = () => {
+        raf = 0;
+        const fr = facts.getBoundingClientRect(), mr = main.getBoundingClientRect();
+        const top = fr.top + parseFloat(getComputedStyle(facts, '::before').marginTop);
+        const gx = cx - (mr.left + mr.width / 2 - innerWidth / 2), gy = cy - top;
+        facts.style.setProperty('--gx', gx + 'px'); facts.style.setProperty('--gy', gy + 'px');
+        facts.style.setProperty('--ga', Math.max(0, Math.min(1, gy / 420)));
+      };
+      main.addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(draw); });
+      addEventListener('scroll', () => { if (cx && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
+      main.addEventListener('pointerleave', () => { cx = 0; facts.style.setProperty('--ga', 0); });
     })();
   </script>
 </body>
