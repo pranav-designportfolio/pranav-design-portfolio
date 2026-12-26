@@ -405,6 +405,31 @@
     .pd-ov-t .pd-chev { margin-top: 0; }
     .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
     .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
+    .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin: 56px -18px 0; }
+    .pd-think > div { padding: 0 18px; border-left: 1px solid var(--line); }
+    .pd-think > div:first-child { border-left: 0; }
+    .pd-think-art { position: relative; padding: 14px 8px; }
+    .pd-think .cn { position: absolute; width: 12px; height: 12px; fill: none; }
+    .pd-think .art { display: block; width: 100%; height: auto; }
+    .pd-think .dr { fill: none; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-linecap: round; stroke-linejoin: round; }
+    .pd-think .k { stroke: var(--muted); stroke-width: 1.6; }
+    .pd-think .f { stroke: color-mix(in srgb, var(--muted) 50%, transparent); stroke-width: 1.3; }
+    .pd-think .a { stroke: #f2ae40; stroke-width: 1.8; }
+    .pd-think .c { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1; }
+    .pd-think .df { fill: #f2ae40; }
+    .pd-think h4 { margin: 22px 0 0; font-size: 16px; font-weight: 600 !important; color: var(--ink); }
+    .pd-think p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+    .pd-think.js .dr { stroke-dashoffset: 1; transition: stroke-dashoffset .62s cubic-bezier(.4, 0, .2, 1); }
+    .pd-think.js .df { fill-opacity: 0; transition: fill-opacity .38s ease-out; }
+    .pd-think.js h4, .pd-think.js p { opacity: 0; transform: translateY(10px); transition: opacity .55s, transform .55s cubic-bezier(.16, 1, .3, 1); }
+    .pd-think.js .on .dr { stroke-dashoffset: 0; }
+    .pd-think.js .on .df { fill-opacity: 1; }
+    .pd-think.js .on h4, .pd-think.js .on p { opacity: 1; transform: none; }
+    @media (max-width: 899px) {
+      .pd-think { grid-template-columns: 1fr 1fr; gap: 40px 0; margin: 48px -12px 0; }
+      .pd-think > div { padding: 0 12px; border-left: 0; }
+    }
+    @media (max-width: 560px) { .pd-think { grid-template-columns: 1fr; } }
     .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -1346,6 +1371,13 @@
   .pd-ov-t .pd-chev { margin-top: 0; }
   .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
   .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
+  .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin: calc(56 * var(--k)) calc(-18 * var(--k)) 0; }
+  .pd-think > div { padding: 0 calc(18 * var(--k)); border-left: 1px solid var(--line); }
+  .pd-think > div:first-child { border-left: 0; }
+  .pd-think-art { position: relative; padding: calc(14 * var(--k)) calc(8 * var(--k)); }
+  .pd-think .cn { position: absolute; width: calc(12 * var(--k)); height: calc(12 * var(--k)); fill: none; }
+  .pd-think h4 { margin: calc(22 * var(--k)) 0 0; font-size: calc(16 * var(--k)); font-weight: 600 !important; color: var(--ink); }
+  .pd-think p { margin-top: calc(8 * var(--k)); font-size: calc(14.5 * var(--k)); line-height: 1.6; color: var(--ink-2); }
   .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -2069,6 +2101,33 @@
             <p>Applied a human-centred Design Thinking approach to uncover user needs, analyse pain points, define problem areas, and translate research insights into intuitive solutions through ideation, wireframing, prototyping, and usability testing.</p>
             <p>Strategize | Scope | Structure | Surface | Testing</p>
             </div>
+          </div>
+        </div>
+        <div class="pd-think">
+          <div>
+            <div class="pd-think-art"><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;left:0"><path class="dr c" d="M0 11V0h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;right:0"><path class="dr c" d="M1 0h11v11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;left:0"><path class="dr c" d="M0 1v11h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;right:0"><path class="dr c" d="M12 1v11H1" pathLength="1"/></svg><svg class="art" viewBox="0 0 280 190" fill="none" aria-hidden="true"><path class="dr k" d="M44 40 H124 Q132 40 132 48 V144 Q132 152 124 152 H44 Q36 152 36 144 V48 Q36 40 44 40 Z" pathLength="1"/><path class="dr f" d="M52 64h64" pathLength="1"/><path class="dr f" d="M52 82h48" pathLength="1"/><path class="dr f" d="M52 130h56" pathLength="1"/><path class="dr k" d="M120 104 A30 30 0 1 1 180 104 A30 30 0 1 1 120 104 Z" pathLength="1"/><path class="dr k" d="M171 125l26 26" pathLength="1"/><path class="dr a" d="M134 104h32" pathLength="1"/><circle class="df" cx="166" cy="104" r="2.6"/><circle class="df" cx="52" cy="104" r="2.2"/></svg></div>
+            <h4>Strategize</h4>
+            <p>Competitive analysis, surveys, interviews and field visits to learn how work really moves.</p>
+          </div>
+          <div>
+            <div class="pd-think-art"><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;left:0"><path class="dr c" d="M0 11V0h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;right:0"><path class="dr c" d="M1 0h11v11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;left:0"><path class="dr c" d="M0 1v11h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;right:0"><path class="dr c" d="M12 1v11H1" pathLength="1"/></svg><svg class="art" viewBox="0 0 280 190" fill="none" aria-hidden="true"><path class="dr k" d="M42 44 H116 Q124 44 124 52 V140 Q124 148 116 148 H42 Q34 148 34 140 V52 Q34 44 42 44 Z" pathLength="1"/><path class="dr k" d="M66 80 A13 13 0 1 1 92 80 A13 13 0 1 1 66 80 Z" pathLength="1"/><path class="dr k" d="M55 128q24-28 48 0" pathLength="1"/><path class="dr f" d="M52 140h54" pathLength="1"/><path class="dr k" d="M140 95h24M158 88l7 7-7 7" pathLength="1"/><path class="dr f" d="M186 148h66" pathLength="1"/><path class="dr a" d="M190 132C204 74 224 146 250 62" pathLength="1"/><circle class="df" cx="190" cy="132" r="2.6"/><circle class="df" cx="220" cy="112" r="2.6"/><circle class="df" cx="250" cy="62" r="2.6"/></svg></div>
+            <h4>Scope</h4>
+            <p>Personas, empathy maps, journey maps and storyboards to frame the right problem.</p>
+          </div>
+          <div>
+            <div class="pd-think-art"><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;left:0"><path class="dr c" d="M0 11V0h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;right:0"><path class="dr c" d="M1 0h11v11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;left:0"><path class="dr c" d="M0 1v11h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;right:0"><path class="dr c" d="M12 1v11H1" pathLength="1"/></svg><svg class="art" viewBox="0 0 280 190" fill="none" aria-hidden="true"><path class="dr k" d="M120 36 H160 Q165 36 165 41 V55 Q165 60 160 60 H120 Q115 60 115 55 V41 Q115 36 120 36 Z" pathLength="1"/><path class="dr f" d="M140 60v16M70 76h140M70 76v14M140 76v14M210 76v14" pathLength="1"/><path class="dr k" d="M50 90 H90 Q95 90 95 95 V109 Q95 114 90 114 H50 Q45 114 45 109 V95 Q45 90 50 90 Z" pathLength="1"/><path class="dr k" d="M120 90 H160 Q165 90 165 95 V109 Q165 114 160 114 H120 Q115 114 115 109 V95 Q115 90 120 90 Z" pathLength="1"/><path class="dr k" d="M190 90 H230 Q235 90 235 95 V109 Q235 114 230 114 H190 Q185 114 185 109 V95 Q185 90 190 90 Z" pathLength="1"/><path class="dr f" d="M140 114v14" pathLength="1"/><path class="dr a" d="M120 128 H160 Q165 128 165 133 V145 Q165 150 160 150 H120 Q115 150 115 145 V133 Q115 128 120 128 Z" pathLength="1"/><circle class="df" cx="128" cy="139" r="2.6"/><circle class="df" cx="58" cy="102" r="2.2"/><circle class="df" cx="198" cy="102" r="2.2"/></svg></div>
+            <h4>Structure</h4>
+            <p>Card sorting, user flows, information architecture, sketches and wireframes.</p>
+          </div>
+          <div>
+            <div class="pd-think-art"><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;left:0"><path class="dr c" d="M0 11V0h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;right:0"><path class="dr c" d="M1 0h11v11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;left:0"><path class="dr c" d="M0 1v11h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;right:0"><path class="dr c" d="M12 1v11H1" pathLength="1"/></svg><svg class="art" viewBox="0 0 280 190" fill="none" aria-hidden="true"><path class="dr k" d="M50 36 H146 Q156 36 156 46 V144 Q156 154 146 154 H50 Q40 154 40 144 V46 Q40 36 50 36 Z" pathLength="1"/><path class="dr f" d="M40 56h116" pathLength="1"/><path class="dr f" d="M59 68 H137 Q142 68 142 73 V93 Q142 98 137 98 H59 Q54 98 54 93 V73 Q54 68 59 68 Z" pathLength="1"/><path class="dr f" d="M54 112h60M54 124h40" pathLength="1"/><path class="dr a" d="M109 132 H135 Q142 132 142 139 V139 Q142 146 135 146 H109 Q102 146 102 139 V139 Q102 132 109 132 Z" pathLength="1"/><path class="df" d="M109 132 H135 Q142 132 142 139 V139 Q142 146 135 146 H109 Q102 146 102 139 V139 Q102 132 109 132 Z"/><path class="dr k" d="M185 62 A11 11 0 1 1 207 62 A11 11 0 1 1 185 62 Z" pathLength="1"/><path class="dr k" d="M185 98 A11 11 0 1 1 207 98 A11 11 0 1 1 185 98 Z" pathLength="1"/><path class="dr k" d="M185 134 A11 11 0 1 1 207 134 A11 11 0 1 1 185 134 Z" pathLength="1"/><path class="dr f" d="M216 62h30M216 98h22M216 134h26" pathLength="1"/><circle class="df" cx="196" cy="98" r="6"/></svg></div>
+            <h4>Surface</h4>
+            <p>A design system, high-fidelity UI, AI interaction patterns and a working prototype.</p>
+          </div>
+          <div>
+            <div class="pd-think-art"><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;left:0"><path class="dr c" d="M0 11V0h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;right:0"><path class="dr c" d="M1 0h11v11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;left:0"><path class="dr c" d="M0 1v11h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;right:0"><path class="dr c" d="M12 1v11H1" pathLength="1"/></svg><svg class="art" viewBox="0 0 280 190" fill="none" aria-hidden="true"><path class="dr k" d="M104 74A34 34 0 1 0 110 108" pathLength="1"/><path class="dr k" d="M110 108l-1-11M110 108l-11-2" pathLength="1"/><path class="dr a" d="M64 96l9 9 17-19" pathLength="1"/><path class="dr k" d="M164 46V150H256" pathLength="1"/><path class="dr f" d="M178 120 H188 Q190 120 190 122 V148 Q190 150 188 150 H178 Q176 150 176 148 V122 Q176 120 178 120 Z" pathLength="1"/><path class="dr f" d="M202 102 H212 Q214 102 214 104 V148 Q214 150 212 150 H202 Q200 150 200 148 V104 Q200 102 202 102 Z" pathLength="1"/><path class="dr f" d="M226 82 H236 Q238 82 238 84 V148 Q238 150 236 150 H226 Q224 150 224 148 V84 Q224 82 226 82 Z" pathLength="1"/><path class="dr a" d="M178 112L206 94L236 70" pathLength="1"/><circle class="df" cx="178" cy="112" r="2.6"/><circle class="df" cx="206" cy="94" r="2.6"/><circle class="df" cx="236" cy="70" r="2.6"/></svg></div>
+            <h4>Testing</h4>
+            <p>Usability tests with real users, iterations and measuring the impact.</p>
           </div>
         </div>
       </div>
@@ -2830,6 +2889,26 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
       addEventListener('load', build);
       build();
+    })();
+    // design process cards: the line drawings trace themselves in when the row scrolls into view,
+    // the orange dots fade in after, then the title and text slide up
+    (() => {
+      const grid = document.querySelector('.pd-think');
+      if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      grid.classList.add('js');
+      [...grid.children].forEach((card, ci) => {
+        const base = ci * 140;
+        [...card.querySelectorAll('.dr')].forEach((el, i) => { el.style.transitionDelay = (base + i * 40) + 'ms'; });
+        [...card.querySelectorAll('.df')].forEach((el, i) => { el.style.transitionDelay = (base + 560 + i * 60) + 'ms'; });
+        card.querySelector('h4').style.transitionDelay = (base + 430) + 'ms';
+        card.querySelector('p').style.transitionDelay = (base + 510) + 'ms';
+      });
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        [...grid.children].forEach((c) => c.classList.add('on'));
+        io.disconnect();
+      }, { threshold: 0.3 });
+      io.observe(grid);
     })();
     // hero city glow: follows the mouse with a little easing
     (() => {
