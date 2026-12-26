@@ -382,6 +382,119 @@
       /* Inter everywhere: headings and quotes were sized for a display serif */
     h1, h2, .quote, .hmw p, .insight span, .persona .say { font-weight: 600; letter-spacing: -0.02em; }
     .kicker, .label, .tag, .facts dt, .table th, .persona h4, .jgrid .rh, .process b { font-weight: 600; }
+    /* sections below the hero follow the order and layouts of the UX case study template (heading on top, content below), in the site's own dark theme */
+    .tp-center { text-align: center; }
+    .tp-lead { max-width: 760px; margin: 14px auto 0; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+    .tp-intro { max-width: 760px; margin-top: 4px; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+    .tp-sub { margin-top: 52px; font-size: 20px; font-weight: 600; }
+    .tp-box { max-width: 900px; margin: 0 auto; padding: 44px 56px; border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+    .tp-box p { margin-top: 6px; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+    .tp-quote { max-width: 900px; margin: 28px auto 0; text-align: left; }
+    .tp-dots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; max-width: 980px; margin-top: 28px; padding: 0; list-style: none; }
+    .tp-dots li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+    .tp-dots li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+    .tp-dots + .hmw { max-width: 980px; margin-top: 36px; }
+    .tp-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 44px; }
+    .tp-ic { display: inline-grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: var(--acc); font-size: 40px; line-height: 1; }
+    .tp-ic svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tp-ic svg .f { fill: currentColor; }
+    .tp-steps h3 { margin-top: 18px; font-size: 19px; font-weight: 500; }
+    .tp-steps p { max-width: 220px; margin: 6px auto 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .tp-arrows { max-width: 860px; margin-top: 26px; padding: 0; list-style: none; }
+    .tp-arrows li { position: relative; margin-top: 14px; padding-left: 44px; font-size: 16px; line-height: 1.6; color: var(--ink-2); text-align: left; }
+    .tp-arrows li::before { content: "→"; position: absolute; left: 0; top: -.08em; font-family: system-ui, sans-serif; font-size: 21px; color: var(--red); }
+    .tp-arrows.is-acc li::before { color: var(--acc); }
+    .tp-band { position: relative; padding: 72px 40px; }
+    .tp-band::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+      background: color-mix(in srgb, var(--surface) 78%, transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .tp-band .tp-arrows { margin-left: auto; margin-right: auto; }
+    .tp-users { padding: 104px 40px; }
+    .tp-av { display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--c); color: #15140f; font-weight: 700; font-size: 26px; }
+    .tp-users .tp-av { position: absolute; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+    .tp-users .tp-av:nth-child(1) { left: 2%; top: 50%; transform: translateY(-50%); }
+    .tp-users .tp-av:nth-child(2) { right: 5%; top: -30px; width: 80px; height: 80px; font-size: 22px; }
+    .tp-users .tp-av:nth-child(3) { right: 17%; bottom: -36px; width: 88px; height: 88px; font-size: 24px; }
+    .tp-users .tp-lead { max-width: 620px; }
+    .tp-methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .tp-methods h3 { font-size: 17px; font-weight: 500; }
+    .tp-methods p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+    .tp-obs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; max-width: 980px; margin-top: 8px; }
+    .tp-obs div { max-width: 340px; }
+    .tp-obs div:nth-child(odd) { grid-column: 1; }
+    .tp-obs div:nth-child(even) { grid-column: 2; }
+    .tp-obs div:nth-child(1) { margin: 76px 0 0 22%; }
+    .tp-obs div:nth-child(2) { margin-top: 4px; }
+    .tp-obs div:nth-child(3) { margin-top: 44px; }
+    .tp-obs div:nth-child(4) { margin: 96px 0 0 -8%; }
+    .tp-obs div:nth-child(5) { margin: 28px 0 0 8%; }
+    .tp-obs div:nth-child(6) { margin: 72px 0 0 12%; }
+    .tp-obs b { display: block; font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1; color: var(--acc); }
+    .tp-obs span { display: block; margin-top: 12px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+    .tp-who { max-width: 980px; margin-top: 48px; }
+    .tp-insights { max-width: 860px; margin-top: 16px; }
+    .tp-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px; margin-top: 48px; }
+    .tp-feats .tp-ic { width: 80px; height: 80px; font-size: 30px; }
+    .tp-feats h3 { margin-top: 16px; font-size: 18px; font-weight: 500; }
+    .tp-feats p { max-width: 300px; margin: 6px auto 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+    .tp-comp { margin-top: 12px; }
+    .tp-crow { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; padding: 36px 0; border-bottom: 1px solid var(--line); }
+    .tp-crow:nth-child(even) > .tp-logo { order: -1; }
+    .tp-crow h3 { font-size: 20px; font-weight: 500; }
+    .tp-crow > div > p { margin-top: 6px; font-size: 15.5px; color: var(--ink-2); }
+    .tp-crow h4 { margin-top: 18px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .tp-crow .tp-arrows { margin-top: 2px; }
+    .tp-crow .tp-arrows li { margin-top: 8px; padding-left: 34px; font-size: 15px; }
+    .tp-crow .tp-arrows li::before { font-size: 18px; }
+    .tp-logo { display: grid; place-items: center; align-content: center; gap: 8px; min-height: 190px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: center; }
+    .tp-logo b { font-family: var(--serif); font-weight: 600; font-size: 30px; letter-spacing: -.01em; }
+    .tp-logo span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .tp-comp + .table-wrap .table { margin-top: 40px; }
+    .tp-persona { display: grid; grid-template-columns: 260px 1fr; gap: 48px; margin-top: 32px; padding: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .tp-pside { text-align: center; }
+    .tp-pside .tp-av { width: 112px; height: 112px; font-size: 32px; }
+    .tp-pside h3 { margin-top: 14px; font-size: 19px; font-weight: 600; }
+    .tp-role { margin-top: 2px; font-size: 14px; color: var(--acc); }
+    .tp-persona h4 { margin-top: 22px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .tp-pside h4 { text-align: left; }
+    .tp-facts { display: grid; gap: 8px; margin-top: 10px; padding: 0; list-style: none; text-align: left; }
+    .tp-facts li { position: relative; padding-left: 22px; font-size: 14px; color: var(--ink-2); }
+    .tp-facts li::before { content: ""; position: absolute; left: 0; top: .4em; width: 11px; height: 11px; border-radius: 50%; background: var(--acc); }
+    .tp-traits { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .tp-pmain h4:first-child { margin-top: 0; }
+    .tp-pmain p { margin-top: 6px; font-size: 15.5px; line-height: 1.65; color: var(--ink-2); }
+    .tp-pcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .tp-pcols ul { margin-top: 6px; padding-left: 18px; }
+    .tp-pcols li { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+    .tp-pquote { position: relative; margin-top: 26px; padding: 24px 28px 22px 64px; border-radius: 8px; background: color-mix(in srgb, var(--acc) 12%, var(--surface)); font-family: var(--serif); font-size: 20px; line-height: 1.4; }
+    .tp-pquote::before { content: "❝"; position: absolute; left: 22px; top: 14px; font-size: 34px; line-height: 1; color: var(--acc); }
+    .tp-persona + .grid { margin-top: 16px; }
+    .tp-flow { display: flex; flex-wrap: wrap; gap: 16px 44px; margin-top: 22px; padding: 0; list-style: none; }
+    .tp-flow li { position: relative; display: grid; gap: 4px; min-width: 176px; padding: 14px 18px; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--acc) 16%, var(--surface)); font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+    .tp-flow li b { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .tp-flow li.ag { border-style: dashed; background: transparent; }
+    .tp-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -32px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--acc); }
+    .tp-flownote { margin-top: 16px; font-size: 14px; color: var(--muted); }
+    .tp-thanks { padding-top: 128px; }
+    .tp-thanks h2 { font-size: clamp(40px, 6vw, 72px); }
+    .tp-thanks h2 em { font-style: italic; color: var(--acc); }
+    .tp-thanks .back { display: inline-block; margin-top: 8px; }
+    @media (max-width: 900px) {
+      .tp-steps { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
+      .tp-methods, .tp-feats, .tp-pcols { grid-template-columns: 1fr 1fr; }
+      .tp-persona { grid-template-columns: 1fr; }
+      .tp-crow { grid-template-columns: 1fr; gap: 20px; }
+      .tp-crow:nth-child(even) > .tp-logo { order: 0; }
+      .tp-logo { min-height: 120px; }
+    }
+    @media (max-width: 640px) {
+      .tp-dots, .tp-obs, .tp-methods, .tp-feats, .tp-pcols { grid-template-columns: 1fr; }
+      .tp-steps { grid-template-columns: 1fr 1fr; }
+      .tp-obs div:nth-child(n) { grid-column: auto; margin: 0 0 22px; }
+      .tp-box { padding: 32px 22px; }
+      .tp-band { padding: 56px 8px; }
+      .tp-users .tp-av { display: none; }
+      .tp-flow li::after { display: none; }
+    }
 </style>
   <style id="big-screen-scale">
 /* Generated by tools/build-scale.py from the <style> above. Do not edit by hand.
@@ -745,6 +858,117 @@
   }
   h1, h2, .quote, .hmw p, .insight span, .persona .say { font-weight: 600; letter-spacing: -0.02em; }
   .kicker, .label, .tag, .facts dt, .table th, .persona h4, .jgrid .rh, .process b { font-weight: 600; }
+  .tp-center { text-align: center; }
+  .tp-lead { max-width: calc(760 * var(--k)); margin: calc(14 * var(--k)) auto 0; font-size: calc(17 * var(--k)); line-height: 1.7; color: var(--ink-2); }
+  .tp-intro { max-width: calc(760 * var(--k)); margin-top: calc(4 * var(--k)); font-size: calc(17 * var(--k)); line-height: 1.7; color: var(--ink-2); }
+  .tp-sub { margin-top: calc(52 * var(--k)); font-size: calc(20 * var(--k)); font-weight: 600; }
+  .tp-box { max-width: calc(900 * var(--k)); margin: 0 auto; padding: calc(44 * var(--k)) calc(56 * var(--k)); border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--line)); border-radius: calc(8 * var(--k)); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .tp-box p { margin-top: calc(6 * var(--k)); font-size: calc(17 * var(--k)); line-height: 1.7; color: var(--ink-2); }
+  .tp-quote { max-width: calc(900 * var(--k)); margin: calc(28 * var(--k)) auto 0; text-align: left; }
+  .tp-dots { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14 * var(--k)) calc(48 * var(--k)); max-width: calc(980 * var(--k)); margin-top: calc(28 * var(--k)); padding: 0; list-style: none; }
+  .tp-dots li { position: relative; padding-left: calc(20 * var(--k)); font-size: calc(16 * var(--k)); line-height: 1.6; color: var(--ink-2); }
+  .tp-dots li::before { content: ""; position: absolute; left: 0; top: .62em; width: calc(6 * var(--k)); height: calc(6 * var(--k)); border-radius: 50%; background: var(--acc); }
+  .tp-dots + .hmw { max-width: calc(980 * var(--k)); margin-top: calc(36 * var(--k)); }
+  .tp-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(24 * var(--k)); margin-top: calc(44 * var(--k)); }
+  .tp-ic { display: inline-grid; place-items: center; width: calc(112 * var(--k)); height: calc(112 * var(--k)); border-radius: 50%; background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: var(--acc); font-size: calc(40 * var(--k)); line-height: 1; }
+  .tp-ic svg { width: calc(40 * var(--k)); height: calc(40 * var(--k)); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tp-ic svg .f { fill: currentColor; }
+  .tp-steps h3 { margin-top: calc(18 * var(--k)); font-size: calc(19 * var(--k)); font-weight: 500; }
+  .tp-steps p { max-width: calc(220 * var(--k)); margin: calc(6 * var(--k)) auto 0; font-size: calc(13.5 * var(--k)); line-height: 1.5; color: var(--muted); }
+  .tp-arrows { max-width: calc(860 * var(--k)); margin-top: calc(26 * var(--k)); padding: 0; list-style: none; }
+  .tp-arrows li { position: relative; margin-top: calc(14 * var(--k)); padding-left: calc(44 * var(--k)); font-size: calc(16 * var(--k)); line-height: 1.6; color: var(--ink-2); text-align: left; }
+  .tp-arrows li::before { content: "→"; position: absolute; left: 0; top: -.08em; font-family: system-ui, sans-serif; font-size: calc(21 * var(--k)); color: var(--red); }
+  .tp-arrows.is-acc li::before { color: var(--acc); }
+  .tp-band { position: relative; padding: calc(72 * var(--k)) calc(40 * var(--k)); }
+  .tp-band::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; background: color-mix(in srgb, var(--surface) 78%, transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tp-band .tp-arrows { margin-left: auto; margin-right: auto; }
+  .tp-users { padding: calc(104 * var(--k)) calc(40 * var(--k)); }
+  .tp-av { display: inline-grid; place-items: center; width: calc(96 * var(--k)); height: calc(96 * var(--k)); border-radius: 50%; background: var(--c); color: #15140f; font-weight: 700; font-size: calc(26 * var(--k)); }
+  .tp-users .tp-av { position: absolute; box-shadow: 0 calc(12 * var(--k)) calc(30 * var(--k)) rgba(0, 0, 0, .35); }
+  .tp-users .tp-av:nth-child(1) { left: 2%; top: 50%; transform: translateY(-50%); }
+  .tp-users .tp-av:nth-child(2) { right: 5%; top: calc(-30 * var(--k)); width: calc(80 * var(--k)); height: calc(80 * var(--k)); font-size: calc(22 * var(--k)); }
+  .tp-users .tp-av:nth-child(3) { right: 17%; bottom: calc(-36 * var(--k)); width: calc(88 * var(--k)); height: calc(88 * var(--k)); font-size: calc(24 * var(--k)); }
+  .tp-users .tp-lead { max-width: calc(620 * var(--k)); }
+  .tp-methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(28 * var(--k)); margin-top: calc(36 * var(--k)); padding-top: calc(28 * var(--k)); border-top: 1px solid var(--line); }
+  .tp-methods h3 { font-size: calc(17 * var(--k)); font-weight: 500; }
+  .tp-methods p { margin-top: calc(8 * var(--k)); font-size: calc(14.5 * var(--k)); line-height: 1.6; color: var(--muted); }
+  .tp-obs { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(48 * var(--k)); max-width: calc(980 * var(--k)); margin-top: calc(8 * var(--k)); }
+  .tp-obs div { max-width: calc(340 * var(--k)); }
+  .tp-obs div:nth-child(odd) { grid-column: 1; }
+  .tp-obs div:nth-child(even) { grid-column: 2; }
+  .tp-obs div:nth-child(1) { margin: calc(76 * var(--k)) 0 0 22%; }
+  .tp-obs div:nth-child(2) { margin-top: calc(4 * var(--k)); }
+  .tp-obs div:nth-child(3) { margin-top: calc(44 * var(--k)); }
+  .tp-obs div:nth-child(4) { margin: calc(96 * var(--k)) 0 0 -8%; }
+  .tp-obs div:nth-child(5) { margin: calc(28 * var(--k)) 0 0 8%; }
+  .tp-obs div:nth-child(6) { margin: calc(72 * var(--k)) 0 0 12%; }
+  .tp-obs b { display: block; font-family: var(--serif); font-weight: 500; font-size: calc(44 * var(--k)); line-height: 1; color: var(--acc); }
+  .tp-obs span { display: block; margin-top: calc(12 * var(--k)); font-size: calc(15.5 * var(--k)); line-height: 1.6; color: var(--ink-2); }
+  .tp-who { max-width: calc(980 * var(--k)); margin-top: calc(48 * var(--k)); }
+  .tp-insights { max-width: calc(860 * var(--k)); margin-top: calc(16 * var(--k)); }
+  .tp-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(44 * var(--k)) calc(32 * var(--k)); margin-top: calc(48 * var(--k)); }
+  .tp-feats .tp-ic { width: calc(80 * var(--k)); height: calc(80 * var(--k)); font-size: calc(30 * var(--k)); }
+  .tp-feats h3 { margin-top: calc(16 * var(--k)); font-size: calc(18 * var(--k)); font-weight: 500; }
+  .tp-feats p { max-width: calc(300 * var(--k)); margin: calc(6 * var(--k)) auto 0; font-size: calc(14.5 * var(--k)); line-height: 1.6; color: var(--muted); }
+  .tp-comp { margin-top: calc(12 * var(--k)); }
+  .tp-crow { display: grid; grid-template-columns: 1.3fr 1fr; gap: calc(56 * var(--k)); align-items: center; padding: calc(36 * var(--k)) 0; border-bottom: 1px solid var(--line); }
+  .tp-crow:nth-child(even) > .tp-logo { order: -1; }
+  .tp-crow h3 { font-size: calc(20 * var(--k)); font-weight: 500; }
+  .tp-crow > div > p { margin-top: calc(6 * var(--k)); font-size: calc(15.5 * var(--k)); color: var(--ink-2); }
+  .tp-crow h4 { margin-top: calc(18 * var(--k)); font-family: var(--mono); font-size: calc(11 * var(--k)); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tp-crow .tp-arrows { margin-top: 2px; }
+  .tp-crow .tp-arrows li { margin-top: calc(8 * var(--k)); padding-left: calc(34 * var(--k)); font-size: calc(15 * var(--k)); }
+  .tp-crow .tp-arrows li::before { font-size: calc(18 * var(--k)); }
+  .tp-logo { display: grid; place-items: center; align-content: center; gap: calc(8 * var(--k)); min-height: calc(190 * var(--k)); border: 1px solid var(--line); border-radius: calc(8 * var(--k)); background: var(--surface); text-align: center; }
+  .tp-logo b { font-family: var(--serif); font-weight: 600; font-size: calc(30 * var(--k)); letter-spacing: -.01em; }
+  .tp-logo span { font-family: var(--mono); font-size: calc(10.5 * var(--k)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tp-comp + .table-wrap .table { margin-top: calc(40 * var(--k)); }
+  .tp-persona { display: grid; grid-template-columns: calc(260 * var(--k)) 1fr; gap: calc(48 * var(--k)); margin-top: calc(32 * var(--k)); padding: calc(34 * var(--k)); border: 1px solid var(--line); border-radius: calc(8 * var(--k)); background: var(--surface); }
+  .tp-pside { text-align: center; }
+  .tp-pside .tp-av { width: calc(112 * var(--k)); height: calc(112 * var(--k)); font-size: calc(32 * var(--k)); }
+  .tp-pside h3 { margin-top: calc(14 * var(--k)); font-size: calc(19 * var(--k)); font-weight: 600; }
+  .tp-role { margin-top: 2px; font-size: calc(14 * var(--k)); color: var(--acc); }
+  .tp-persona h4 { margin-top: calc(22 * var(--k)); font-family: var(--mono); font-size: calc(11 * var(--k)); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tp-pside h4 { text-align: left; }
+  .tp-facts { display: grid; gap: calc(8 * var(--k)); margin-top: calc(10 * var(--k)); padding: 0; list-style: none; text-align: left; }
+  .tp-facts li { position: relative; padding-left: calc(22 * var(--k)); font-size: calc(14 * var(--k)); color: var(--ink-2); }
+  .tp-facts li::before { content: ""; position: absolute; left: 0; top: .4em; width: calc(11 * var(--k)); height: calc(11 * var(--k)); border-radius: 50%; background: var(--acc); }
+  .tp-traits { margin-top: calc(20 * var(--k)); padding-top: calc(16 * var(--k)); border-top: 1px solid var(--line); font-size: calc(13 * var(--k)); color: var(--muted); }
+  .tp-pmain h4:first-child { margin-top: 0; }
+  .tp-pmain p { margin-top: calc(6 * var(--k)); font-size: calc(15.5 * var(--k)); line-height: 1.65; color: var(--ink-2); }
+  .tp-pcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(24 * var(--k)); }
+  .tp-pcols ul { margin-top: calc(6 * var(--k)); padding-left: calc(18 * var(--k)); }
+  .tp-pcols li { margin-top: calc(4 * var(--k)); font-size: calc(14.5 * var(--k)); line-height: 1.55; color: var(--ink-2); }
+  .tp-pquote { position: relative; margin-top: calc(26 * var(--k)); padding: calc(24 * var(--k)) calc(28 * var(--k)) calc(22 * var(--k)) calc(64 * var(--k)); border-radius: calc(8 * var(--k)); background: color-mix(in srgb, var(--acc) 12%, var(--surface)); font-family: var(--serif); font-size: calc(20 * var(--k)); line-height: 1.4; }
+  .tp-pquote::before { content: "❝"; position: absolute; left: calc(22 * var(--k)); top: calc(14 * var(--k)); font-size: calc(34 * var(--k)); line-height: 1; color: var(--acc); }
+  .tp-persona + .grid { margin-top: calc(16 * var(--k)); }
+  .tp-flow { display: flex; flex-wrap: wrap; gap: calc(16 * var(--k)) calc(44 * var(--k)); margin-top: calc(22 * var(--k)); padding: 0; list-style: none; }
+  .tp-flow li { position: relative; display: grid; gap: calc(4 * var(--k)); min-width: calc(176 * var(--k)); padding: calc(14 * var(--k)) calc(18 * var(--k)); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-radius: calc(8 * var(--k)); background: color-mix(in srgb, var(--acc) 16%, var(--surface)); font-size: calc(13 * var(--k)); line-height: 1.45; color: var(--ink-2); }
+  .tp-flow li b { font-size: calc(14.5 * var(--k)); font-weight: 600; color: var(--ink); }
+  .tp-flow li.ag { border-style: dashed; background: transparent; }
+  .tp-flow li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-32 * var(--k)); top: 50%; transform: translateY(-50%); font-size: calc(18 * var(--k)); color: var(--acc); }
+  .tp-flownote { margin-top: calc(16 * var(--k)); font-size: calc(14 * var(--k)); color: var(--muted); }
+  .tp-thanks { padding-top: calc(128 * var(--k)); }
+  .tp-thanks h2 { font-size: clamp(calc(40 * var(--k)), 6vw, calc(72 * var(--k))); }
+  .tp-thanks h2 em { font-style: italic; color: var(--acc); }
+  .tp-thanks .back { display: inline-block; margin-top: calc(8 * var(--k)); }
+  @media (max-width: 900px) {
+    .tp-steps { grid-template-columns: repeat(3, 1fr); row-gap: calc(36 * var(--k)); }
+    .tp-methods, .tp-feats, .tp-pcols { grid-template-columns: 1fr 1fr; }
+    .tp-persona { grid-template-columns: 1fr; }
+    .tp-crow { grid-template-columns: 1fr; gap: calc(20 * var(--k)); }
+    .tp-crow:nth-child(even) > .tp-logo { order: 0; }
+    .tp-logo { min-height: calc(120 * var(--k)); }
+  }
+  @media (max-width: 640px) {
+    .tp-dots, .tp-obs, .tp-methods, .tp-feats, .tp-pcols { grid-template-columns: 1fr; }
+    .tp-steps { grid-template-columns: 1fr 1fr; }
+    .tp-obs div:nth-child(n) { grid-column: auto; margin: 0 0 calc(22 * var(--k)); }
+    .tp-box { padding: calc(32 * var(--k)) calc(22 * var(--k)); }
+    .tp-band { padding: calc(56 * var(--k)) calc(8 * var(--k)); }
+    .tp-users .tp-av { display: none; }
+    .tp-flow li::after { display: none; }
+  }
 }
   </style>
   <style>
@@ -805,146 +1029,249 @@
       </div>
     </div>
 
-    <!-- CONTEXT -->
-    <section>
-      <div class="wrap read split">
-        <div class="sec-head">
-          <span class="label"><b>00</b> Context</span>
-          <h2>About Merlin</h2>
-        </div>
-        <div class="sec-body">
-          <p>Merlin AI (YC-backed) is the execution platform for the built world. A building is delivered by dozens of organisations: manufacturers, contractors, subcontractors, suppliers and developers. Merlin connects their materials, labour, information, decisions and money in one system.</p>
-          <p>It replaces the stack of disconnected tools with <strong>one shared record of every project</strong>, and uses AI agents to take on the repetitive coordination work in between, like following up with suppliers, matching invoices and flagging problems early.</p>
-        </div>
+    <!-- CONTEXT (template: overview, centred) -->
+    <section class="tp-center">
+      <div class="wrap">
+        <span class="label"><b>00</b> Context</span>
+        <h2>About Merlin</h2>
+        <p class="tp-lead">Merlin AI (YC-backed) is the execution platform for the built world. A building is delivered by dozens of organisations: manufacturers, contractors, subcontractors, suppliers and developers. Merlin connects their materials, labour, information, decisions and money in one system.</p>
+        <p class="tp-lead">It replaces the stack of disconnected tools with <strong>one shared record of every project</strong>, and uses AI agents to take on the repetitive coordination work in between, like following up with suppliers, matching invoices and flagging problems early.</p>
       </div>
     </section>
 
-    <!-- PROBLEM -->
-    <section id="problem">
-      <div class="wrap read split">
-        <div class="sec-head">
-          <span class="label"><b>01</b> The problem</span>
+    <!-- PROBLEM STATEMENT (template: centred box) -->
+    <section id="problem" class="tp-center">
+      <div class="wrap">
+        <div class="tp-box">
+          <span class="label"><b>01</b> Problem statement</span>
           <h2>Projects don't fail on site. They fail in the handoffs.</h2>
-        </div>
-        <div class="sec-body">
           <p>A building is not made by one company. A contractor wins the job, an estimator prices it, procurement buys materials from dozens of suppliers, a factory or crew builds it, and finance bills the client and pays everyone. <strong>Coordination</strong> is all the work in between: passing the latest drawing to the right person, confirming a delivery date, checking that an invoice matches what arrived. It's invisible, but when it fails, materials arrive late, crews stand idle and the profit on a job quietly disappears.</p>
-          <p>Teams already used plenty of software, but every new tool added another handoff, another login and another copy of the same data. Existing tools only record work; a person still has to chase, check and move information between them. Problems like a late delivery, a wrong invoice or a job going over budget were found weeks after they happened, when it was too late to act.</p>
-          <div class="quote">“The problem wasn't missing information. It was information that didn't travel.”<small>The insight from research</small></div>
-          <div class="hmw">
-            <span class="tag">How might we</span>
-            <p>…move the right fact to the right person at the right time, without anyone having to chase it, while people stay in control of every decision that costs money?</p>
-          </div>
         </div>
+        <div class="quote tp-quote">“The problem wasn't missing information. It was information that didn't travel.”<small>The insight from research</small></div>
       </div>
     </section>
 
-    <!-- PROCESS -->
+    <!-- OBJECTIVES & GOALS (template: heading, two columns of bullets) -->
     <section>
-      <div class="wrap split">
-        <div class="sec-head">
-          <span class="label"><b>02</b> Process</span>
-          <h2>How I approached it</h2>
-        </div>
-        <div class="process">
-          <div><b>01 · Strategize</b><h3>Research</h3><p>Competitive analysis, survey, user interviews, field visits</p></div>
-          <div><b>02 · Scope</b><h3>Define</h3><p>User persona, empathy map, customer journey map, storyboard</p></div>
-          <div><b>03 · Structure</b><h3>Structure</h3><p>Card sorting, user flow, information architecture, sketches, wireframes</p></div>
-          <div><b>04 · Surface</b><h3>Design</h3><p>Design system, high-fidelity UI, AI interaction patterns, prototype</p></div>
-          <div><b>05 · Testing</b><h3>Validate</h3><p>Usability testing, iterations, measuring impact</p></div>
+      <div class="wrap">
+        <span class="label"><b>02</b> Objectives &amp; goals</span>
+        <h2>What Merlin had to do</h2>
+        <p class="tp-intro">The goal of this project was to design Merlin from the ground up: one connected product that follows a building project from the first enquiry to the final payment, with AI that does the chasing and people who stay in control.</p>
+        <ul class="tp-dots">
+          <li>Move the right fact to the right person at the right time</li>
+          <li>Spot delays before they hit the schedule</li>
+          <li>Let AI do the chasing, so nobody has to</li>
+          <li>Protect the margin on every job, while it's still running</li>
+          <li>Keep people in control of every decision that costs money</li>
+          <li>Make updating from site as easy as holding a button and talking</li>
+        </ul>
+        <div class="hmw">
+          <span class="tag">How might we</span>
+          <p>…move the right fact to the right person at the right time, without anyone having to chase it, while people stay in control of every decision that costs money?</p>
         </div>
       </div>
     </section>
 
-    <!-- RESEARCH -->
+    <!-- OUR PROCESS (template: centred, icon circles) -->
+    <section class="tp-center">
+      <div class="wrap">
+        <span class="label"><b>03</b> Process</span>
+        <h2>How I approached it</h2>
+        <div class="tp-steps">
+          <div><span class="tp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L21 21"/></svg></span><h3>Strategize</h3><p>Competitive analysis, survey, user interviews, field visits</p></div>
+          <div><span class="tp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" class="f"/></svg></span><h3>Scope</h3><p>User persona, empathy map, customer journey map, storyboard</p></div>
+          <div><span class="tp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8 V12 M6 16 V12 H18 V16"/></svg></span><h3>Structure</h3><p>Card sorting, user flow, information architecture, sketches, wireframes</p></div>
+          <div><span class="tp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5 15 L15.5 4.5 a2.1 2.1 0 0 1 3 3 L8 18 Z"/><path d="M13.5 6.5 L16.5 9.5"/></svg></span><h3>Surface</h3><p>Design system, high-fidelity UI, AI interaction patterns, prototype</p></div>
+          <div><span class="tp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3 L10.8 15 L16 9.5"/></svg></span><h3>Testing</h3><p>Usability testing, iterations, measuring impact</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS CHALLENGES (template: arrow list) -->
+    <section>
+      <div class="wrap">
+        <span class="label"><b>04</b> Business challenges</span>
+        <h2>Why was Merlin needed?</h2>
+        <ul class="tp-arrows">
+          <li>Teams already used plenty of software, but every new tool added another handoff, another login and another copy of the same data.</li>
+          <li>Existing tools only record work. A person still has to chase, check and move information between them.</li>
+          <li>The same data (a purchase order, a quantity, a price) is typed into three different tools, and every copy can drift.</li>
+          <li>Problems like a late delivery, a wrong invoice or a job going over budget were found weeks after they happened, when it was too late to act.</li>
+          <li>Teams only learn whether a job made money after month-end, long after they could have acted.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRODUCT USERS (template: tinted band, centred, floating avatars) -->
+    <section class="tp-center">
+      <div class="wrap">
+        <div class="tp-band tp-users">
+          <span class="tp-av" style="--c:#f4d77e">RM</span><span class="tp-av" style="--c:#a074b7">AS</span><span class="tp-av" style="--c:#e1d3f0">DM</span>
+          <span class="label"><b>05</b> Product users</span>
+          <h2>Who uses Merlin</h2>
+          <p class="tp-lead">Project managers, procurement leads, finance controllers and site supervisors at general contractors, modular and prefab manufacturers and developers. One project passes through all of their hands on its way from the first enquiry to the final payment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUANTITATIVE RESEARCH (template: intro, observations staggered) -->
     <section id="research">
-      <div class="wrap read split">
-        <div class="sec-head">
-          <span class="label"><b>03</b> Strategize</span>
-          <h2>Learning how a building actually gets built</h2>
-        </div>
-        <div class="sec-body">
-          <p>First things first: I looked at the tools construction teams already use, then surveyed and interviewed people in different roles (project managers, procurement leads, finance controllers and site supervisors) to understand how work really moves between them, and where it gets stuck.</p>
-        </div>
-      </div>
       <div class="wrap">
-        <div class="grid g4">
-          <div class="card"><span class="tag">Method</span><h3>🔍 Competitive analysis</h3><p>Compared the three kinds of tools that make up a typical stack: project management suites, construction ERPs, and spreadsheets with email.</p></div>
-          <div class="card"><span class="tag">Method</span><h3>📊 Survey</h3><p>A short survey on how teams work today and where their time goes, answered by 38 people across project, procurement, finance and site roles.</p></div>
-          <div class="card"><span class="tag">Method</span><h3>🎙 User interviews</h3><p>Sat with people while they did real work: a project manager planning a week, a procurement lead raising orders, a finance controller closing the month.</p></div>
-          <div class="card"><span class="tag">Method</span><h3>👀 Field visits</h3><p>Time on factory floors and sites, learning the language first: RFQs, submittals, cost codes, retainage.</p></div>
+        <span class="label"><b>06</b> Research</span>
+        <h2>Learning how a building actually gets built</h2>
+        <p class="tp-intro">First things first: I looked at the tools construction teams already use, then surveyed and interviewed people in different roles (project managers, procurement leads, finance controllers and site supervisors) to understand how work really moves between them, and where it gets stuck.</p>
+        <div class="tp-methods">
+          <div><h3>🔍 Competitive analysis</h3><p>Compared the three kinds of tools that make up a typical stack: project management suites, construction ERPs, and spreadsheets with email.</p></div>
+          <div><h3>📊 Survey</h3><p>A short survey on how teams work today and where their time goes, answered by 38 people across project, procurement, finance and site roles.</p></div>
+          <div><h3>🎙 User interviews</h3><p>Sat with people while they did real work: a project manager planning a week, a procurement lead raising orders, a finance controller closing the month.</p></div>
+          <div><h3>👀 Field visits</h3><p>Time on factory floors and sites, learning the language first: RFQs, submittals, cost codes, retainage.</p></div>
         </div>
-        <div class="rs">
-          <div class="rs-nums">
-            <div><b>38</b><span>People answered the survey</span></div>
-            <div><b>53%</b><span>Need five or more tools to run one project</span></div>
-            <div><b>68%</b><span>Say chasing updates is their biggest time sink</span></div>
-            <div><b>84%</b><span>Only learn a job lost money at month-end or later</span></div>
-          </div>
-          <p class="rs-who"><span>Who took part</span>Project managers (34%), finance (24%), procurement (21%), site supervisors (13%) and owners (8%), from general contractors, modular and prefab manufacturers and developers.</p>
+        <h3 class="tp-sub">Observations</h3>
+        <div class="tp-obs">
+          <div><b>38</b><span>People answered the survey</span></div>
+          <div><b>53%</b><span>Need five or more tools to run one project</span></div>
+          <div><b>68%</b><span>Say chasing updates is their biggest time sink</span></div>
+          <div><b>84%</b><span>Only learn a job lost money at month-end or later</span></div>
+          <div><b>61%</b><span>Get site updates by phone call; 55% by WhatsApp</span></div>
+          <div><b>71%</b><span>Want AI to suggest and let them approve</span></div>
         </div>
-      </div>
-
-      <div class="wrap read split" style="margin-top:56px">
-        <div class="sec-head">
-          <h3 style="font-size:22px">Competitive landscape</h3>
-        </div>
-        <div class="sec-body">
-          <p class="muted" style="margin-top:6px;font-size:15px">Construction teams don't use one competitor; they stitch together several. The pattern was clear: each tool is strong in its own lane, and nobody owns the handoffs between lanes.</p>
-        </div>
-      </div>
-      <div class="wrap table-wrap">
-        <table class="table">
-          <thead><tr><th>Tool type</th><th>Field / project</th><th>Procurement</th><th>Finance</th><th>AI agents</th><th>One shared record</th></tr></thead>
-          <tbody>
-            <tr><td>Project management suites</td><td class="y">Strong</td><td class="p">Partial</td><td class="p">Partial</td><td class="n">Limited</td><td class="n">No</td></tr>
-            <tr><td>Construction ERPs</td><td class="p">Partial</td><td class="y">Strong</td><td class="y">Strong</td><td class="n">Limited</td><td class="p">Partial</td></tr>
-            <tr><td>Spreadsheets + email</td><td class="p">Flexible</td><td class="p">Flexible</td><td class="p">Flexible</td><td class="n">None</td><td class="n">No</td></tr>
-            <tr><td><strong>Merlin</strong></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Built in</td><td class="y">Yes</td></tr>
-          </tbody>
-        </table>
-        <div class="rs">
-          <div class="rs-tools" style="grid-template-columns:repeat(3,1fr)">
-            <div><span>Project management suites · Procore</span><p>Strong at running the job site: documents, RFIs, daily logs. Weak on purchasing and accounting; it records work, but people still chase it.</p></div>
-            <div><span>Construction ERPs · NetSuite</span><p>Strong at purchasing, inventory and the general ledger. Dense, form-heavy screens built for accountants; months to set up, and site teams never open it.</p></div>
-            <div><span>Sheets + email</span><p>The glue that actually holds most projects together: flexible, familiar, free. But there's no single version of the truth, and nothing warns you when something is wrong.</p></div>
-          </div>
-          <p class="rs-who"><span>What was missing</span>Nobody owned the handoffs: the moment an estimate becomes an order, an order becomes a delivery, and a delivery becomes an invoice.</p>
-        </div>
-      </div>
-
-      <div class="wrap read split" style="margin-top:56px">
-        <div class="sec-head">
-          <h3 style="font-size:22px">Key insights</h3>
-        </div>
-        <div class="sec-body">
-          <div style="margin-top:16px">
-            <div class="insight"><span>1</span><div><h3>The work is chasing, not building.</h3><p>Chasing updates is the single biggest time sink (68%). People spend their day finding out what's blocked instead of unblocking it.</p></div></div>
-            <div class="insight"><span>2</span><div><h3>Too many tools, the same data typed three times.</h3><p>53% need five or more tools to run one project. A purchase order, a quantity or a price is typed into three of them, and every copy can drift.</p></div></div>
-            <div class="insight"><span>3</span><div><h3>Profit is known too late.</h3><p>84% only learn a job lost money at month-end or after the project ends, far too late to fix anything.</p></div></div>
-            <div class="insight"><span>4</span><div><h3>The site doesn't do forms.</h3><p>Site updates travel by phone calls (61%) and WhatsApp (55%). The freshest information in the company is the least likely to be written down.</p></div></div>
-            <div class="insight"><span>5</span><div><h3>AI help, on their terms.</h3><p>71% want AI to suggest and let them approve, and 76% won't trust a number they can't trace back to its source.</p></div></div>
-          </div>
+        <p class="rs-who tp-who"><span>Who took part</span>Project managers (34%), finance (24%), procurement (21%), site supervisors (13%) and owners (8%), from general contractors, modular and prefab manufacturers and developers.</p>
+        <h3 class="tp-sub">Inferences</h3>
+        <div class="tp-insights">
+          <div class="insight"><span>1</span><div><h3>The work is chasing, not building.</h3><p>Chasing updates is the single biggest time sink (68%). People spend their day finding out what's blocked instead of unblocking it.</p></div></div>
+          <div class="insight"><span>2</span><div><h3>Too many tools, the same data typed three times.</h3><p>53% need five or more tools to run one project. A purchase order, a quantity or a price is typed into three of them, and every copy can drift.</p></div></div>
+          <div class="insight"><span>3</span><div><h3>Profit is known too late.</h3><p>84% only learn a job lost money at month-end or after the project ends, far too late to fix anything.</p></div></div>
+          <div class="insight"><span>4</span><div><h3>The site doesn't do forms.</h3><p>Site updates travel by phone calls (61%) and WhatsApp (55%). The freshest information in the company is the least likely to be written down.</p></div></div>
+          <div class="insight"><span>5</span><div><h3>AI help, on their terms.</h3><p>71% want AI to suggest and let them approve, and 76% won't trust a number they can't trace back to its source.</p></div></div>
         </div>
       </div>
     </section>
 
-    <!-- DEFINE -->
-    <section id="define">
-      <div class="wrap read split">
-        <div class="sec-head">
-          <span class="label"><b>04</b> Scope</span>
-          <h2>Who we're designing for</h2>
-        </div>
-        <div class="sec-body">
-          <p>In the second step I turned the research into a clear picture of who I'm designing for. Rohan is the primary persona; Anita and David are two of the interview participants, whose roles the same project passes through on its way to payment.</p>
+    <!-- USER NEEDS (template: arrow list) -->
+    <section>
+      <div class="wrap">
+        <span class="label"><b>07</b> User needs</span>
+        <h2>What people needed</h2>
+        <ul class="tp-arrows is-acc">
+          <li>One place where the truth lives, so nothing is typed twice and nobody works from an old copy.</li>
+          <li>To hear about a problem before it becomes expensive, not weeks after it happened.</li>
+          <li>The work to come to them: the few things that need them today, not another dashboard.</li>
+          <li>A way to update from site without typing into forms.</li>
+          <li>AI that suggests and lets them approve, with every number traced back to its source.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURES & FUNCTIONALITIES (template: centred, icon circles) -->
+    <section class="tp-center">
+      <div class="wrap">
+        <span class="label"><b>08</b> Features &amp; functionalities</span>
+        <h2>The solution</h2>
+        <p class="tp-lead">To resolve user needs: teams don't need more features, they need the work to come to them. That became six parts of the solution.</p>
+        <div class="tp-feats">
+          <div><span class="tp-ic">🗂</span><h3>One shared record</h3><p>Every estimate, order, delivery and invoice lives in one place, so nothing is typed twice and nobody works from an old copy.</p></div>
+          <div><span class="tp-ic">📥</span><h3>The work comes to you</h3><p>Open Merlin and see the three things that need you today, not a wall of dashboards.</p></div>
+          <div><span class="tp-ic">✦</span><h3>AI that does the chasing</h3><p>Agents follow up with suppliers and match invoices, and every suggestion links back to its source.</p></div>
+          <div><span class="tp-ic">✋</span><h3>People approve</h3><p>Anything that costs money or leaves the company waits for a human yes.</p></div>
+          <div><span class="tp-ic">🚦</span><h3>Problems surface early</h3><p>Delays and variances are flagged while there's still time to act, not weeks later.</p></div>
+          <div><span class="tp-ic">🧤</span><h3>Built for the site</h3><p>Hold a button and talk. Merlin files the update for everyone who needs it.</p></div>
         </div>
       </div>
+    </section>
+
+    <!-- PRODUCT USER CHALLENGES (template: arrow list) -->
+    <section>
       <div class="wrap">
-        <div class="grid g3">
-          <div class="card persona" style="grid-template-columns:1fr">
-            <div><div class="avatar" style="--c:#f4d77e">RM</div><h3 style="margin-top:12px">Rohan Mehta, Project Manager</h3><p class="meta">Primary persona · 38 · general contractor, 120 people · runs 6 jobs at once</p><p class="say">“Don't give me another dashboard. Tell me the three things I need to deal with today.”</p></div>
-            <div><h4>Goals</h4><ul><li>Spot delays before they hit the schedule</li><li>Know who can unblock each task</li><li>Protect the margin on every job</li></ul><h4>Frustrations</h4><ul><li>Status scattered across email, calls and sheets</li><li>Same data typed three times</li><li>Learns about problems too late</li></ul></div>
+        <span class="label"><b>09</b> Product user challenges</span>
+        <h2>What we saw in the interviews</h2>
+        <ul class="tp-arrows is-acc">
+          <li>Project managers call 10–15 people a day for status, keep their own spreadsheet “because nothing else is right”, and hear about delays when the crew is already waiting.</li>
+          <li>Procurement re-types every order from the estimate into a spreadsheet; supplier dates live in an inbox, and a late change on a drawing ripples into the whole schedule.</li>
+          <li>Finance matches invoices, orders and delivery notes by hand, and month-end close takes weeks.</li>
+          <li>People on site have the freshest information but no time, signal or clean hands for typing into forms.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COMPETITOR ANALYSIS (template: alternating rows) -->
+    <section>
+      <div class="wrap">
+        <span class="label"><b>10</b> Competitor analysis</span>
+        <h2>Competitive landscape</h2>
+        <p class="tp-intro">Construction teams don't use one competitor; they stitch together several. The pattern was clear: each tool is strong in its own lane, and nobody owns the handoffs between lanes.</p>
+        <div class="tp-comp">
+          <div class="tp-crow">
+            <div><h3>Project management suites</h3><p>Strong at running the job site: documents, RFIs, daily logs.</p><h4>Strengths</h4><ul class="tp-arrows is-acc"><li>Field and document workflows</li><li>Widely known by contractors</li></ul><h4>Weakness</h4><ul class="tp-arrows"><li>Weak on purchasing and accounting; money lives elsewhere</li><li>Records work; people still chase it</li></ul></div>
+            <div class="tp-logo"><b>Procore</b><span>Project management suite</span></div>
           </div>
+          <div class="tp-crow">
+            <div><h3>Construction ERPs</h3><p>Strong at purchasing, inventory and the general ledger.</p><h4>Strengths</h4><ul class="tp-arrows is-acc"><li>Financial correctness</li><li>Deep inventory and purchasing</li></ul><h4>Weakness</h4><ul class="tp-arrows"><li>Dense, form-heavy screens built for accountants</li><li>Months to set up; site teams never open it</li></ul></div>
+            <div class="tp-logo"><b>NetSuite</b><span>Construction ERP</span></div>
+          </div>
+          <div class="tp-crow">
+            <div><h3>Sheets + email</h3><p>The glue that actually holds most projects together.</p><h4>Strengths</h4><ul class="tp-arrows is-acc"><li>Flexible, familiar, free</li><li>Everyone already knows them</li></ul><h4>Weakness</h4><ul class="tp-arrows"><li>No single version of the truth</li><li>Nothing warns you when something is wrong</li></ul></div>
+            <div class="tp-logo"><b>Sheets + email</b><span>Spreadsheets &amp; inboxes</span></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tool type</th><th>Field / project</th><th>Procurement</th><th>Finance</th><th>AI agents</th><th>One shared record</th></tr></thead>
+            <tbody>
+              <tr><td>Project management suites</td><td class="y">Strong</td><td class="p">Partial</td><td class="p">Partial</td><td class="n">Limited</td><td class="n">No</td></tr>
+              <tr><td>Construction ERPs</td><td class="p">Partial</td><td class="y">Strong</td><td class="y">Strong</td><td class="n">Limited</td><td class="p">Partial</td></tr>
+              <tr><td>Spreadsheets + email</td><td class="p">Flexible</td><td class="p">Flexible</td><td class="p">Flexible</td><td class="n">None</td><td class="n">No</td></tr>
+              <tr><td><strong>Merlin</strong></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Built in</td><td class="y">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rs-who tp-who"><span>What was missing</span>Nobody owned the handoffs: the moment an estimate becomes an order, an order becomes a delivery, and a delivery becomes an invoice.</p>
+      </div>
+    </section>
+
+    <!-- UNIQUE FEATURES (template: tinted band, centred heading, arrow list) -->
+    <section class="tp-center">
+      <div class="wrap">
+        <div class="tp-band">
+          <span class="label"><b>11</b> Unique features</span>
+          <h2>What makes Merlin different</h2>
+          <ul class="tp-arrows is-acc">
+            <li>Agents and Approvals aren't a section of the product; they're a layer across all of it, wherever the work happens.</li>
+            <li>Every record opens without losing your place: preview on hover, side panel on click, full page only if needed.</li>
+            <li>Every AI suggestion links back to its source, and anything that costs money waits for a human yes.</li>
+            <li>Site updates by voice: hold to talk, and Merlin reads back what it understood before saving.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER PERSONA (template: profile column + details) -->
+    <section id="define">
+      <div class="wrap">
+        <span class="label"><b>12</b> User persona</span>
+        <h2>Who we're designing for</h2>
+        <div class="tp-persona">
+          <div class="tp-pside">
+            <span class="tp-av" style="--c:#f4d77e">RM</span>
+            <h3>Rohan Mehta</h3>
+            <p class="tp-role">Project Manager · primary persona</p>
+            <h4>About</h4>
+            <ul class="tp-facts"><li>Age 38</li><li>General contractor, 120 people</li><li>Runs 6 jobs at once</li><li>Works from site, truck and office</li></ul>
+            <p class="tp-traits">Organised · Busy · Practical · Hands-on</p>
+          </div>
+          <div class="tp-pmain">
+            <h4>Description</h4>
+            <p>A project manager who has spent fifteen years building schools, offices and apartment blocks, and who spends more of his day on the phone than on site.</p>
+            <h4>A day in his life</h4>
+            <p>Rohan starts every morning by piecing together what happened yesterday from WhatsApp photos, missed calls, supplier emails and a spreadsheet only he understands. By lunch he's found two problems: a window delivery that slipped a week and an invoice that's higher than the order. Both were knowable days ago. Neither reached him.</p>
+            <div class="tp-pcols">
+              <div><h4>Goals</h4><ul><li>Spot delays before they hit the schedule</li><li>Know who can unblock each task</li><li>Protect the margin on every job</li></ul></div>
+              <div><h4>Pain points</h4><ul><li>Status scattered across email, calls and sheets</li><li>Same data typed three times</li><li>Learns about problems too late</li></ul></div>
+              <div><h4>Motivations</h4><ul><li>Deliver on time and be trusted with bigger jobs</li><li>Go home without the phone ringing</li></ul></div>
+            </div>
+            <div class="tp-pquote">“Don't give me another dashboard. Tell me the three things I need to deal with today.”</div>
+          </div>
+        </div>
+        <div class="grid g2">
           <div class="card persona" style="grid-template-columns:1fr">
             <div><div class="avatar" style="--c:#a074b7">AS</div><h3 style="margin-top:12px">Anita, Procurement Lead</h3><p class="meta">Participant #2 · modular manufacturer · 200+ open orders</p><p class="say">“Half my job is asking ‘where is it?’”</p></div>
             <div><h4>What we saw</h4><ul><li>Re-types every order from the estimate into a spreadsheet</li><li>Supplier dates live in her inbox</li><li>A late change on a drawing ripples into the whole schedule</li></ul></div>
@@ -955,16 +1282,14 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="wrap read split" style="margin-top:64px">
-        <div class="sec-head">
-          <h2>Customer journey: one project, from won to paid</h2>
-        </div>
-        <div class="sec-body">
-          <p>Following one project from the moment it's won to the moment everyone is paid: what Rohan does, thinks and feels at each stage, and where the opportunities are. The dips in the line are the most frustrating moments.</p>
-        </div>
-      </div>
+    <!-- TASK MAPPING (template: table) -->
+    <section>
       <div class="wrap">
+        <span class="label"><b>13</b> Task mapping</span>
+        <h2>One project, from won to paid</h2>
+        <p class="tp-intro">Following one project from the moment it's won to the moment everyone is paid: what Rohan does, thinks and feels at each stage, and where the opportunities are. The dips in the line are the most frustrating moments.</p>
         <div class="journey" tabindex="0" aria-label="Journey map of one purchase order, scroll sideways on small screens">
           <div class="jgrid">
             <div class="rh">Stage</div><div class="stage">1 · Win &amp; estimate</div><div class="stage">2 · Buy materials</div><div class="stage">3 · Track deliveries</div><div class="stage">4 · Build on site</div><div class="stage">5 · Bill &amp; get paid</div>
@@ -982,55 +1307,42 @@
           </div>
         </div>
       </div>
-
-      <div class="wrap read split" style="margin-top:64px">
-        <div class="sec-head">
-          <h2>The solution</h2>
-        </div>
-        <div class="sec-body">
-          <p>The research pointed to one idea: teams don't need more features, they need the work to come to them. That became six parts of the solution.</p>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="grid g3">
-          <div class="card"><h3>🗂 One shared record</h3><p>Every estimate, order, delivery and invoice lives in one place, so nothing is typed twice and nobody works from an old copy.</p></div>
-          <div class="card"><h3>📥 The work comes to you</h3><p>Open Merlin and see the three things that need you today, not a wall of dashboards.</p></div>
-          <div class="card"><h3>✦ AI that does the chasing</h3><p>Agents follow up with suppliers and match invoices, and every suggestion links back to its source.</p></div>
-          <div class="card"><h3>✋ People approve</h3><p>Anything that costs money or leaves the company waits for a human yes.</p></div>
-          <div class="card"><h3>🚦 Problems surface early</h3><p>Delays and variances are flagged while there's still time to act, not weeks later.</p></div>
-          <div class="card"><h3>🧤 Built for the site</h3><p>Hold a button and talk. Merlin files the update for everyone who needs it.</p></div>
-        </div>
-      </div>
     </section>
 
-    <!-- IDEATE -->
+    <!-- TASKFLOWS (template: flow of boxes) -->
     <section>
-      <div class="wrap read split">
-        <div class="sec-head">
-          <span class="label"><b>05</b> Structure</span>
-          <h2>Structure: one lifecycle, three pillars</h2>
-        </div>
-        <div class="sec-body">
-          <p>With so many features, the hardest question was where things should live. I ran an open card sort with users from each role. They grouped the cards by stage of the project, not by department, which gave the product its backbone: three pillars that follow the project lifecycle, sharing one record. Agents and Approvals didn't belong to any one group, so they became a layer across the whole product.</p>
-        </div>
-      </div>
       <div class="wrap">
+        <span class="label"><b>14</b> Structure &amp; task flow</span>
+        <h2>One lifecycle, three pillars</h2>
+        <p class="tp-intro">With so many features, the hardest question was where things should live. I ran an open card sort with users from each role. They grouped the cards by stage of the project, not by department, which gave the product its backbone: three pillars that follow the project lifecycle, sharing one record. Agents and Approvals didn't belong to any one group, so they became a layer across the whole product.</p>
         <div class="grid g3">
           <div class="card"><span class="tag">Design &amp; Sales</span><h3>Win and price the job</h3><p>Leads, estimate, AI takeoff, proposal, change order, contract</p></div>
           <div class="card"><span class="tag">Operations</span><h3>Buy, deliver and build</h3><p>Schedule, purchase order, supplier quotes, deliveries, inventory, site update, crew</p></div>
           <div class="card"><span class="tag">Finance</span><h3>Bill and get paid</h3><p>Invoices, 3-way match, budget vs actual, profit per job, billing, cash flow</p></div>
         </div>
+        <h3 class="tp-sub">Main task flow: one purchase order, from estimate to payment</h3>
+        <ol class="tp-flow">
+          <li><b>Open project</b>Home → needs you</li>
+          <li><b>Estimate</b>AI takeoff from drawings</li>
+          <li><b>Review takeoff</b>Approve or edit</li>
+          <li><b>Create orders</b>From the estimate</li>
+          <li><b>Approve &amp; send</b>Human yes</li>
+          <li class="ag"><b>Supplier confirms</b>✦ Agent chases late suppliers</li>
+          <li class="ag"><b>Delivery on site</b>✦ Agent files the voice update</li>
+          <li class="ag"><b>Invoice arrives</b>✦ Agent matches it automatically</li>
+          <li><b>Variance?</b>Only then: ask a human</li>
+          <li><b>Paid</b>Profit updates live</li>
+        </ol>
+        <p class="tp-flownote">Every step happens on the same record. The dashed boxes are where Merlin's agents do the work people used to do by hand.</p>
       </div>
+    </section>
 
-      <div class="wrap read split" style="margin-top:64px">
-        <div class="sec-head">
-          <h2>Iteration: earning trust in AI</h2>
-        </div>
-        <div class="sec-body">
-          <p>The biggest lesson from testing. The first version of "Ask Merlin" did what we assumed people wanted: it read the drawing and updated the budget automatically. Every estimator stopped and asked <em>“where did that number come from?”</em>, then redid it by hand. So I redesigned it around evidence and consent.</p>
-        </div>
-      </div>
+    <!-- SKETCHES & ITERATION -->
+    <section>
       <div class="wrap">
+        <span class="label"><b>15</b> Iteration</span>
+        <h2>Earning trust in AI</h2>
+        <p class="tp-intro">The biggest lesson from testing. The first version of "Ask Merlin" did what we assumed people wanted: it read the drawing and updated the budget automatically. Every estimator stopped and asked <em>“where did that number come from?”</em>, then redid it by hand. So I redesigned it around evidence and consent.</p>
         <div class="iter">
           <figure class="bad">
             <div class="wf" aria-label="Wireframe of version 1: a single result card that says the budget was updated, with no link to the drawing">
@@ -1060,7 +1372,7 @@
     <section id="design">
       <div class="wrap read split">
         <div class="sec-head">
-          <span class="label"><b>06</b> Surface</span>
+          <span class="label"><b>16</b> Final designs</span>
           <h2>Final designs</h2>
         </div>
         <div class="sec-body">
@@ -1130,7 +1442,7 @@
     <section id="testing">
       <div class="wrap read split">
         <div class="sec-head">
-          <span class="label"><b>07</b> Testing</span>
+          <span class="label"><b>17</b> Testing</span>
           <h2>Usability testing</h2>
         </div>
         <div class="sec-body">
@@ -1162,7 +1474,7 @@
     <section id="impact">
       <div class="wrap read split">
         <div class="sec-head">
-          <span class="label"><b>08</b> Impact</span>
+          <span class="label"><b>18</b> Impact</span>
           <h2>Results</h2>
         </div>
         <div class="sec-body">
@@ -1190,7 +1502,7 @@
     <section>
       <div class="wrap read split">
         <div class="sec-head">
-          <span class="label"><b>09</b> Reflection</span>
+          <span class="label"><b>19</b> Reflection</span>
           <h2>What I learned</h2>
         </div>
         <div class="sec-body">
@@ -1202,6 +1514,14 @@
           </ul>
           <p>This case study shows my design process, from research to a shipped product, and how I make complex, high-stakes work feel calm.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- THANK YOU (template: closing) -->
+    <section class="tp-center tp-thanks">
+      <div class="wrap">
+        <h2>Thank you <em>for reading</em></h2>
+        <a class="back" href="index.html#work">← Back to work</a>
       </div>
     </section>
   </main>
