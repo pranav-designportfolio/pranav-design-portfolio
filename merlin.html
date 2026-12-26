@@ -933,10 +933,37 @@
     .ui .bm .ch b { font-size: 11px; }
     .ui .bm .u-acts { justify-content: flex-end; }
     .ui .okm { color: #2f6b40; }
+    .ui .kb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: start; }
+    .ui .kb .col { display: grid; gap: 8px; padding: 10px; border-radius: 8px; background: #efedf2; }
+    .ui .kb .col.won { background: #e6f4ec; }
+    .ui .kb .cd { display: grid; gap: 2px; padding: 10px 11px; border-radius: 7px; border: 1px solid var(--u-line); background: #fff; }
+    .ui .kb .cd.hi { border-color: #9fd0b2; box-shadow: 0 0 0 2px #ddf3e7; }
+    .ui .kb .cd b { font-size: 11.5px; }
+    .ui .kb .cd .ch { margin-top: 6px; }
+    .ui .kb .cd em { font-style: normal; font-weight: 600; font-size: 11.5px; }
+    .ui .nx { margin: 0 !important; font-size: 10.5px; color: var(--u-mu); line-height: 1.4; }
+    .ui .stp { display: flex; gap: 4px; }
+    .ui .stp span { padding: 3px 10px; border-radius: 999px; background: #efedf2; color: var(--u-mu); font-size: 10.5px; font-weight: 500; }
+    .ui .stp .ok { background: #ddf3e7; color: #2f6b40; }
+    .ui .stp .on { background: var(--u-pur); color: #fff; }
+    .ui .qt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+    .ui .tr.u-q { grid-template-columns: 1fr auto; }
+    .ui .tr.u-q span b { display: inline-block; min-width: 86px; margin-right: 8px; color: var(--u-mu); font-weight: 500; }
+    .ui .tr.u-q.add { margin: 0 -14px; padding: 8px 14px; background: var(--u-lav); }
+    .ui .tr.u-q.add span b { color: var(--u-pur); }
+    .ui .tr.u-q.more { color: var(--u-mu); font-style: italic; }
+    .ui .qtot { display: flex; justify-content: space-between; padding-top: 10px; border-top: 2px solid var(--u-ink); font-size: 12px; }
+    .ui .qtot b { font-size: 15px; }
+    .ui .qside { display: grid; gap: 10px; align-content: start; }
+    .ui .kpis.k2 { grid-template-columns: repeat(2, 1fr); }
+    .ui .okbar { padding: 10px 14px; border-radius: 8px; background: #ddf3e7; color: #2f6b40; font-size: 11.5px; font-weight: 500; }
+    .ui .tr.u-b { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    .ui .tr.u-b.over span:last-child { color: #c9523a; font-weight: 600; }
     .pd-uiband { padding-top: 72px; padding-bottom: 80px; }
     .pd-uilead { max-width: 620px; margin: 12px 0 40px !important; }
     .pd-cap2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0 80px; }
     .pd-cap2.is-top { margin: 0 0 36px; }
+    .pd-laptop + .pd-cap2.is-top { margin-top: 80px; }
     .pd-cap2 p { margin: 0 !important; font-size: 15px; }
     .pd-cap2 b { color: var(--gold); font-weight: 600; }
     .pd-onsite { margin-top: 24px; font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; }
@@ -1957,10 +1984,25 @@
   .ui .bm .ch b { font-size: calc(11 * var(--k)); }
   .ui .bm .u-acts { justify-content: flex-end; }
   .ui .okm { color: #2f6b40; }
+  .ui .kb { gap: calc(10 * var(--k)); }
+  .ui .kb .col { gap: calc(8 * var(--k)); padding: calc(10 * var(--k)); border-radius: calc(8 * var(--k)); }
+  .ui .kb .cd { padding: calc(10 * var(--k)) calc(11 * var(--k)); border-radius: calc(7 * var(--k)); }
+  .ui .kb .cd b, .ui .kb .cd em { font-size: calc(11.5 * var(--k)); }
+  .ui .kb .cd .ch { margin-top: calc(6 * var(--k)); }
+  .ui .nx { font-size: calc(10.5 * var(--k)); }
+  .ui .stp { gap: calc(4 * var(--k)); }
+  .ui .stp span { padding: calc(3 * var(--k)) calc(10 * var(--k)); font-size: calc(10.5 * var(--k)); }
+  .ui .qt, .ui .qside { gap: calc(12 * var(--k)); }
+  .ui .tr.u-q span b { min-width: calc(86 * var(--k)); margin-right: calc(8 * var(--k)); }
+  .ui .tr.u-q.add { margin: 0 calc(-14 * var(--k)); padding: calc(8 * var(--k)) calc(14 * var(--k)); }
+  .ui .qtot { padding-top: calc(10 * var(--k)); font-size: calc(12 * var(--k)); }
+  .ui .qtot b { font-size: calc(15 * var(--k)); }
+  .ui .okbar { padding: calc(10 * var(--k)) calc(14 * var(--k)); border-radius: calc(8 * var(--k)); font-size: calc(11.5 * var(--k)); }
   .pd-uiband { padding-top: calc(72 * var(--k)); padding-bottom: calc(80 * var(--k)); }
   .pd-uilead { max-width: calc(620 * var(--k)); margin: calc(12 * var(--k)) 0 calc(40 * var(--k)) !important; }
   .pd-cap2 { display: grid; grid-template-columns: 1fr 1fr; gap: calc(32 * var(--k)); margin: calc(32 * var(--k)) 0 calc(80 * var(--k)); }
   .pd-cap2.is-top { margin: 0 0 calc(36 * var(--k)); }
+  .pd-laptop + .pd-cap2.is-top { margin-top: calc(80 * var(--k)); }
   .pd-cap2 p { margin: 0 !important; font-size: calc(15 * var(--k)); }
   .pd-cap2 b { color: var(--gold); font-weight: 600; }
   .pd-onsite { margin-top: calc(24 * var(--k)); font-size: clamp(calc(24 * var(--k)), 2.4vw, calc(30 * var(--k))); font-weight: 500; }
@@ -2845,7 +2887,7 @@
       <div class="wrap">
         <div class="pd-band pd-uiband">
           <h2 class="pd-ov-h">User Interface</h2>
-          <p class="pd-uilead">Here is the final design, screen by screen, following one of Ryan's jobs along the ONE Flow, from the estimate to the P&amp;L.</p>
+          <p class="pd-uilead">Here is the final design, screen by screen, following one of Ryan's jobs along the ONE Flow, from the first lead to the P&amp;L.</p>
 
           <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
             <div class="u-side"><div class="u-brand"><i>M</i>Merlin</div><ul><li class="on">Home</li><li>Sales</li><li>Orders <em>3</em></li><li>Finance</li><li>Agents</li></ul><small>Pinned</small><ul><li>Riverside Residences</li><li>Harbour Point Offices</li></ul></div>
@@ -2867,7 +2909,22 @@
           </div></div><i class="base"></i></div>
           <div class="pd-cap2"><p><b>Home: the work comes to you.</b> Instead of a wall of dashboards, Ryan opens Merlin to the three decisions only he can make, with everything the agents handled overnight summarised beside them.</p><p>Quiet when on track, loud only when it matters: each item carries the reason, the source record and a one-click next step.</p></div>
 
-          <div class="pd-cap2 is-top"><p><b>Sales · Estimate &amp; Quote: AI takeoff that shows its work.</b> Merlin reads the drawing, highlights every wall and column it counted right on the plan, and explains what it found.</p><p>When the drawing and the estimate disagree, it flags the mismatch and asks before sending anything. Nothing that costs money leaves the company without a human yes.</p></div>
+          <div class="pd-cap2 is-top"><p><b>Sales · Lead &amp; Sale: the won job becomes the record.</b> Every lead moves across one board, from first enquiry to won. Each card carries the client, the scope and the drawings from day one.</p><p>When a deal is won, Merlin turns it into the job itself and hands it to estimating, so nobody starts from an email or a PDF. Everything that follows, from the quote to the P&amp;L, hangs off this one record.</p></div>
+          <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
+            <div class="u-side"><div class="u-brand"><i>M</i>Merlin</div><ul><li>Home</li><li class="on">Sales</li><li>Orders</li><li>Finance</li><li>Agents</li></ul><small>Sales</small><ul><li class="on">Pipeline</li><li>Estimates</li><li>Quotes</li></ul></div>
+            <div class="mn">
+              <div class="u-hd"><div><b class="t">Sales pipeline</b><small>14 open leads · $9.4M in play · this quarter</small></div><div class="tb"><span class="btn">Filter</span><span class="btn u-pri">+ New lead</span></div></div>
+              <div class="agentbar"><b>✦ Sales agent · Harbour Point Offices was won</b><small>Signed 2 hours ago</small><p>I've created the job record with the client, scope and 18 drawings, and sent it to estimating.</p><span class="btn u-pri">Open job</span></div>
+              <div class="kb">
+                <div class="col"><div class="ch"><b>Lead</b><i class="n">6</i></div><div class="cd"><b>Maple Court Townhomes</b><small>Lakeshore Homes</small><div class="ch"><em>$1.2M</em></div></div><div class="cd"><b>Northgate Clinic</b><small>Crestline Health</small><div class="ch"><em>$860K</em></div></div><div class="cd"><b>Pier 9 Retail</b><small>Bayfront Group</small><div class="ch"><em>$2.1M</em></div></div></div>
+                <div class="col"><div class="ch"><b>Qualified</b><i class="n">4</i></div><div class="cd"><b>Oakridge School Wing</b><small>Oakridge District</small><div class="ch"><em>$3.4M</em><span class="u-tag p">Site visit Fri</span></div></div><div class="cd"><b>Cedar Lofts</b><small>Urbanline Dev.</small><div class="ch"><em>$1.7M</em></div></div></div>
+                <div class="col"><div class="ch"><b>Estimating</b><i class="n">3</i></div><div class="cd"><b>Riverside Residences</b><small>Hollis &amp; Grant</small><div class="ch"><em>$2.48M</em><span class="u-tag a">Quote due Tue</span></div></div><div class="cd"><b>Elm St. Duplexes</b><small>Private client</small><div class="ch"><em>$640K</em></div></div></div>
+                <div class="col won"><div class="ch"><b>Won → Sale</b><i class="n">1</i></div><div class="cd hi"><b>Harbour Point Offices</b><small>Meridian Capital</small><div class="ch"><em>$3.9M</em><span class="u-tag g">Job created</span></div></div><p class="nx">Becomes a job with its scope, client and drawings. Next: estimate.</p></div>
+              </div>
+            </div>
+          </div></div><i class="base"></i></div>
+
+          <div class="pd-cap2 is-top"><p><b>Sales · Estimate: AI takeoff that shows its work.</b> Merlin reads the drawing, highlights every wall and column it counted right on the plan, and explains what it found.</p><p>When the drawing and the estimate disagree, it flags the mismatch and asks before sending anything. Nothing that costs money leaves the company without a human yes.</p></div>
           <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
             <div class="u-side"><div class="u-brand"><i>M</i>Merlin</div><ul><li>Home</li><li class="on">Sales</li><li>Orders</li><li>Finance</li><li>Agents</li></ul></div>
             <div class="mn">
@@ -2878,6 +2935,46 @@
                   <div class="u-lg"><span class="b">Load-bearing</span><span class="g">Non-load-bearing</span><span class="y">Columns</span><span class="r">Mismatch</span></div>
                 </div>
                 <div class="u-card askp"><b class="pc">✦ Ask Merlin</b><p>Scanned A-201. Detected 10 conditions, marked on the drawing:</p><dl><div><dt>Columns</dt><dd>7 EA</dd></div><div><dt>Load-bearing walls</dt><dd>184 LF</dd></div><div><dt>Non-load-bearing walls</dt><dd>236 LF</dd></div><div><dt>Doors</dt><dd>14 EA</dd></div></dl><p class="u-warn">⚠ Unit 2B on the drawing is 340 ft² larger than the scope in the estimate.</p><div class="u-chips"><span>✓ Estimate updated</span><span>✓ Quote drafted</span></div><p>Shall I send the updated quote to the builder?</p><div class="u-acts"><span class="btn">Review first</span><span class="btn u-pri">Send</span></div><a>View sources: A-201 rev C · Estimate v3 →</a></div>
+              </div>
+            </div>
+          </div></div><i class="base"></i></div>
+
+
+          <div class="pd-cap2 is-top"><p><b>Sales · Quote: built from the estimate, never re-typed.</b> Every quote line comes straight from the estimate, so the price the client sees is the price the estimator worked out.</p><p>When the client changes the scope, Merlin adds it as a change line and shows what it does to the margin. The quote only goes out with a human yes, and once it's accepted it becomes the budget.</p></div>
+          <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
+            <div class="u-side"><div class="u-brand"><i>M</i>Merlin</div><ul><li>Home</li><li class="on">Sales</li><li>Orders</li><li>Finance</li><li>Agents</li></ul><small>Sales</small><ul><li>Pipeline</li><li>Estimates</li><li class="on">Quotes</li></ul></div>
+            <div class="mn">
+              <div class="u-hd"><div><b class="t">Quote Q-118 · Riverside Residences</b><small>Hollis &amp; Grant · built from Estimate v3</small></div><div class="stp"><span class="ok">Estimate</span><span class="on">Quote</span><span>Accepted</span><span>Budget</span></div></div>
+              <div class="qt">
+                <div class="u-card qdoc"><div class="ch"><b>Quote lines</b><span class="u-tag p">From Estimate v3</span></div>
+                  <div class="tr u-q th"><span>Cost code · scope</span><span>Price</span></div><div class="tr u-q"><span><b>03 Concrete</b>Footings &amp; slab</span><span>$212,400</span></div><div class="tr u-q"><span><b>05 Steel</b>Frame &amp; connectors</span><span>$318,900</span></div><div class="tr u-q"><span><b>06 Timber</b>Glulam &amp; framing</span><span>$402,150</span></div><div class="tr u-q"><span><b>08 Windows</b>Windows &amp; doors</span><span>$186,300</span></div><div class="tr u-q"><span><b>09 Drywall</b>Walls &amp; ceilings</span><span>$141,700</span></div><div class="tr u-q add"><span><b>CO-1</b>Unit 2B · +340 ft²</span><span>$48,200</span></div><div class="tr u-q more"><span>+ 40 more lines from the estimate</span><span>$1,170,350</span></div>
+                  <div class="qtot"><span>Quote total</span><b>$2,480,000</b></div></div>
+                <div class="qside">
+                  <div class="kpis k2"><div><small>Margin</small><b>22.0%</b><em class="up">held after change</em></div><div><small>Valid until</small><b>30 Sep</b><em>14 days</em></div></div>
+                  <div class="why"><b>✦ Scope change added</b><p>The client approved Unit 2B at +340 ft² by email on Tuesday. I added it as change line CO-1 at the same margin.</p><a>View client email · A-201 rev C →</a></div>
+                  <dl><div><dt>Lines from estimate</dt><dd>46 of 46</dd></div><div><dt>Re-typed</dt><dd>0</dd></div><div><dt>On acceptance</dt><dd>Becomes the budget</dd></div></dl>
+                  <div class="u-acts"><span class="btn">Review first</span><span class="btn u-pri">Send quote</span></div>
+                </div>
+              </div>
+            </div>
+          </div></div><i class="base"></i></div>
+
+          <div class="pd-cap2 is-top"><p><b>Finance · Budget: the quote that was sold becomes the budget.</b> The moment the client accepts, every quote line turns into a budget line with its cost and margin. Nothing is copied into accounting by hand.</p><p>Merlin then drafts the work orders from the budget, so operations start from the same numbers sales sold, and the P&amp;L is always measured against them.</p></div>
+          <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
+            <div class="u-side"><div class="u-brand"><i>M</i>Merlin</div><ul><li>Home</li><li>Sales</li><li>Orders</li><li class="on">Finance</li><li>Agents</li></ul><small>Finance</small><ul><li class="on">Budgets</li><li>Profit per job</li><li>Bills to pay</li><li>Client billing</li></ul></div>
+            <div class="mn">
+              <div class="u-hd"><div><b class="t">Riverside Residences · Budget</b><small>Created from Quote Q-118 · accepted 4 Sep</small></div><div class="stp"><span class="ok">Quote</span><span class="ok">Accepted</span><span class="on">Budget</span><span>Work orders</span></div></div>
+              <div class="okbar">✓ Quote accepted. Budget created from 46 quote lines, nothing re-typed. Target margin 22.0%.</div>
+              <div class="fin">
+                <div class="u-card"><b>Budget by cost code</b>
+                  <div class="tr u-b th"><span>Cost code</span><span>Quoted</span><span>Budget cost</span><span>Committed</span></div><div class="tr u-b"><span><b>03 Concrete</b></span><span>$212,400</span><span>$195,400</span><span>$195,400</span></div><div class="tr u-b over"><span><b>05 Steel</b></span><span>$318,900</span><span>$293,400</span><span>$301,200</span></div><div class="tr u-b"><span><b>06 Timber</b></span><span>$402,150</span><span>$369,900</span><span>$262,600</span></div><div class="tr u-b"><span><b>08 Windows</b></span><span>$186,300</span><span>$171,400</span><span>$65,100</span></div><div class="tr u-b"><span><b>09 Drywall</b></span><span>$141,700</span><span>$130,400</span><span>$83,500</span></div><div class="tr u-b"><span><b>CO-1 Unit 2B</b></span><span>$48,200</span><span>$44,300</span><span>$0</span></div></div>
+                <div class="u-card bank"><div class="ch"><b>✦ Work orders drafted</b><span class="u-tag a">4 to issue</span></div>
+                  <div class="it"><p><b>WO-201</b> · Footings &amp; slab · crew A</p><span class="u-tag g">Ready</span></div>
+                  <div class="it"><p><b>WO-202</b> · Steel frame · Apex Fixings</p><span class="u-tag r">Over budget</span></div>
+                  <div class="it"><p><b>WO-203</b> · Glulam &amp; framing · Northline</p><span class="u-tag g">Ready</span></div>
+                  <div class="it"><p><b>WO-204</b> · Windows · ClearView</p><span class="u-tag g">Ready</span></div>
+                  <p class="nx">Every work order points back to its budget line, so its cost lands on the P&amp;L the moment it happens.</p>
+                  <div class="u-acts"><span class="btn">Review</span><span class="btn u-pri">Issue work orders</span></div></div>
               </div>
             </div>
           </div></div><i class="base"></i></div>
@@ -2903,7 +3000,7 @@
                 <div class="u-acts"><span class="btn">Ask supplier</span><span class="btn u-pri">Approve variance</span></div></div>
             </div>
           </div></div><i class="base"></i></div>
-          <div class="pd-cap2"><p><b>Orders · Ops: one row, one plain status line.</b> Each order moves from raised → received → matched → paid. Orders are created straight from the job's budget, so nothing is re-typed.</p><p>Matched rows stay quiet; a variance is the only solid colour on the screen. Clicking it opens a side panel with the reason and the source documents, and the list stays right where it was.</p></div>
+          <div class="pd-cap2"><p><b>Orders · Work order &amp; Ops: one row, one plain status line.</b> Each order moves from raised → received → matched → paid. Orders are created straight from the job's budget, so nothing is re-typed.</p><p>Matched rows stay quiet; a variance is the only solid colour on the screen. Clicking it opens a side panel with the reason and the source documents, and the list stays right where it was.</p></div>
 
           <div class="pd-cap2 is-top"><p><b>Finance · P&amp;L: profit while the job is still running.</b> Every cost lands on the project the moment it happens, so budget vs actual and margin update live, not weeks later at month-end.</p><p>The finance agent matches bank payments, invoices and orders automatically. The controller only reviews the exceptions, each with Merlin's reasoning and a confidence level.</p></div>
           <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
