@@ -506,8 +506,11 @@
     .pd-ov-solo { padding-bottom: 0; border-bottom: 0; }
     .pd-cmp { display: grid; gap: 40px; margin-top: 64px; }
     .pd-cmp > article { width: 55%; padding: 24px 24px 26px; border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 16px; background: var(--surface); }
-    .pd-cmp > article:nth-child(2) { margin-left: 27.5%; }
-    .pd-cmp > article:nth-child(3) { margin-left: 43%; }
+    .pd-cmp > article:nth-of-type(2) { margin-left: 27.5%; }
+    .pd-cmp > article:nth-of-type(3) { margin-left: 43%; }
+    .pd-crane-slot { position: relative; height: 0; margin-bottom: -40px; }
+    .pd-crane-slot .crane { position: absolute; top: 40px; left: 7%; width: 170px; margin: 0; }
+    @media (max-width: 899px) { .pd-crane-slot { display: none; } }
     .pd-cmp-hd { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
     .pd-logo { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 6px; font-size: 21px; font-weight: 700; line-height: 1; }
     .pd-logo-pc { background: #1b1d1f; overflow: hidden; }
@@ -1474,8 +1477,10 @@
   .pd-ov-solo { padding-bottom: 0; border-bottom: 0; }
   .pd-cmp { display: grid; gap: calc(40 * var(--k)); margin-top: calc(64 * var(--k)); }
   .pd-cmp > article { width: 55%; padding: calc(24 * var(--k)) calc(24 * var(--k)) calc(26 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: calc(16 * var(--k)); background: var(--surface); }
-  .pd-cmp > article:nth-child(2) { margin-left: 27.5%; }
-  .pd-cmp > article:nth-child(3) { margin-left: 43%; }
+  .pd-cmp > article:nth-of-type(2) { margin-left: 27.5%; }
+  .pd-cmp > article:nth-of-type(3) { margin-left: 43%; }
+  .pd-crane-slot { position: relative; height: 0; margin-bottom: calc(-40 * var(--k)); }
+  .pd-crane-slot .crane { position: absolute; top: calc(40 * var(--k)); left: 7%; width: calc(170 * var(--k)); margin: 0; }
   .pd-cmp-hd { display: flex; align-items: center; gap: calc(14 * var(--k)); padding-bottom: calc(16 * var(--k)); margin-bottom: calc(18 * var(--k)); border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
   .pd-logo { flex: none; display: grid; place-items: center; width: calc(42 * var(--k)); height: calc(42 * var(--k)); border-radius: calc(6 * var(--k)); font-size: calc(21 * var(--k)); font-weight: 700; line-height: 1; }
   .pd-logo-pc { background: #1b1d1f; overflow: hidden; }
@@ -2205,6 +2210,7 @@
             <b class="pd-cmp-k">Strengths:</b><ul><li>Field and document workflows</li><li>Widely known by contractors</li></ul>
             <b class="pd-cmp-k">Weakness:</b><ul><li>Weak on purchasing and accounting — money lives elsewhere</li><li>Records work; people still chase it</li></ul>
           </article>
+          <div class="pd-crane-slot" aria-hidden="true"></div>
           <article>
             <div class="pd-cmp-hd"><span class="pd-logo pd-logo-ns" aria-hidden="true"><img src="images/merlin/logo-netsuite.png" alt="" width="42" height="42"></span><div><b class="pd-cmp-n">NetSuite · ERPs</b><span class="pd-cmp-s">ERP software</span></div></div>
             <p><b>Construction ERPs:</b> Strong at purchasing, inventory and the general ledger.</p>
@@ -2814,7 +2820,7 @@
      Its rope lowers the yellow beam as you scroll down through the section and lifts it as you scroll back up,
      and the load swings a little with the speed of the scroll. */
   (function () {
-    var heads = [].slice.call(document.querySelectorAll('.pd-ov-l'));
+    var heads = [].slice.call(document.querySelectorAll('.pd-ov-l, .pd-crane-slot'));
     if (!heads.length) return;
     var SVG = '<svg class="crane" viewBox="0 0 230 330" aria-hidden="true" focusable="false"><g filter="url(#crane-rough)"><path class="c-l c-thin" d="M48 30 L224 38 M48 46 L224 46 L224 38 M48 46 L62 30.6 M62 30.6 L76 46 M76 46 L90 31.9 M90 31.9 L104 46 M104 46 L118 33.2 M118 33.2 L132 46 M132 46 L146 34.5 M146 34.5 L160 46 M160 46 L174 35.7 M174 35.7 L188 46 M188 46 L202 37 M202 37 L216 46 M216 46 L224 38 M34 30 L4 36 M34 46 L4 46 L4 36 M34 46 L22 33 M22 46 L10 35 M34 30 L41 6 L48 30 M41 6 L224 38 M41 6 L4 36"/><path class="c-l" d="M34 320 V36 M48 320 V36 M34 320 L48 302 L34 284 L48 266 L34 248 L48 230 L34 212 L48 194 L34 176 L48 158 L34 140 L48 122 L34 104 L48 86 L34 68 L48 50 M22 320 H60"/><path class="c-l c-fill" d="M5 47 H21 V62 H5 Z M48 47 H61 V58 H48 M146 46.5 H158 V51 H146 Z"/><g class="c-swing"><line class="c-l c-rope" x1="152" y1="51" x2="152" y2="65"/><g class="c-hang" transform="translate(0 14)"><path class="c-l" d="M152 51 V57 C152 62 145.5 62 145.5 57.5"/><path class="c-l c-thin" d="M152 59 L133 71 M152 59 L171 71"/><path class="c-load" d="M129 71 H175 V74 H155 V80 H175 V83 H129 V80 H149 V74 H129 Z"/></g></g></g><path class="c-l c-ground" d="M0 321.5 H230"/></svg>';
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2828,12 +2834,13 @@
     document.body.appendChild(defs);
 
     var items = heads.map(function (h) {
+      var slot = h.classList.contains('pd-crane-slot');
       var body = h.nextElementSibling;
-      if (!body || !body.classList.contains('pd-ov-t')) return null;
+      if (!slot && (!body || !body.classList.contains('pd-ov-t'))) return null;
       h.insertAdjacentHTML('beforeend', SVG);
       var svg = h.lastElementChild;
       return { h: h, body: body, box: h.parentElement, svg: svg, rope: svg.querySelector('.c-rope'),
-               hang: svg.querySelector('.c-hang'), swing: svg.querySelector('.c-swing'), on: false, L: -1 };
+               hang: svg.querySelector('.c-hang'), swing: svg.querySelector('.c-swing'), on: false, L: -1, slot: slot };
     }).filter(Boolean);
 
     // show a crane only where the story column is tall enough to leave room under the heading
@@ -2841,6 +2848,7 @@
       items.forEach(function (it) {
         it.svg.style.display = 'none';
         if (!wide.matches) { it.on = false; return; }
+        if (it.slot) { it.svg.style.display = ''; it.on = true; return; } // free-standing crane beside the competitor cards
         var room = it.body.offsetHeight - it.h.offsetHeight;
         it.svg.style.display = '';
         var need = it.svg.getBoundingClientRect().height + parseFloat(getComputedStyle(it.svg).marginTop);
