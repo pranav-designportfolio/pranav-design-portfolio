@@ -114,6 +114,20 @@
       -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
     /* the grid fades out at the end of the page */
     main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
+    /* ruler numbers along the left and top edges of the grid, like a blueprint; the numbers are added by the script below (5 squares = 100) */
+    .mh-rule { position: absolute; z-index: -1; left: 50%; margin-top: -260px; width: 100vw; transform: translateX(-50%); pointer-events: none;
+      font-family: var(--mono); font-size: 9px; line-height: 1; letter-spacing: .06em; color: rgba(255, 255, 255, .3); }
+    .mh-rule span { position: absolute; display: block; }
+    .mh-rule-y { left: 0; top: 0; width: 40px;
+      background-image: repeating-linear-gradient(rgba(255, 255, 255, .25) 0 1px, transparent 1px 100px), repeating-linear-gradient(rgba(255, 255, 255, .18) 0 1px, transparent 1px 20px);
+      background-size: 12px 100%, 6px 100%; background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(transparent, #000 420px); mask-image: linear-gradient(transparent, #000 420px); }
+    .mh-rule-y span { left: 15px; margin-top: 3px; }
+    .mh-rule-x { left: 0; right: 0; top: 220px; height: 20px;
+      background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .25) 0 1px, transparent 1px 100px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .18) 0 1px, transparent 1px 20px);
+      background-size: 100% 12px, 100% 6px; background-position: left bottom; background-repeat: no-repeat; }
+    .mh-rule-x span { top: 0; margin-left: 4px; }
+    @media (max-width: 760px) { .mh-rule { display: none; } }
     .hero .tldr { text-align: left; }
     /* hero scene: night-city photo whose top and edges fade into the page; the Merlin screen sits low,
        leaving the sky clear above it; a few of the city's own low buildings (cut from the same photo)
@@ -467,6 +481,19 @@
     -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
   /* the grid fades out at the end of the page */
   main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(360 * var(--k)); pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
+  /* ruler numbers along the left and top edges of the grid, like a blueprint; the numbers are added by the script below (5 squares = 100) */
+  .mh-rule { position: absolute; z-index: -1; left: 50%; margin-top: calc(-260 * var(--k)); width: 100vw; transform: translateX(-50%); pointer-events: none;
+    font-family: var(--mono); font-size: calc(9 * var(--k)); line-height: 1; letter-spacing: .06em; color: rgba(255, 255, 255, .3); }
+  .mh-rule span { position: absolute; display: block; }
+  .mh-rule-y { left: 0; top: 0; width: calc(40 * var(--k));
+    background-image: repeating-linear-gradient(rgba(255, 255, 255, .25) 0 1px, transparent 1px calc(100 * var(--k))), repeating-linear-gradient(rgba(255, 255, 255, .18) 0 1px, transparent 1px calc(20 * var(--k)));
+    background-size: calc(12 * var(--k)) 100%, calc(6 * var(--k)) 100%; background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, #000 calc(420 * var(--k))); mask-image: linear-gradient(transparent, #000 calc(420 * var(--k))); }
+  .mh-rule-y span { left: calc(15 * var(--k)); margin-top: calc(3 * var(--k)); }
+  .mh-rule-x { left: 0; right: 0; top: calc(220 * var(--k)); height: calc(20 * var(--k));
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .25) 0 1px, transparent 1px calc(100 * var(--k))), repeating-linear-gradient(90deg, rgba(255, 255, 255, .18) 0 1px, transparent 1px calc(20 * var(--k)));
+    background-size: 100% calc(12 * var(--k)), 100% calc(6 * var(--k)); background-position: left bottom; background-repeat: no-repeat; }
+  .mh-rule-x span { top: 0; margin-left: calc(4 * var(--k)); }
   .hero .tldr { text-align: left; }
   .hero { overflow-x: clip; }
   .hero .back, .hero h1, .mh-sub, .mh-tags, .mh-ctas { position: relative; z-index: 1; }
@@ -1295,6 +1322,29 @@
       main.addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(draw); });
       addEventListener('scroll', () => { if (cx && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
       main.addEventListener('pointerleave', () => { cx = 0; facts.style.setProperty('--ga', 0); });
+    })();
+    // grid ruler: numbers every 5 squares down the left edge and along the top of the grid
+    (() => {
+      const facts = document.querySelector('.mh-facts'), main = facts && facts.closest('main');
+      if (!main) return;
+      const rule = document.createElement('span');
+      rule.className = 'mh-rule';
+      rule.setAttribute('aria-hidden', 'true');
+      rule.innerHTML = '<span class="mh-rule-x"></span><span class="mh-rule-y"></span>';
+      facts.appendChild(rule);
+      const rx = rule.firstChild, ry = rule.lastChild;
+      let raf = 0;
+      const build = () => {
+        raf = 0;
+        const g = getComputedStyle(facts, '::before'), step = (parseFloat(g.backgroundSize) || 20) * 5;
+        const top = facts.getBoundingClientRect().top + parseFloat(g.marginTop), h = Math.max(0, main.getBoundingClientRect().bottom - top);
+        let xs = '', ys = '';
+        for (let i = 1; i * step < rule.offsetWidth - step / 2; i++) xs += '<span style="left:' + i * step + 'px">' + i * 100 + '</span>';
+        for (let i = 1; i * step < h; i++) ys += '<span style="top:' + i * step + 'px">' + i * 100 + '</span>';
+        rx.innerHTML = xs; ry.innerHTML = ys; ry.style.height = h + 'px';
+      };
+      new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(build); }).observe(main);
+      build();
     })();
   </script>
 </body>
