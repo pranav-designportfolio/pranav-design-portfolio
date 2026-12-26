@@ -632,22 +632,25 @@
     .pd-of .is-end b { color: var(--on-band); }
     .pd-of .is-end small { color: color-mix(in srgb, var(--on-band) 65%, transparent); }
     @media (max-width: 900px) { .pd-of { grid-template-columns: repeat(4, 1fr); } .pd-of li:nth-child(5) { border-left: 0; } .pd-of li:nth-child(n+5) { border-top: 1.5px solid color-mix(in srgb, var(--acc) 30%, var(--line)); } .pd-of li { padding: 16px 4px; } .pd-of b { font-size: 14px; } .pd-of small { font-size: 10px; } }
-    .pd-people { display: grid; gap: 24px; margin-top: 72px; }
-    .pd-pc { display: grid; grid-template-columns: 252px 1fr; gap: 18px; padding: 24px; border-radius: 14px; background: #ffab00; color: #111; }
-    .pd-pc .ph { position: relative; min-height: 318px; border-radius: 18px; overflow: hidden; background: #fff3d6; }
+    .pd-people { display: grid; gap: 40px; margin-top: 72px; }
+    .pd-pc { width: 70%; display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 14px; border-radius: 16px; background: #ffab00; color: #111; }
+    .pd-pc:nth-child(2) { margin-left: 15%; }
+    .pd-pc:nth-child(3) { margin-left: 30%; }
+    .pd-pc .ph { position: relative; min-height: 190px; border-radius: 12px; overflow: hidden; background: #fff3d6; }
     .pd-pc .ph img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-    .pd-pc .ph.is-av::before { content: ""; position: absolute; left: 50%; top: 24%; width: 30%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #1c1a14; }
-    .pd-pc .ph.is-av::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 72%; height: 34%; transform: translateX(-50%); border-radius: 50% 50% 0 0 / 80% 80% 0 0; background: #1c1a14; }
-    .pd-pc .ph.is-hair::before { width: 36%; border-radius: 50% 50% 42% 42%; }
-    .pd-pc .bd { padding: 28px 40px; border-radius: 18px; background: #fff; }
-    .pd-pc small { display: block; font-size: 17px; font-style: italic; color: #111; }
-    .pd-pc .nm { display: block; margin-top: 2px; font-size: 19px; font-weight: 700; color: #111; }
-    .pd-pc dl, .pd-pc ul { margin-top: 16px; padding-top: 16px; border-top: 1.5px solid #111; font-size: 17px; line-height: 1.6; }
-    .pd-pc dl div { display: flex; gap: 6px; }
+    .pd-pc .ph.is-av::before { content: ""; position: absolute; left: 50%; top: 26%; width: 36%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #1c1a14; }
+    .pd-pc .ph.is-av::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 84%; height: 28%; transform: translateX(-50%); border-radius: 50% 50% 0 0 / 80% 80% 0 0; background: #1c1a14; }
+    .pd-pc .ph.is-hair::before { width: 42%; border-radius: 50% 50% 42% 42%; }
+    .pd-pc .bd { padding: 18px 22px 20px; border-radius: 12px; background: #fff; }
+    .pd-pc small { display: block; font-size: 14px; font-style: italic; color: #111; }
+    .pd-pc .nm { display: block; margin-top: 1px; font-size: 16px; font-weight: 700; color: #111; }
+    .pd-pc dl, .pd-pc ul { margin-top: 12px; padding-top: 12px; border-top: 1.5px solid #111; font-size: 14.5px; line-height: 1.6; }
+    .pd-pc dl div { display: flex; gap: 5px; }
     .pd-pc dt { font-weight: 700; color: #111; }
     .pd-pc dd { color: #3d3d3d; }
-    .pd-pc ul { padding-left: 26px; color: #111; }
+    .pd-pc ul { padding-left: 20px; color: #111; }
     .pd-pc li::marker { font-size: .7em; }
+    @media (max-width: 899px) { .pd-people { gap: 24px; } .pd-pc, .pd-pc:nth-child(n) { width: auto; margin-left: 0; } }
     .pd-say { margin-top: 56px; padding: 30px 0; }
     .pd-say p { max-width: 860px; font-size: 16px; color: var(--on-band); }
     .pd-say b { color: var(--gold); font-weight: 600; }
@@ -1119,8 +1122,6 @@
       .pd-pc { grid-template-columns: 1fr; padding: 14px; }
       .pd-pc .ph { min-height: 0; aspect-ratio: 4 / 3; }
       .pd-pc .bd { padding: 22px 20px; }
-      .pd-pc small, .pd-pc dl, .pd-pc ul { font-size: 15px; }
-      .pd-pc .nm { font-size: 17px; }
       .pd-pc dl div { display: block; }
       .pd-pc dt, .pd-pc dd { display: inline; }
       .pd-pc dt { margin-right: 5px; }
@@ -1703,16 +1704,17 @@
   .pd-of li { gap: calc(6 * var(--k)); padding: calc(20 * var(--k)) calc(8 * var(--k)); }
   .pd-of b { font-size: calc(16 * var(--k)); }
   .pd-of small { font-size: calc(11.5 * var(--k)); }
-  .pd-people { gap: calc(24 * var(--k)); margin-top: calc(72 * var(--k)); }
-  .pd-pc { grid-template-columns: calc(252 * var(--k)) 1fr; gap: calc(18 * var(--k)); padding: calc(24 * var(--k)); border-radius: calc(14 * var(--k)); }
-  .pd-pc .ph, .pd-pc .bd { border-radius: calc(18 * var(--k)); }
-  .pd-pc .ph { min-height: calc(318 * var(--k)); }
-  .pd-pc .bd { padding: calc(28 * var(--k)) calc(40 * var(--k)); }
-  .pd-pc small, .pd-pc dl, .pd-pc ul { font-size: calc(17 * var(--k)); }
-  .pd-pc .nm { margin-top: calc(2 * var(--k)); font-size: calc(19 * var(--k)); }
-  .pd-pc dl, .pd-pc ul { margin-top: calc(16 * var(--k)); padding-top: calc(16 * var(--k)); }
-  .pd-pc dl div { gap: calc(6 * var(--k)); }
-  .pd-pc ul { padding-left: calc(26 * var(--k)); }
+  .pd-people { gap: calc(40 * var(--k)); margin-top: calc(72 * var(--k)); }
+  .pd-pc { grid-template-columns: calc(150 * var(--k)) 1fr; gap: calc(12 * var(--k)); padding: calc(14 * var(--k)); border-radius: calc(16 * var(--k)); }
+  .pd-pc .ph, .pd-pc .bd { border-radius: calc(12 * var(--k)); }
+  .pd-pc .ph { min-height: calc(190 * var(--k)); }
+  .pd-pc .bd { padding: calc(18 * var(--k)) calc(22 * var(--k)) calc(20 * var(--k)); }
+  .pd-pc small { font-size: calc(14 * var(--k)); }
+  .pd-pc dl, .pd-pc ul { font-size: calc(14.5 * var(--k)); }
+  .pd-pc .nm { margin-top: calc(1 * var(--k)); font-size: calc(16 * var(--k)); }
+  .pd-pc dl, .pd-pc ul { margin-top: calc(12 * var(--k)); padding-top: calc(12 * var(--k)); }
+  .pd-pc dl div { gap: calc(5 * var(--k)); }
+  .pd-pc ul { padding-left: calc(20 * var(--k)); }
   .pd-say { margin-top: calc(56 * var(--k)); padding: calc(30 * var(--k)) 0; }
   .pd-say p { max-width: calc(860 * var(--k)); font-size: calc(16 * var(--k)); color: var(--on-band); }
   .pd-say b { color: var(--gold); font-weight: 600; }
