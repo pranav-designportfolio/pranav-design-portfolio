@@ -112,17 +112,14 @@
     .mh-scene::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgb(17, 16, 12) 0%, rgb(17, 16, 12) 10%, rgba(17, 16, 12, .96) 22%, rgba(17, 16, 12, .82) 34%, rgba(17, 16, 12, .55) 45%, rgba(17, 16, 12, .25) 54%, transparent 62%); }
     .mh-screen, .mh-front { z-index: 2; }
     /* city in black and white; a coloured, brighter copy shows only in a soft circle around the mouse, like the building lights switching on.
-       The black-and-white front buildings get a matching hole there, so their soft shadow over the screen is never drawn twice (that made a dark patch). */
+       The copy is blended with "lighten", so it can only brighten: the front buildings' soft shadow over the screen is never doubled and nothing turns see-through. */
     @property --glow { syntax: '<number>'; inherits: true; initial-value: 0; }
     .mh-scene { --glow: 0; transition: --glow .45s ease; }
     .mh-scene.lit { --glow: 1; }
     .mh-scene .mh-city, .mh-scene .mh-front { filter: grayscale(1); }
-    .mh-scene .mh-lit { filter: brightness(1.75) saturate(1.6) contrast(1.05);
+    .mh-scene .mh-lit { filter: brightness(1.75) saturate(1.6) contrast(1.05); mix-blend-mode: lighten;
       -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, var(--glow)) 0%, rgba(0, 0, 0, calc(var(--glow) * .6)) 40%, transparent 100%); -webkit-mask-composite: source-in, source-in;
       mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, var(--glow)) 0%, rgba(0, 0, 0, calc(var(--glow) * .6)) 40%, transparent 100%); mask-composite: intersect, intersect; }
-    .mh-scene .mh-front:not(.mh-lit) {
-      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, calc(1 - var(--glow))) 0%, rgba(0, 0, 0, calc(1 - var(--glow) * .6)) 40%, #000 100%); -webkit-mask-composite: source-in, source-in;
-      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, calc(1 - var(--glow))) 0%, rgba(0, 0, 0, calc(1 - var(--glow) * .6)) 40%, #000 100%); mask-composite: intersect, intersect; }
     .mh-glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: var(--glow); background: radial-gradient(ellipse 20% 26.67% at var(--mx, 50%) var(--my, 60%), rgba(255, 196, 120, .28) 0%, rgba(255, 170, 90, .1) 50%, transparent 100%); }
     .mh-screen { position: absolute; left: 23%; top: 45.83%; width: 54%; height: auto; box-shadow: 0 0 80px rgba(170, 195, 255, .14); }
     section[id] { scroll-margin-top: 90px; }
