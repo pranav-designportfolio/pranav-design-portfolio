@@ -397,6 +397,7 @@
     .pd-ov-h { margin: 0; font-size: 24px; font-weight: 600 !important; color: var(--ink); }
     .pd-ov-h::after { content: ""; display: block; width: 40px; height: 1px; margin-top: 28px; background: var(--muted); }
     .pd .pd-ov-t p + p { margin-top: 32px; }
+    .pd-ov-art { margin-top: 40px; }
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
     .pd-ov-band .pd-ov-h::after { background: color-mix(in srgb, var(--on-band) 70%, transparent); }
@@ -1321,6 +1322,7 @@
   .pd-ov-h { margin: 0; font-size: calc(24 * var(--k)); font-weight: 600 !important; color: var(--ink); }
   .pd-ov-h::after { content: ""; display: block; width: calc(40 * var(--k)); height: 1px; margin-top: calc(28 * var(--k)); background: var(--muted); }
   .pd .pd-ov-t p + p { margin-top: calc(32 * var(--k)); }
+  .pd-ov-art { margin-top: calc(40 * var(--k)); }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
   .pd-ov-band .pd-ov-h::after { background: color-mix(in srgb, var(--on-band) 70%, transparent); }
@@ -1932,7 +1934,23 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-ov-row">
-          <h3 class="pd-ov-h">Project Overview</h3>
+          <div class="pd-ov-l">
+            <h3 class="pd-ov-h">Project Overview</h3>
+            <div class="pd-art pd-crane pd-ov-art">
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <path d="M10 186 H310"/>
+                <path d="M70 186 V40 H200 M70 40 L54 186 M70 40 L86 186 M70 58 L150 40"/>
+                <path d="M186 40 V70"/><rect class="g" x="179" y="70" width="15" height="12"/>
+                <rect x="120" y="120" width="70" height="66"/><rect x="190" y="104" width="86" height="82"/>
+                <rect class="s" x="132" y="134" width="16" height="12"/><rect class="s" x="160" y="134" width="16" height="12"/>
+                <rect class="s" x="202" y="118" width="16" height="12"/><rect class="s" x="226" y="118" width="16" height="12"/><rect class="s" x="250" y="118" width="16" height="12"/>
+                <rect class="s" x="202" y="140" width="16" height="12"/><rect class="s" x="226" y="140" width="16" height="12"/><rect class="s" x="250" y="140" width="16" height="12"/>
+              </svg>
+              <span class="pd-hand" style="right:10%;top:12%">where is it?</span>
+              <span class="pd-hand" style="left:46%;top:34%">which drawing?</span>
+              <span class="pd-hand" style="left:4%;top:44%">who approved?</span>
+            </div>
+          </div>
           <div class="pd-ov-t">
           <p>Construction teams run every job across five or six disconnected tools — a CRM, an estimating spreadsheet, email threads with suppliers, a project tool and an accounting system. Nothing talks to anything else, so people spend their day carrying information between tools instead of building.</p>
           <p>The goal of this project was to design Merlin from the ground up: one connected product that follows a building project from the first enquiry to the final payment, with AI that does the chasing — and people who stay in control.</p>
