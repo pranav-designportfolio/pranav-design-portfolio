@@ -574,7 +574,7 @@
     .pd-donut li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
     .pd .pd-donut > p { margin-top: 22px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
     @media (max-width: 560px) { .pd-donut-row { grid-template-columns: 1fr; gap: 22px; } .pd-donut svg { max-width: 190px; } }
-    .pd-bars > div { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+    .pd-bars > div { display: grid; grid-template-columns: calc(var(--lab, 220) * 1px) 1fr; align-items: center; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
     .pd-bars:not(.is-wide) > div { grid-template-columns: 130px 1fr; }
     .pd-bars span { text-align: right; }
     .pd-bars b { display: flex; align-items: center; gap: 10px; font-weight: 400; }
@@ -1592,7 +1592,7 @@
   .pd-donut li { position: relative; padding-left: calc(16 * var(--k)); font-size: calc(14 * var(--k)); line-height: 1.6; color: var(--ink); }
   .pd-donut li::before { content: ""; position: absolute; left: 0; top: .62em; width: calc(7 * var(--k)); height: calc(7 * var(--k)); border-radius: 50%; background: var(--c); }
   .pd .pd-donut > p { margin-top: calc(22 * var(--k)); font-size: calc(14 * var(--k)); line-height: 1.6; color: var(--ink-2); }
-  .pd-bars > div { display: grid; grid-template-columns: calc(220 * var(--k)) 1fr; align-items: center; gap: calc(12 * var(--k)); margin-top: calc(8 * var(--k)); font-size: calc(13 * var(--k)); color: var(--ink-2); }
+  .pd-bars > div { display: grid; grid-template-columns: calc(var(--lab, 220) * var(--k)) 1fr; align-items: center; gap: calc(12 * var(--k)); margin-top: calc(8 * var(--k)); font-size: calc(13 * var(--k)); color: var(--ink-2); }
   .pd-bars:not(.is-wide) > div { grid-template-columns: calc(130 * var(--k)) 1fr; }
   .pd-bars span { text-align: right; }
   .pd-bars b { display: flex; align-items: center; gap: calc(10 * var(--k)); font-weight: 400; }
@@ -2355,7 +2355,7 @@
           </figure>
           <figure class="pd-donut"><figcaption>When do you find out a job lost money?</figcaption><div class="pd-donut-row"><svg viewBox="0 0 220 220" aria-hidden="true"><path class="seg" fill="#7a4592" d="M110 6A104 104 0 0 1 142.14 208.91L128.54 167.06A60 60 0 0 0 110 50Z"/><path class="seg" fill="#bf9dd0" d="M139.67 201.3A96 96 0 0 1 28.94 58.56L59.34 77.85A60 60 0 0 0 128.54 167.06Z"/><path class="seg" fill="#ece2f3" d="M28.94 58.56A96 96 0 0 1 110 14L110 50A60 60 0 0 0 59.34 77.85Z"/><circle class="hub" cx="110" cy="110" r="52"/><circle class="hub-r" cx="110" cy="110" r="46"/><text class="pl lt" x="190.99" y="97.17" font-size="11">45%</text><text class="pl" x="48.37" y="157.81" font-size="11">39%</text><text class="pl" x="72.42" y="41.65" font-size="11">16%</text><text class="v" x="110" y="106" font-size="26">31</text><text class="u" x="110" y="126" font-size="11">responses</text></svg><ul><li style="--c:#7a4592">At month-end close · 45%</li><li style="--c:#bf9dd0">When the project ends · 39%</li><li style="--c:#ece2f3">While the job is running · 16%</li></ul></div><p>84% only find out at month-end or when the project ends. Just 16% see it while the job is still running, when they could still fix it.</p></figure>
           <figure class="pd-donut"><figcaption>How would you want AI to help?</figcaption><div class="pd-donut-row"><svg viewBox="0 0 220 220" aria-hidden="true"><path class="seg" fill="#7a4592" d="M110 6A104 104 0 1 1 9.27 135.86L51.89 124.92A60 60 0 1 0 110 50Z"/><path class="seg" fill="#bf9dd0" d="M17.02 133.87A96 96 0 0 1 48.81 36.03L71.75 63.77A60 60 0 0 0 51.89 124.92Z"/><path class="seg" fill="#ece2f3" d="M48.81 36.03A96 96 0 0 1 110 14L110 50A60 60 0 0 0 71.75 63.77Z"/><circle class="hub" cx="110" cy="110" r="52"/><circle class="hub-r" cx="110" cy="110" r="46"/><text class="pl lt" x="174.79" y="160.26" font-size="11">71%</text><text class="pl" x="35.82" y="85.9" font-size="11">18%</text><text class="pl" x="83.58" y="36.61" font-size="11">11%</text><text class="v" x="110" y="106" font-size="26">34</text><text class="u" x="110" y="126" font-size="11">responses</text></svg><ul><li style="--c:#7a4592">Suggest, I approve · 71%</li><li style="--c:#bf9dd0">No AI, thanks · 18%</li><li style="--c:#ece2f3">Let it act on its own · 11%</li></ul></div><p>71% want AI to suggest and wait for their yes. Only 11% would let it act on its own, so Merlin's agents ask before anything that costs money.</p></figure>
-          <figure class="pd-bars is-wide" style="--max:61"><figcaption>How do site updates reach the office?</figcaption>
+          <figure class="pd-bars is-wide" style="--max:61;--lab:130"><figcaption>How do site updates reach the office?</figcaption>
             <div style="--v:61"><span>Phone call</span><b><i></i><em>61%</em></b></div>
             <div style="--v:55"><span>WhatsApp / photos</span><b><i></i><em>55%</em></b></div>
             <div style="--v:21"><span>End-of-day form</span><b><i></i><em>21%</em></b></div>
