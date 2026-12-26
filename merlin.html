@@ -401,9 +401,9 @@
     .pd-ov-band .pd-ov-list { color: color-mix(in srgb, var(--on-band) 86%, transparent); }
     .pd-chev { margin-top: 32px; padding-left: 0; list-style: none; }
     .pd-chev li { position: relative; padding-left: 22px; }
-    .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 7px; height: 7px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
+    .pd-chev li::before { content: ""; position: absolute; left: 0; top: .52em; width: 9px; height: 10.5px; background: var(--ink); clip-path: polygon(0 0, 44% 0, 100% 50%, 44% 100%, 0 100%, 56% 50%); }
     .pd-ov-t .pd-chev { margin-top: 0; }
-    .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
+    .pd-ov-band .pd-chev li::before { background: var(--on-band); }
     .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
     .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 48px; padding: 28px 6px; background: var(--paper); border-radius: 14px; }
     .pd-think > div { padding: 0 18px; border-left: 1px solid var(--line); }
@@ -1373,9 +1373,9 @@
   .pd-ov-band .pd-ov-list { color: color-mix(in srgb, var(--on-band) 86%, transparent); }
   .pd-chev { margin-top: calc(32 * var(--k)); padding-left: 0; list-style: none; }
   .pd-chev li { position: relative; padding-left: calc(22 * var(--k)); }
-  .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: calc(7 * var(--k)); height: calc(7 * var(--k)); border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
+  .pd-chev li::before { content: ""; position: absolute; left: 0; top: .52em; width: calc(9 * var(--k)); height: calc(10.5 * var(--k)); background: var(--ink); clip-path: polygon(0 0, 44% 0, 100% 50%, 44% 100%, 0 100%, 56% 50%); }
   .pd-ov-t .pd-chev { margin-top: 0; }
-  .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
+  .pd-ov-band .pd-chev li::before { background: var(--on-band); }
   .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
   .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: calc(48 * var(--k)); padding: calc(28 * var(--k)) calc(6 * var(--k)); background: var(--paper); border-radius: calc(14 * var(--k)); }
   .pd-think > div { padding: 0 calc(18 * var(--k)); border-left: 1px solid var(--line); }
