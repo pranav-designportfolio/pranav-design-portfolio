@@ -116,7 +116,7 @@
     main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
     /* ruler numbers down the left and right edges of the grid, like a blueprint; the numbers are added by the script below (5 squares = 100) */
     .mh-rule { position: absolute; z-index: -1; left: 50%; margin-top: -260px; width: 100vw; transform: translateX(-50%); pointer-events: none;
-      font-family: var(--mono); font-size: 9px; line-height: 1; letter-spacing: .06em; color: rgba(255, 255, 255, .3); }
+      font-family: var(--mono); font-size: 9px; line-height: 1; letter-spacing: .06em; color: rgba(255, 255, 255, .16); }
     .mh-rule span { position: absolute; display: block; }
     .mh-rule-y { left: 0; top: 0; width: 40px;
       background-image: repeating-linear-gradient(rgba(255, 255, 255, .25) 0 1px, transparent 1px 100px), repeating-linear-gradient(rgba(255, 255, 255, .18) 0 1px, transparent 1px 20px);
@@ -481,7 +481,7 @@
   main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(360 * var(--k)); pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
   /* ruler numbers down the left and right edges of the grid, like a blueprint; the numbers are added by the script below (5 squares = 100) */
   .mh-rule { position: absolute; z-index: -1; left: 50%; margin-top: calc(-260 * var(--k)); width: 100vw; transform: translateX(-50%); pointer-events: none;
-    font-family: var(--mono); font-size: calc(9 * var(--k)); line-height: 1; letter-spacing: .06em; color: rgba(255, 255, 255, .3); }
+    font-family: var(--mono); font-size: calc(9 * var(--k)); line-height: 1; letter-spacing: .06em; color: rgba(255, 255, 255, .16); }
   .mh-rule span { position: absolute; display: block; }
   .mh-rule-y { left: 0; top: 0; width: calc(40 * var(--k));
     background-image: repeating-linear-gradient(rgba(255, 255, 255, .25) 0 1px, transparent 1px calc(100 * var(--k))), repeating-linear-gradient(rgba(255, 255, 255, .18) 0 1px, transparent 1px calc(20 * var(--k)));
