@@ -111,6 +111,12 @@
     /* dark shadow from the top of the scene melting into the sky behind the heading; it runs on behind the screen and front buildings */
     .mh-scene::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgb(17, 16, 12) 0%, rgb(17, 16, 12) 10%, rgba(17, 16, 12, .96) 22%, rgba(17, 16, 12, .82) 34%, rgba(17, 16, 12, .55) 45%, rgba(17, 16, 12, .25) 54%, transparent 62%); }
     .mh-screen, .mh-front { z-index: 2; }
+    /* city in black and white; a coloured, brighter copy shows only in a soft circle around the mouse, like the building lights switching on */
+    .mh-scene .mh-city, .mh-scene .mh-front { filter: grayscale(1); }
+    .mh-scene .mh-lit { filter: brightness(1.3) saturate(1.35); opacity: 0; transition: opacity .45s ease;
+      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 16% 21.33% at var(--mx, 50%) var(--my, 60%), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%); -webkit-mask-composite: source-in, source-in;
+      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 16% 21.33% at var(--mx, 50%) var(--my, 60%), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%); mask-composite: intersect, intersect; }
+    .mh-scene.lit .mh-lit { opacity: 1; }
     .mh-screen { position: absolute; left: 23%; top: 45.83%; width: 54%; height: auto; box-shadow: 0 0 80px rgba(170, 195, 255, .14); }
     section[id] { scroll-margin-top: 90px; }
 
@@ -716,8 +722,10 @@
         <p class="mh-sub">How I used research, journey mapping and testing to design Merlin, an AI-native platform that connects estimating, procurement, site work and finance for the teams who build real buildings.</p>
         <div class="mh-scene">
           <img class="mh-city" src="images/merlin/hero-city.webp" width="2880" height="2160" alt="" />
+          <img class="mh-city mh-lit" src="images/merlin/hero-city.webp" width="2880" height="2160" alt="" />
           <img class="mh-screen" src="images/merlin/hero-screen.webp" width="1800" height="1170" alt="The Merlin Expense Reports screen over a city at night" />
           <img class="mh-front" src="images/merlin/hero-front.webp" width="2880" height="2160" alt="" />
+          <img class="mh-front mh-lit" src="images/merlin/hero-front.webp" width="2880" height="2160" alt="" />
         </div>
         <dl class="mh-facts">
           <div><dt>Role</dt><dd>UX / Product Designer</dd></div>
@@ -1214,6 +1222,24 @@
     addEventListener('load', fit);
     fit();
   })();
+    // hero city glow: follows the mouse with a little easing
+    (() => {
+      const scene = document.querySelector('.mh-scene'), hero = scene && scene.closest('.hero');
+      if (!hero || !matchMedia('(hover: hover)').matches) return;
+      let tx = 50, ty = 60, x = 50, y = 60, raf = 0;
+      const tick = () => {
+        x += (tx - x) * .18; y += (ty - y) * .18;
+        scene.style.setProperty('--mx', x + '%'); scene.style.setProperty('--my', y + '%');
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > .05 ? requestAnimationFrame(tick) : 0;
+      };
+      hero.addEventListener('pointermove', (e) => {
+        const r = scene.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+        if (!scene.classList.contains('lit')) { x = tx; y = ty; scene.classList.add('lit'); }
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      hero.addEventListener('pointerleave', () => scene.classList.remove('lit'));
+    })();
   </script>
 </body>
 </html>
