@@ -658,6 +658,9 @@
     .pd-say p { max-width: 860px; font-size: 16px; color: var(--on-band); }
     .pd-say b { color: var(--gold); font-weight: 600; }
     .pd-say.is-green { --band: #009245; }
+    .pd-ov-h.is-yel { color: #f2ae40; }
+    .pd-ov-h.is-yel::after { height: 2px; background: #f2ae40; }
+    .pd-ov-row.pd-stepx, .pd-ov-row.pd-stepx:last-child { padding-bottom: 56px; border-bottom: 1.5px solid #f2ae40; }
     .pd-persona { display: grid; grid-template-columns: 300px 1fr; gap: 20px; margin-top: 32px; }
     .pd-portrait { position: relative; aspect-ratio: 1 / 1.05; overflow: hidden; background: color-mix(in srgb, var(--acc) 10%, var(--surface)); }
     .pd-portrait svg, .pd-emp-face svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
@@ -1545,6 +1548,7 @@
   .pd-band .pd-think p, .pd-think p { margin-top: calc(6 * var(--k)); font-size: calc(12.5 * var(--k)); line-height: 1.6; color: var(--ink-2); }
   .pd-ov-kicker { display: block; margin-bottom: calc(6 * var(--k)); font-size: calc(13 * var(--k)); color: var(--ink-2); }
   .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
+  .pd-ov-row.pd-stepx, .pd-ov-row.pd-stepx:last-child { padding-bottom: calc(56 * var(--k)); }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
   .pd-ov-band .pd-ov-h::after { background: color-mix(in srgb, var(--on-band) 70%, transparent); }
@@ -2391,8 +2395,8 @@
 
     <section id="research" class="pd">
       <div class="wrap">
-        <div class="pd-ov-row">
-          <div><small class="pd-ov-kicker">Step 1</small><h3 class="pd-ov-h">Empathize:</h3></div>
+        <div class="pd-ov-row pd-stepx">
+          <div><small class="pd-ov-kicker">Step 1</small><h3 class="pd-ov-h is-yel">Empathize:</h3></div>
           <div class="pd-ov-t">
           <p>First things first: I looked at the tools construction teams already use, then surveyed and interviewed people in different roles (sales and estimating, project managers, procurement, finance and site supervisors) to understand how a job really moves from one stage to the next, and where it gets stuck.</p>
           </div>
@@ -2543,7 +2547,12 @@
 
     <section id="define" class="pd">
       <div class="wrap">
-        <div class="pd-step"><div><small>Step 02 -</small><h2>Define:</h2></div><p>In the second step I turned the research into a clear picture of who I'm designing for: a user persona, an empathy map and a customer journey map, and from those, a precise problem to solve.</p></div>
+        <div class="pd-ov-row pd-stepx">
+          <div><small class="pd-ov-kicker">Step 2</small><h3 class="pd-ov-h is-yel">Define:</h3></div>
+          <div class="pd-ov-t">
+          <p>In the second step I turned the research into a clear picture of who I'm designing for: a user persona, an empathy map and a customer journey map, and from those, a precise problem to solve.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2657,7 +2666,12 @@
 
     <section class="pd">
       <div class="wrap">
-        <div class="pd-step"><div><small>Step 03 -</small><h2>Ideate:</h2></div><p>In the most creative step of the process I came up with the solution and turned it into structure: card sorting, user flows and an information architecture, followed by sketches, low-fidelity and mid-fidelity wireframes.</p></div>
+        <div class="pd-ov-row pd-stepx">
+          <div><small class="pd-ov-kicker">Step 3</small><h3 class="pd-ov-h is-yel">Ideate:</h3></div>
+          <div class="pd-ov-t">
+          <p>In the most creative step of the process I came up with the solution and turned it into structure: card sorting, user flows and an information architecture, followed by sketches, low-fidelity and mid-fidelity wireframes.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2812,7 +2826,12 @@
 
     <section id="design" class="pd">
       <div class="wrap">
-        <div class="pd-step"><div><small>Step 04 -</small><h2>Prototype:</h2></div><p>This section defines how the product looks and feels: the visual design. I built a design system first, then designed every screen from it, including the patterns for how AI talks to people.</p></div>
+        <div class="pd-ov-row pd-stepx">
+          <div><small class="pd-ov-kicker">Step 4</small><h3 class="pd-ov-h is-yel">Prototype:</h3></div>
+          <div class="pd-ov-t">
+          <p>This section defines how the product looks and feels: the visual design. I built a design system first, then designed every screen from it, including the patterns for how AI talks to people.</p>
+          </div>
+        </div>
         <div class="pd-row pd-gap">
           <h2 class="pd-ov-h">Design System</h2>
           <p>I wanted a calm, expandable design system that works across web and mobile, for people in an office and people on a muddy site. The language needed to feel trustworthy and quiet (loud only when something needs a decision) and follow standard practices for usability and accessibility.</p>
@@ -3066,7 +3085,12 @@
 
     <section id="testing" class="pd">
       <div class="wrap">
-        <div class="pd-step"><div><small>Step 05 -</small><h2>Test:</h2></div><p>I tested clickable prototypes with real users doing real tasks (project managers, procurement leads, finance controllers and site supervisors) in short rounds alongside engineering. Every round changed the design.</p></div>
+        <div class="pd-ov-row pd-stepx">
+          <div><small class="pd-ov-kicker">Step 5</small><h3 class="pd-ov-h is-yel">Test:</h3></div>
+          <div class="pd-ov-t">
+          <p>I tested clickable prototypes with real users doing real tasks (project managers, procurement leads, finance controllers and site supervisors) in short rounds alongside engineering. Every round changed the design.</p>
+          </div>
+        </div>
         <div class="pd-nums"><div><b>12</b><span>Participants across 4 roles</span></div><div><b>3</b><span>Rounds of testing</span></div><div><b>5</b><span>Core tasks per session</span></div><div><b>40</b><span>Minutes per session, think-aloud</span></div></div>
         <div class="pd-scroll" tabindex="0" aria-label="Usability testing results, scroll sideways on small screens">
           <div class="pd-table">
