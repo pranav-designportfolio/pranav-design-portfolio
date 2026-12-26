@@ -441,9 +441,11 @@
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
     .pd-ov-band .pd-ov-h::after { background: color-mix(in srgb, var(--on-band) 70%, transparent); }
+    .pd-band .pd-ov-h { color: var(--on-band); }
+    .pd-band .pd-ov-h::after { background: color-mix(in srgb, var(--on-band) 70%, transparent); }
     .pd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .pd-chips span { padding: 5px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 12%, transparent); font-size: 13px; color: var(--ink); }
-    .pd-row { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+    .pd-row { display: grid; grid-template-columns: 2fr 3fr; gap: 56px; align-items: start; }
     .pd-row.pd-mid { align-items: center; }
     .pd-gap { margin-top: 64px; }
     .pd-band { position: relative; isolation: isolate; padding: 64px 0; color: var(--on-band); }
@@ -596,28 +598,28 @@
     .pd-bubbles p:nth-child(4) { margin-left: 8%; }
     .pd-bubbles p:nth-child(5) { margin-top: -18px; }
     .pd-bubbles p:nth-child(6) { margin: 22px 0 0 18%; }
-    .pd-learn { row-gap: 40px; }
-    .pd-learn .pd-bubbles { grid-template-columns: 1fr; gap: 28px; margin: 0; }
-    .pd .pd-learn .pd-bubbles p:nth-child(n) { margin: 0; border-radius: 16px; font-size: 15px; }
-    .pd-learn .pd-bubbles p::after { left: -11px; top: 50%; bottom: auto; width: 12px; height: 22px; transform: translateY(-50%); border-radius: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); z-index: 0; }
-    .pd-learn { position: relative; --learn-line: color-mix(in srgb, var(--ink) 34%, transparent); }
-    .pd-learn-art { display: flex; justify-content: center; align-self: center; }
-    .pd-learn-art svg { flex: none; width: 230px; height: auto; overflow: visible; }
-    .pd-learn-art .ol path, .pd-learn-art .bulb path { fill: none; stroke: color-mix(in srgb, var(--ink) 82%, transparent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .pd-learn-art .bulb path { stroke: var(--gold); }
-    .pd-learn-art .bulb path:first-child { fill: color-mix(in srgb, var(--gold) 22%, transparent); }
-    .pd-learn.js-learn .pd-learn-art .ol path, .pd-learn.js-learn .pd-learn-art .bulb path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out, fill-opacity .6s; }
-    .pd-learn.js-learn .pd-learn-art .bulb path { transition-delay: 1.4s; transition-duration: 1s; }
-    .pd-learn.is-drawn .pd-learn-art .ol path, .pd-learn.is-drawn .pd-learn-art .bulb path { stroke-dashoffset: 0; }
-    .pd-learn-art .anc { fill: none; }
-    .pd-learn-art .glow { transform-box: fill-box; transform-origin: center; animation: learn-glow 3.2s ease-in-out infinite; }
+    .pd-outc { row-gap: 40px; }
+    .pd-outc .pd-bubbles { grid-template-columns: 1fr; gap: 28px; margin: 0; }
+    .pd .pd-outc .pd-bubbles p:nth-child(n) { margin: 0; border-radius: 16px; font-size: 15px; }
+    .pd-outc .pd-bubbles p::after { left: -11px; top: 50%; bottom: auto; width: 12px; height: 22px; transform: translateY(-50%); border-radius: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); z-index: 0; }
+    .pd-outc { position: relative; --learn-line: color-mix(in srgb, var(--ink) 34%, transparent); }
+    .pd-outc-art { display: flex; justify-content: center; align-self: center; }
+    .pd-outc-art svg { flex: none; width: 150px; height: auto; overflow: visible; }
+    .pd-outc-art .ol path, .pd-outc-art .bulb path { fill: none; stroke: color-mix(in srgb, var(--ink) 82%, transparent); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+    .pd-outc-art .bulb path { stroke: var(--gold); }
+    .pd-outc-art .bulb path:first-child { fill: color-mix(in srgb, var(--gold) 22%, transparent); }
+    .pd-outc.js-learn .pd-outc-art .ol path, .pd-outc.js-learn .pd-outc-art .bulb path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out, fill-opacity .6s; }
+    .pd-outc.js-learn .pd-outc-art .bulb path { transition-duration: 1.4s; }
+    .pd-outc.is-drawn .pd-outc-art .ol path, .pd-outc.is-drawn .pd-outc-art .bulb path { stroke-dashoffset: 0; }
+    .pd-outc-art .anc { fill: none; }
+    .pd-outc-art .glow { transform-box: fill-box; transform-origin: center; animation: learn-glow 3.2s ease-in-out infinite; }
     @keyframes learn-glow { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
-    .pd-learn-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .pd-learn-links path { fill: none; stroke: var(--learn-line); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease; }
-    .pd-learn-links path { transition-delay: 2.2s; } .pd-learn-links path:nth-child(2) { transition-delay: 2.3s; } .pd-learn-links path:nth-child(3) { transition-delay: 2.4s; } .pd-learn-links path:nth-child(4) { transition-delay: 2.5s; } .pd-learn-links path:nth-child(5) { transition-delay: 2.6s; } .pd-learn-links path:nth-child(6) { transition-delay: 2.7s; }
-    .pd-learn.is-drawn .pd-learn-links path { stroke-dashoffset: 0; }
-    @media (prefers-reduced-motion: reduce) { .pd-learn-art .glow { animation: none; } .pd-learn-links path, .pd-learn.js-learn .pd-learn-art .ol path, .pd-learn.js-learn .pd-learn-art .bulb path { transition: none; stroke-dashoffset: 0; } }
-    @media (max-width: 900px) { .pd-learn { row-gap: 28px; } .pd-learn-links { display: none; } .pd-learn-art svg { width: 190px; } .pd-learn .pd-bubbles { padding-left: 11px; } }
+    .pd-outc-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .pd-outc-links path { fill: none; stroke: var(--learn-line); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease; }
+    .pd-outc-links path { transition-delay: 1.2s; } .pd-outc-links path:nth-child(2) { transition-delay: 1.3s; } .pd-outc-links path:nth-child(3) { transition-delay: 1.4s; } .pd-outc-links path:nth-child(4) { transition-delay: 1.5s; } .pd-outc-links path:nth-child(5) { transition-delay: 1.6s; } .pd-outc-links path:nth-child(6) { transition-delay: 1.7s; }
+    .pd-outc.is-drawn .pd-outc-links path { stroke-dashoffset: 0; }
+    @media (prefers-reduced-motion: reduce) { .pd-outc-art .glow { animation: none; } .pd-outc-links path, .pd-outc.js-learn .pd-outc-art .ol path, .pd-outc.js-learn .pd-outc-art .bulb path { transition: none; stroke-dashoffset: 0; } }
+    @media (max-width: 900px) { .pd-outc { row-gap: 28px; } .pd-outc-links { display: none; } .pd-outc-art svg { width: 120px; } .pd-outc .pd-bubbles { padding-left: 11px; } }
     .pd-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 72px; align-items: start; }
     .pd-people > div { position: relative; padding: 52px 22px 24px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--acc) 40%, var(--line)); background: var(--surface); }
     .pd-face { position: absolute; left: 50%; top: -46px; width: 72px; height: 72px; transform: translateX(-50%); border-radius: 50%; background: var(--gold); overflow: hidden; }
@@ -1492,7 +1494,7 @@
   .pd-ov-band .pd-ov-h::after { background: color-mix(in srgb, var(--on-band) 70%, transparent); }
   .pd-chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--k)); margin-top: calc(18 * var(--k)); }
   .pd-chips span { padding: calc(5 * var(--k)) calc(14 * var(--k)); border-radius: calc(999 * var(--k)); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 12%, transparent); font-size: calc(13 * var(--k)); color: var(--ink); }
-  .pd-row { display: grid; grid-template-columns: calc(300 * var(--k)) 1fr; gap: calc(56 * var(--k)); align-items: start; }
+  .pd-row { display: grid; grid-template-columns: 2fr 3fr; gap: calc(56 * var(--k)); align-items: start; }
   .pd-row.pd-mid { align-items: center; }
   .pd-gap { margin-top: calc(64 * var(--k)); }
   .pd-band { position: relative; isolation: isolate; padding: calc(64 * var(--k)) 0; color: var(--on-band); }
@@ -1638,11 +1640,11 @@
   .pd-bubbles p:nth-child(4) { margin-left: 8%; }
   .pd-bubbles p:nth-child(5) { margin-top: calc(-18 * var(--k)); }
   .pd-bubbles p:nth-child(6) { margin: calc(22 * var(--k)) 0 0 18%; }
-  .pd-learn { row-gap: calc(40 * var(--k)); }
-  .pd-learn .pd-bubbles { grid-template-columns: 1fr; gap: calc(28 * var(--k)); margin: 0; }
-  .pd .pd-learn .pd-bubbles p:nth-child(n) { margin: 0; border-radius: calc(16 * var(--k)); font-size: calc(15 * var(--k)); }
-  .pd-learn .pd-bubbles p::after { left: calc(-11 * var(--k)); top: 50%; bottom: auto; width: calc(12 * var(--k)); height: calc(22 * var(--k)); transform: translateY(-50%); border-radius: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); z-index: 0; }
-  .pd-learn-art svg { width: calc(230 * var(--k)); }
+  .pd-outc { row-gap: calc(40 * var(--k)); }
+  .pd-outc .pd-bubbles { grid-template-columns: 1fr; gap: calc(28 * var(--k)); margin: 0; }
+  .pd .pd-outc .pd-bubbles p:nth-child(n) { margin: 0; border-radius: calc(16 * var(--k)); font-size: calc(15 * var(--k)); }
+  .pd-outc .pd-bubbles p::after { left: calc(-11 * var(--k)); top: 50%; bottom: auto; width: calc(12 * var(--k)); height: calc(22 * var(--k)); transform: translateY(-50%); border-radius: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); z-index: 0; }
+  .pd-outc-art svg { width: calc(150 * var(--k)); }
   .pd-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--k)); margin-top: calc(72 * var(--k)); align-items: start; }
   .pd-people > div { position: relative; padding: calc(52 * var(--k)) calc(22 * var(--k)) calc(24 * var(--k)); border-radius: calc(12 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--acc) 40%, var(--line)); background: var(--surface); }
   .pd-face { position: absolute; left: 50%; top: calc(-46 * var(--k)); width: calc(72 * var(--k)); height: calc(72 * var(--k)); transform: translateX(-50%); border-radius: 50%; background: var(--gold); overflow: hidden; }
@@ -2416,30 +2418,22 @@
 
     <section class="pd">
       <div class="wrap">
-        <div class="pd-ov-row pd-ov-solo pd-ov-rule pd-learn">
+        <div class="pd-ov-row pd-ov-solo pd-ov-rule pd-outc">
           <h3 class="pd-ov-h">Learnings / Outcome:</h3>
           <div class="pd-ov-t">
           <p>After the survey I grouped the answers into a few clear outcomes. The problem was never a lack of software; it was the work <em>between</em> the software.</p>
           </div>
-          <div class="pd-learn-art">
-            <svg viewBox="0 0 220 250" aria-hidden="true">
+          <div class="pd-outc-art">
+            <svg viewBox="-34 -36 68 80" aria-hidden="true">
               <defs>
                 <radialGradient id="learn-glow"><stop offset="0" stop-color="#f4d77e" stop-opacity=".8"/><stop offset=".45" stop-color="#f4d77e" stop-opacity=".28"/><stop offset="1" stop-color="#f4d77e" stop-opacity="0"/></radialGradient>
               </defs>
-              <circle class="glow" cx="190" cy="42" r="42" fill="url(#learn-glow)"/>
-              <g class="ol">
-                <path pathLength="1" d="M6 248C14 222 24 200 44 190C58 183 64 176 66 164C68 152 60 146 56 136C46 116 46 90 58 74C72 54 100 46 122 54C140 60 150 76 150 92C150 98 148 102 152 108L158 118C156 121 152 122 150 122C152 126 151 130 148 132C150 136 148 140 144 142C140 146 132 144 128 148C122 154 126 162 134 162C140 162 144 158 144 152"/>
-                <path pathLength="1" d="M144 154C147 176 147 196 141 210C137 221 116 220 115 208C117 192 123 176 128 161M129 153C133 152 137 153 141 155"/>
-                <path pathLength="1" d="M40 222C70 214 98 220 115 214M142 212C152 210 162 208 170 211M44 236C82 231 130 236 172 227M152 172C178 180 198 204 210 248"/>
-                <path pathLength="1" d="M58 74C40 70 34 90 48 98C56 102 64 94 57 87M70 66C90 59 110 66 124 80"/>
-                <path pathLength="1" d="M80 108C70 106 69 124 81 125M127 95C131 92 137 92 141 95"/>
-              </g>
+              <circle class="glow" cx="0" cy="0" r="34" fill="url(#learn-glow)"/>
               <g class="bulb">
-                <path pathLength="1" d="M190 18C178 18 170 27 170 38C170 46 175 51 179 55C181 57 182 60 182 63H198C198 60 199 57 201 55C205 51 210 46 210 38C210 27 202 18 190 18Z"/>
-                <path pathLength="1" d="M185 62V50q0-5 5-5t5 5V62M182 68h16M184 73h12M187 78h6"/>
-                <path pathLength="1" d="M190 4v7M167 13l5 5M213 13l-5 5"/>
+                <path pathLength="1" d="M0 -19C-11 -19 -19 -11 -19 -1C-19 6 -15 10 -12 13C-9 16 -8 19 -8 22H8C8 19 9 16 12 13C15 10 19 6 19 -1C19 -11 11 -19 0 -19Z"/>
+                <path pathLength="1" d="M-5 22L-9 2a3 5 0 1 1 3 0a3 5 0 1 1 3 0a3 5 0 1 1 3 0a3 5 0 1 1 3 0a3 5 0 1 1 3 0a3 5 0 1 1 3 0L5 22M-8 25C-3 27 3 27 8 25M-8 28.5C-3 30.5 3 30.5 8 28.5M-7 32C-3 34 3 34 7 32M-4 35C-1 37.5 1 37.5 4 35"/>
               </g>
-              <circle class="anc" cx="213" cy="40" r="0.5"/>
+              <circle class="anc" cx="21" cy="-1" r="0.3"/>
             </svg>
           </div>
         <div class="pd-bubbles">
@@ -2457,7 +2451,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">User Interview &amp; Analysis:</h2>
+          <h2 class="pd-ov-h">User Interview &amp; Analysis:</h2>
           <p>Next I ran user interviews and sat with people while they did real work, watching a project manager plan a week, a procurement lead raise orders and a finance controller close the month. Here are three of the participants and what stood out.</p>
         </div>
         <div class="pd-people">
@@ -2478,7 +2472,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Persona:</h2>
+          <h2 class="pd-ov-h">Persona:</h2>
           <p>Creating a persona helped me imagine who I'm designing for. I listed his goals, frustrations, motivations and fears, based on the patterns across the interviews.</p>
         </div>
         <div class="pd-persona">
@@ -2505,7 +2499,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Empathy Map</h2>
+          <h2 class="pd-ov-h">Empathy Map</h2>
           <p>What does a typical day look like for Rohan? What does he say, think, do and feel, and where are those different from each other?</p>
         </div>
         <div class="pd-emap">
@@ -2550,7 +2544,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Customer Journey Map:</h2>
+          <h2 class="pd-ov-h">Customer Journey Map:</h2>
           <p>Now, following one project from the moment it's won to the moment everyone is paid: what does Rohan do, think and feel at each stage, and where are the opportunities?</p>
         </div>
         <div class="pd-scroll" tabindex="0" aria-label="Customer journey map, scroll sideways on small screens">
@@ -2570,7 +2564,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Story Board:</h2>
+          <h2 class="pd-ov-h">Story Board:</h2>
           <p>One scenario: the one we heard most often. A delivery slips, and nobody finds out until the crew is standing on site with nothing to install.</p>
         </div>
         <div class="pd-story">
@@ -2591,7 +2585,7 @@
 
     <section class="pd">
       <div class="wrap pd-row">
-        <h2 class="pd-h is-acc">Solution:</h2>
+        <h2 class="pd-ov-h">Solution:</h2>
         <ul class="pd-list">
           <li><strong>One shared record:</strong> every estimate, order, delivery and invoice lives in one place, so nothing is typed twice and nobody works from an old copy.</li>
           <li><strong>The work comes to you:</strong> open Merlin and see the three things that need you today, not a wall of dashboards.</li>
@@ -2604,7 +2598,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Card Sorting:</h2>
+          <h2 class="pd-ov-h">Card Sorting:</h2>
           <p>With so many features, the hardest question was where things should live. I wrote every feature and task on a card and ran an open card sort with users from each role, so the structure would follow how <em>they</em> think, not how the software was built.</p>
         </div>
         <div class="pd-board" aria-label="Sticky notes from the open card sort">
@@ -2627,7 +2621,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">User Flow:</h2>
+          <h2 class="pd-ov-h">User Flow:</h2>
           <p>Next, the main flow: one purchase order from the estimate to payment. Every step happens on the same record. The dotted boxes are where Merlin's agents do the work that people used to do by hand.</p>
         </div>
         <div class="pd-scroll" tabindex="0" aria-label="User flow, scroll sideways on small screens">
@@ -2654,7 +2648,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Information Architecture:</h2>
+          <h2 class="pd-ov-h">Information Architecture:</h2>
           <p>The information architecture follows the project lifecycle. Home always opens on what needs you today; every record (an order, an invoice, a supplier) opens in a side panel so you never lose your place.</p>
         </div>
         <div class="pd-scroll" tabindex="0" aria-label="Information architecture, scroll sideways on small screens">
@@ -2682,7 +2676,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Sketches:</h2>
+          <h2 class="pd-ov-h">Sketches:</h2>
           <p>Alongside the information architecture I sketched my ideas on the iPad, keeping the users' pain points and motivations in mind. I explored many directions for Home before landing on “what needs you today”.</p>
         </div>
         <div class="pd-sketch">
@@ -2698,7 +2692,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Low Fidelity Wireframes:</h2>
+          <h2 class="pd-ov-h">Low Fidelity Wireframes:</h2>
           <p>From the sketches I moved to low-fidelity wireframes and blocked out sections for each element. This is where I tested the big structural decision: a left sidebar versus a top bar for the main menu.</p>
         </div>
         <div class="pd-lofi">
@@ -2712,7 +2706,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Mid Fidelity Wireframes:</h2>
+          <h2 class="pd-ov-h">Mid Fidelity Wireframes:</h2>
           <p>The mid-fidelity wireframes added real content and real states: what an order looks like when everything is fine, and what it looks like when it needs attention. I tested these with users before adding any colour.</p>
         </div>
         <div class="pd-midfi">
@@ -2737,7 +2731,7 @@
       <div class="wrap">
         <div class="pd-step"><div><small>Step 04 -</small><h2>Prototype:</h2></div><p>This section defines how the product looks and feels: the visual design. I built a design system first, then designed every screen from it, including the patterns for how AI talks to people.</p></div>
         <div class="pd-row pd-gap">
-          <h2 class="pd-h">Design System</h2>
+          <h2 class="pd-ov-h">Design System</h2>
           <p>I wanted a calm, expandable design system that works across web and mobile, for people in an office and people on a muddy site. The language needed to feel trustworthy and quiet (loud only when something needs a decision) and follow standard practices for usability and accessibility.</p>
         </div>
       </div>
@@ -2785,7 +2779,7 @@
           </div>
         </div>
         <div class="pd-row pd-gap">
-          <h2 class="pd-h">Iconography</h2>
+          <h2 class="pd-ov-h">Iconography</h2>
           <div>
             <p>A simple outlined icon set for navigation, and filled icons only for status, so state is never confused with navigation.</p>
             <div class="pd-iconset">
@@ -2824,7 +2818,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-band pd-uiband">
-          <h2 class="pd-h">User Interface</h2>
+          <h2 class="pd-ov-h">User Interface</h2>
           <p class="pd-uilead">Here is the final design, screen by screen, following Rohan's project from the morning check-in to the final payment.</p>
 
           <div class="pd-laptop"><div class="scr"><div class="ui pd-fit" data-w="1000">
@@ -2952,7 +2946,7 @@
     <section class="pd">
       <div class="wrap">
         <div class="pd-row">
-          <h2 class="pd-h">Iteration: earning trust in AI</h2>
+          <h2 class="pd-ov-h">Iteration: earning trust in AI</h2>
           <p>The biggest lesson from testing. The first version of “Ask Merlin” did what we assumed people wanted: it read the drawing and updated the budget automatically. Every estimator stopped and asked, <strong><em>“where did that number come from?”</em></strong> and then redid it by hand. So I redesigned it around evidence and consent.</p>
         </div>
         <div class="pd-iter">
@@ -2968,7 +2962,7 @@
 
     <section id="impact" class="pd">
       <div class="wrap">
-        <h2 class="pd-h">Measuring the Impact</h2>
+        <h2 class="pd-ov-h">Measuring the Impact</h2>
         <p class="pd-lead2">I measured success against the problems we started with: time lost to chasing and re-typing, problems found too late, and whether people actually trusted the AI. Merlin's published customer story with <strong>Mandeville Modular</strong>, a modular builder, shows what connected workflows make possible.</p>
         <div class="pd-big"><div><b>18 → 1</b><span>days to close the monthly books</span><small>Mandeville Modular · published customer story</small></div><div class="dk"><b>94%</b><span>of manual tracking automated</span><small>Mandeville Modular · published customer story</small></div></div>
         <h3 class="pd-h3 is-acc">From usability testing (round 1 → round 3)</h3>
@@ -2980,7 +2974,7 @@
 
     <section class="pd">
       <div class="wrap pd-row">
-        <h2 class="pd-h">Learning:</h2>
+        <h2 class="pd-ov-h">Learning:</h2>
         <div class="pd-learn">
           <p>Before this project I thought the problem was that construction software was hard to use. The research showed something different: the tools were each fine on their own: <strong>the problem lived in the gaps between them</strong>. That changed what I designed: not better screens for each tool, but one connected product where information moves on its own.</p>
           <p><strong>Learn the language first.</strong> In a domain this deep (RFQs, submittals, cost codes, retainage), sitting with people on a factory floor taught me more than any competitor teardown.</p>
@@ -3282,13 +3276,13 @@
     })();
     // Learnings: curved lines run from the glowing bulb to the tail of every outcome bubble
     (() => {
-      const row = document.querySelector('.pd-learn');
-      const anc = row && row.querySelector('.pd-learn-art .anc');
+      const row = document.querySelector('.pd-outc');
+      const anc = row && row.querySelector('.pd-outc-art .anc');
       if (!anc) return;
       const bubbles = [...row.querySelectorAll('.pd-bubbles > p')];
       const NS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('class', 'pd-learn-links');
+      svg.setAttribute('class', 'pd-outc-links');
       svg.setAttribute('aria-hidden', 'true');
       const paths = bubbles.map(() => svg.appendChild(document.createElementNS(NS, 'path')));
       paths.forEach((p) => p.setAttribute('pathLength', '1'));
