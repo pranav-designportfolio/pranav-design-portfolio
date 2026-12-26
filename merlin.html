@@ -425,6 +425,7 @@
     .pd-think.js .on .dr { stroke-dashoffset: 0; }
     .pd-think.js .on .df { fill-opacity: 1; }
     .pd-think.js .on h4, .pd-think.js .on p { opacity: 1; transform: none; }
+    .pd-think.rs .dr, .pd-think.rs .df, .pd-think.rs h4, .pd-think.rs p { transition: none !important; }
     @media (max-width: 899px) {
       .pd-think { grid-template-columns: 1fr 1fr; gap: 36px 0; margin-top: 40px; padding: 24px 4px; }
       .pd-think > div { padding: 0 12px; border-left: 0; }
@@ -2903,11 +2904,17 @@
         card.querySelector('h4').style.transitionDelay = (base + 430) + 'ms';
         card.querySelector('p').style.transitionDelay = (base + 510) + 'ms';
       });
+      // plays every time the box comes into view, and resets once it has left the screen
       const io = new IntersectionObserver((es) => {
-        if (!es.some((e) => e.isIntersecting)) return;
-        [...grid.children].forEach((c) => c.classList.add('on'));
-        io.disconnect();
-      }, { threshold: 0.3 });
+        const e = es[es.length - 1];
+        if (e.intersectionRatio >= 0.3) [...grid.children].forEach((c) => c.classList.add('on'));
+        else if (!e.isIntersecting && grid.querySelector('.on')) {
+          grid.classList.add('rs');                       // reset instantly, without playing backwards
+          [...grid.children].forEach((c) => c.classList.remove('on'));
+          void grid.offsetWidth;
+          grid.classList.remove('rs');
+        }
+      }, { threshold: [0, 0.3] });
       io.observe(grid);
     })();
     // hero city glow: follows the mouse with a little easing
