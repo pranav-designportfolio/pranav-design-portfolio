@@ -625,6 +625,27 @@
     .pd-empathy h3 { margin-top: 4px; font-size: 17px; }
     .pd-empathy ul { margin-top: 8px; padding-left: 16px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
     .pd-emp-face { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 14%, var(--surface)); border: 1.5px solid var(--c1); }
+    .pd-emap { position: relative; isolation: isolate; aspect-ratio: 1072 / 820; margin-top: 36px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); container-type: inline-size; }
+    .pd-emap::before, .pd-emap::after { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+    .pd-emap::before { clip-path: polygon(0 0, 100% 0, 50% 50%); }
+    .pd-emap::after { clip-path: polygon(0 100%, 100% 100%, 50% 50%); }
+    .pd-emap .n { position: absolute; left: var(--x); top: var(--y); width: 16%; margin: 0; padding: 1.18cqw 1.38cqw; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); box-shadow: 0 6px 18px rgb(0 0 0 / .18); font-size: 1.28cqw; line-height: 1.5; color: var(--ink-2); }
+    .pd-emap .n.t { border-color: color-mix(in srgb, var(--acc) 32%, transparent); background: color-mix(in srgb, var(--acc) 16%, var(--surface-2)); color: var(--ink); }
+    .em-face { position: absolute; left: 50%; top: 50%; width: 14.8cqw; height: 14.8cqw; transform: translate(-50%, -50%); border: 2px solid var(--acc); border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 18%, var(--surface)); }
+    .em-face svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+    .em-l { position: absolute; font-size: 2.96cqw; font-weight: 500; line-height: 1.1; white-space: nowrap; color: var(--ink); }
+    .em-tf { left: 50%; bottom: calc(50% + 9.37cqw); transform: translateX(-50%); }
+    .em-sd { left: 50%; top: calc(50% + 9.37cqw); transform: translateX(-50%); }
+    .em-hr { right: calc(50% + 9.57cqw); top: 50%; transform: translateY(-50%); }
+    .em-se { left: calc(50% + 9.57cqw); top: 50%; transform: translateY(-50%); }
+    @media (max-width: 1023px) {
+      .pd-emap { aspect-ratio: auto; display: grid; gap: 28px; padding: 28px 20px; }
+      .pd-emap::before, .pd-emap::after { display: none; }
+      .em-face { position: relative; left: auto; top: auto; width: 110px; height: 110px; margin: 0 auto; transform: none; }
+      .em-g { display: grid; gap: 10px; }
+      .em-l { position: static; transform: none; font-size: 22px; }
+      .pd-emap .n { position: static; width: auto; padding: 12px 14px; box-shadow: none; font-size: 14px; }
+    }
     .pd-scroll { margin-top: 32px; overflow-x: auto; }
     .pd-journey { display: grid; grid-template-columns: 110px repeat(5, minmax(150px, 1fr)); gap: 8px; min-width: 900px; font-size: 12.5px; line-height: 1.5; }
     .pd-journey > b { align-self: center; font-size: 14px; }
@@ -1607,6 +1628,19 @@
   .pd-empathy h3 { margin-top: calc(4 * var(--k)); font-size: calc(17 * var(--k)); }
   .pd-empathy ul { margin-top: calc(8 * var(--k)); padding-left: calc(16 * var(--k)); font-size: calc(13 * var(--k)); line-height: 1.65; color: var(--ink-2); }
   .pd-emp-face { position: absolute; left: 50%; top: 50%; width: calc(120 * var(--k)); height: calc(120 * var(--k)); transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 14%, var(--surface)); border: 1.5px solid var(--c1); }
+  .pd-emap { position: relative; isolation: isolate; aspect-ratio: 1072 / 820; margin-top: calc(36 * var(--k)); border: 1px solid var(--line); border-radius: calc(16 * var(--k)); overflow: hidden; background: var(--surface); container-type: inline-size; }
+  .pd-emap::before, .pd-emap::after { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .pd-emap::before { clip-path: polygon(0 0, 100% 0, 50% 50%); }
+  .pd-emap::after { clip-path: polygon(0 100%, 100% 100%, 50% 50%); }
+  .pd-emap .n { position: absolute; left: var(--x); top: var(--y); width: 16%; margin: 0; padding: 1.18cqw 1.38cqw; border: 1px solid var(--line); border-radius: calc(8 * var(--k)); background: var(--surface-2); box-shadow: 0 calc(6 * var(--k)) calc(18 * var(--k)) rgb(0 0 0 / .18); font-size: 1.28cqw; line-height: 1.5; color: var(--ink-2); }
+  .pd-emap .n.t { border-color: color-mix(in srgb, var(--acc) 32%, transparent); background: color-mix(in srgb, var(--acc) 16%, var(--surface-2)); color: var(--ink); }
+  .em-face { position: absolute; left: 50%; top: 50%; width: 14.8cqw; height: 14.8cqw; transform: translate(-50%, -50%); border: 2px solid var(--acc); border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 18%, var(--surface)); }
+  .em-face svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+  .em-l { position: absolute; font-size: 2.96cqw; font-weight: 500; line-height: 1.1; white-space: nowrap; color: var(--ink); }
+  .em-tf { left: 50%; bottom: calc(50% + 9.37cqw); transform: translateX(-50%); }
+  .em-sd { left: 50%; top: calc(50% + 9.37cqw); transform: translateX(-50%); }
+  .em-hr { right: calc(50% + 9.57cqw); top: 50%; transform: translateY(-50%); }
+  .em-se { left: calc(50% + 9.57cqw); top: 50%; transform: translateY(-50%); }
   .pd-scroll { margin-top: calc(32 * var(--k)); overflow-x: auto; }
   .pd-journey { display: grid; grid-template-columns: calc(110 * var(--k)) repeat(5, minmax(calc(150 * var(--k)), 1fr)); gap: calc(8 * var(--k)); min-width: calc(900 * var(--k)); font-size: calc(12.5 * var(--k)); line-height: 1.5; }
   .pd-journey > b { align-self: center; font-size: calc(14 * var(--k)); }
@@ -2388,12 +2422,40 @@
           <h2 class="pd-h">Empathy Map</h2>
           <p>What does a typical day look like for Rohan? What does he say, think, do and feel, and where are those different from each other?</p>
         </div>
-        <div class="pd-empathy">
-          <div class="q1"><b class="ic">❝</b><h3>Says?</h3><ul><li>“Can someone tell me where the windows are?”</li><li>“Send me the latest drawing. The real latest.”</li><li>“We'll know if we made money at month-end.”</li><li>“I don't have time to fill in another form.”</li></ul></div>
-          <div class="q2"><b class="ic">💭</b><h3>Thinks?</h3><ul><li>What am I missing right now that will hurt next week?</li><li>If I don't chase it, nobody will.</li><li>I can't trust a number unless I worked it out myself.</li><li>There must be a better way than this.</li></ul></div>
-          <div class="q3"><b class="ic">✔</b><h3>Does?</h3><ul><li>Starts the day reading 40+ messages and emails</li><li>Keeps his own spreadsheet of every open order</li><li>Calls suppliers and subcontractors for dates</li><li>Copies quantities from the estimate into orders by hand</li></ul></div>
-          <div class="q4"><b class="ic">😟</b><h3>Feels?</h3><ul><li>Always one step behind the job</li><li>Anxious when the phone rings late</li><li>Frustrated doing the same work twice</li><li>Proud when a job finishes on time, and relieved</li></ul></div>
-          <span class="pd-emp-face" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="pv-body" d="M22 120 C22 92 40 82 60 82 C80 82 98 92 98 120Z"/><circle class="pv-skin" cx="60" cy="56" r="20"/><path class="pv-hat" d="M38 50 C38 32 82 32 82 50Z"/><rect class="pv-hat" x="36" y="47" width="48" height="6" rx="3"/></svg></span>
+        <div class="pd-emap">
+          <span class="em-face" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="pv-body" d="M22 120 C22 92 40 82 60 82 C80 82 98 92 98 120Z"/><circle class="pv-skin" cx="60" cy="56" r="20"/><path class="pv-hat" d="M38 50 C38 32 82 32 82 50Z"/><rect class="pv-hat" x="36" y="47" width="48" height="6" rx="3"/></svg></span>
+          <div class="em-g">
+            <span class="em-l em-tf">Think &amp; Feel</span>
+            <p class="n" style="--x:27%;--y:3%">What am I missing right now that will hurt next week?</p>
+            <p class="n t" style="--x:45%;--y:6%">If I don't chase it, nobody will.</p>
+            <p class="n" style="--x:63%;--y:3%">Always one step behind the job</p>
+            <p class="n t" style="--x:33%;--y:17%">I can't trust a number unless I worked it out myself.</p>
+            <p class="n" style="--x:52%;--y:18%">Anxious when the phone rings late</p>
+          </div>
+          <div class="em-g">
+            <span class="em-l em-hr">Hear?</span>
+            <p class="n t" style="--x:2%;--y:19%">“The windows are a week late.”</p>
+            <p class="n" style="--x:19%;--y:31%">“We're on site. Where's the material?”</p>
+            <p class="n" style="--x:2%;--y:42%">“This invoice doesn't match the order.”</p>
+            <p class="n t" style="--x:19%;--y:57%">“Are we still on budget?”</p>
+            <p class="n" style="--x:4%;--y:72%">“Which drawing is the latest one?”</p>
+          </div>
+          <div class="em-g">
+            <span class="em-l em-se">See?</span>
+            <p class="n" style="--x:82%;--y:19%">40+ unread messages every morning</p>
+            <p class="n t" style="--x:65%;--y:31%">WhatsApp photos from site</p>
+            <p class="n t" style="--x:82%;--y:42%">The same order in five different tools</p>
+            <p class="n" style="--x:65%;--y:57%">A spreadsheet only he understands</p>
+            <p class="n t" style="--x:80%;--y:72%">Crews standing idle when materials are late</p>
+          </div>
+          <div class="em-g">
+            <span class="em-l em-sd">Say &amp; Do</span>
+            <p class="n t" style="--x:33%;--y:69%">“Can someone tell me where the windows are?”</p>
+            <p class="n" style="--x:52%;--y:69%">Calls suppliers and subcontractors for dates</p>
+            <p class="n" style="--x:22%;--y:84%">Copies quantities into orders by hand</p>
+            <p class="n t" style="--x:41%;--y:85%">“Send me the latest drawing. The real latest.”</p>
+            <p class="n" style="--x:60%;--y:84%">Keeps his own spreadsheet of every open order</p>
+          </div>
         </div>
         <div class="pd-band pd-say"><p>Through the empathy map it's clear that Rohan is keen to run his jobs well, but the tools around him make him the messenger. He spends his energy carrying information between people instead of making decisions.</p></div>
       </div>
