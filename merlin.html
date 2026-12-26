@@ -81,7 +81,7 @@
     .hero::before { display: none; }
     .back { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .back:hover { color: var(--acc); }
-    .hero h1 { margin-top: 14px; font-size: clamp(30px, 5vw - 4px, 56px); line-height: 1.12; }
+    .hero h1 { margin-top: 14px; font-size: clamp(28px, 5vw - 6px, 54px); font-weight: 600; line-height: 1.12; }
     .hero h1 em { padding: 0; background: none; font-style: italic; color: var(--acc); }
     .mh-sub { max-width: 720px; margin: 14px auto 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
     .mh-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
@@ -419,7 +419,7 @@
   .hero::before { display: none; }
   .back { font-size: calc(13 * var(--k)); color: var(--muted); text-decoration: none; transition: color .2s; }
   .back:hover { color: var(--acc); }
-  .hero h1 { margin-top: calc(14 * var(--k)); font-size: clamp(calc(30 * var(--k)), 5vw - calc(4 * var(--k)), calc(56 * var(--k))); line-height: 1.12; }
+  .hero h1 { margin-top: calc(14 * var(--k)); font-size: clamp(calc(28 * var(--k)), 5vw - calc(6 * var(--k)), calc(54 * var(--k))); font-weight: 600; line-height: 1.12; }
   .hero h1 em { padding: 0; background: none; font-style: italic; color: var(--acc); }
   .mh-sub { max-width: calc(720 * var(--k)); margin: calc(14 * var(--k)) auto 0; font-size: calc(15 * var(--k)); line-height: 1.6; color: var(--muted); text-wrap: balance; }
   .mh-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6 * var(--k)); margin-top: calc(14 * var(--k)); }
@@ -695,6 +695,7 @@
     :root { --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }
     h1, h2, h3, h4, .quote, .hmw p, .insight span, .persona .say { font-weight: 400 !important; }
     :is(h1, h2, h3, h4) :is(b, strong, em, i) { font-weight: 400 !important; }
+    .hero h1, .hero h1 em { font-weight: 600 !important; }
     h1, h2 { letter-spacing: -0.04em !important; }
     b, strong { font-weight: 500; }
     .kicker, .facts dt, .label, .card .tag, .tldr .tag, .hmw .tag, .table th, .persona h4, .jgrid .rh,
@@ -721,7 +722,7 @@
     <div class="hero">
       <div class="wrap">
         <a class="back" href="index.html#work">← Back to work</a>
-        <h1>Making construction<br /><em>coordination</em> visible</h1>
+        <h1>Making the <em>invisible</em> work<br />of construction visible.</h1>
         <p class="mh-sub">How I used research, journey mapping and testing to design Merlin, an AI-native platform that connects estimating, procurement, site work and finance for the teams who build real buildings.</p>
         <div class="mh-scene">
           <img class="mh-city" src="images/merlin/hero-city.webp" width="2880" height="2160" alt="" />
