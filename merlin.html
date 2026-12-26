@@ -510,8 +510,9 @@
     .pd-cmp > article:nth-child(3) { margin-left: 43%; }
     .pd-cmp-hd { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
     .pd-logo { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 6px; font-size: 21px; font-weight: 700; line-height: 1; }
-    .pd-logo-pc { background: #000; color: #f47e42; border: 1px solid var(--line); }
-    .pd-logo-ns { background: #1d3a57; color: #fff; }
+    .pd-logo-pc { background: #1b1d1f; overflow: hidden; }
+    .pd-logo-ns { background: #14202e; overflow: hidden; }
+    .pd-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .pd-logo-se { background: #1e7d4f; color: #fff; }
     .pd-cmp-n { display: block; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.3; }
     .pd-cmp-s { display: block; font-size: 13px; color: var(--muted); }
@@ -1477,8 +1478,9 @@
   .pd-cmp > article:nth-child(3) { margin-left: 43%; }
   .pd-cmp-hd { display: flex; align-items: center; gap: calc(14 * var(--k)); padding-bottom: calc(16 * var(--k)); margin-bottom: calc(18 * var(--k)); border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
   .pd-logo { flex: none; display: grid; place-items: center; width: calc(42 * var(--k)); height: calc(42 * var(--k)); border-radius: calc(6 * var(--k)); font-size: calc(21 * var(--k)); font-weight: 700; line-height: 1; }
-  .pd-logo-pc { background: #000; color: #f47e42; border: 1px solid var(--line); }
-  .pd-logo-ns { background: #1d3a57; color: #fff; }
+  .pd-logo-pc { background: #1b1d1f; overflow: hidden; }
+  .pd-logo-ns { background: #14202e; overflow: hidden; }
+  .pd-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pd-logo-se { background: #1e7d4f; color: #fff; }
   .pd-cmp-n { display: block; font-size: calc(17 * var(--k)); font-weight: 600; color: var(--ink); line-height: 1.3; }
   .pd-cmp-s { display: block; font-size: calc(13 * var(--k)); color: var(--muted); }
@@ -2198,13 +2200,13 @@
         </div>
         <div class="pd-cmp">
           <article>
-            <div class="pd-cmp-hd"><span class="pd-logo pd-logo-pc" aria-hidden="true">C</span><div><b class="pd-cmp-n">Procore</b><span class="pd-cmp-s">Construction company</span></div></div>
+            <div class="pd-cmp-hd"><span class="pd-logo pd-logo-pc" aria-hidden="true"><img src="images/merlin/logo-procore.png" alt="" width="42" height="42"></span><div><b class="pd-cmp-n">Procore</b><span class="pd-cmp-s">Construction company</span></div></div>
             <p><b>Project management suites:</b> Strong at running the job site — documents, RFIs, daily logs.</p>
             <b class="pd-cmp-k">Strengths:</b><ul><li>Field and document workflows</li><li>Widely known by contractors</li></ul>
             <b class="pd-cmp-k">Weakness:</b><ul><li>Weak on purchasing and accounting — money lives elsewhere</li><li>Records work; people still chase it</li></ul>
           </article>
           <article>
-            <div class="pd-cmp-hd"><span class="pd-logo pd-logo-ns" aria-hidden="true">N</span><div><b class="pd-cmp-n">NetSuite · ERPs</b><span class="pd-cmp-s">ERP software</span></div></div>
+            <div class="pd-cmp-hd"><span class="pd-logo pd-logo-ns" aria-hidden="true"><img src="images/merlin/logo-netsuite.png" alt="" width="42" height="42"></span><div><b class="pd-cmp-n">NetSuite · ERPs</b><span class="pd-cmp-s">ERP software</span></div></div>
             <p><b>Construction ERPs:</b> Strong at purchasing, inventory and the general ledger.</p>
             <b class="pd-cmp-k">Strengths:</b><ul><li>Financial correctness</li><li>Deep inventory and purchasing</li></ul>
             <b class="pd-cmp-k">Weakness:</b><ul><li>Dense, form-heavy screens built for accountants</li><li>Months to set up; site teams never open it</li></ul>
