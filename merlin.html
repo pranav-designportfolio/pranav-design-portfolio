@@ -431,6 +431,11 @@
       .pd-think > div { padding: 0 12px; border-left: 0; }
     }
     @media (max-width: 560px) { .pd-think { grid-template-columns: 1fr; } }
+    .pd-band p.pd-stages { font-weight: 500; color: var(--on-band); }
+    .pd-stages.js span { display: inline-block; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .6s cubic-bezier(.16, 1, .3, 1); }
+    .pd-stages.js span.sep { margin: 0 .35em; }
+    .pd-stages.js.on span { opacity: 1; transform: none; }
+    .pd-stages.rs span { transition: none !important; }
     .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -2100,7 +2105,7 @@
             <h3 class="pd-ov-h">Design Process</h3>
             <div class="pd-ov-t">
             <p>Applied a human-centred Design Thinking approach to uncover user needs, analyse pain points, define problem areas, and translate research insights into intuitive solutions through ideation, wireframing, prototyping, and usability testing.</p>
-            <p>Empathize | Define | Ideate | Prototype | Test</p>
+            <p class="pd-stages">Empathize | Define | Ideate | Prototype | Test</p>
             </div>
           </div>
         <div class="pd-think">
@@ -2916,6 +2921,22 @@
         }
       }, { threshold: [0, 0.3] });
       io.observe(grid);
+    })();
+    // design process stages: the five words rise in one after another each time the line scrolls into view
+    (() => {
+      const line = document.querySelector('.pd-stages');
+      if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      const words = line.textContent.split('|').map((w) => w.trim());
+      line.innerHTML = words.map((w, i) => (i ? '<span class="sep">|</span>' : '') + '<span>' + w + '</span>').join('');
+      [...line.children].forEach((s, i) => { s.style.transitionDelay = (i * 90) + 'ms'; });
+      line.classList.add('js');
+      new IntersectionObserver((es) => {
+        const e = es[es.length - 1];
+        if (e.intersectionRatio >= 0.9) line.classList.add('on');
+        else if (!e.isIntersecting && line.classList.contains('on')) {
+          line.classList.add('rs'); line.classList.remove('on'); void line.offsetWidth; line.classList.remove('rs');
+        }
+      }, { threshold: [0, 0.9] }).observe(line);
     })();
     // hero city glow: follows the mouse with a little easing
     (() => {
