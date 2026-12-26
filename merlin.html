@@ -504,6 +504,7 @@
     .pd-step h2 { margin: 2px 0 0; font-size: clamp(34px, 3.6vw, 44px); font-weight: 600; line-height: 1.1; }
     .pd-step p { font-size: 15px; }
     .pd-ov-solo { padding-bottom: 0; border-bottom: 0; }
+    .pd-ov-rule { padding-top: 56px; border-top: 1px solid var(--line); }
     .pd-cmp { display: grid; gap: 40px; margin-top: 64px; }
     .pd-cmp > article { width: 55%; padding: 24px 24px 26px; border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 16px; background: var(--surface); }
     .pd-cmp > article:nth-of-type(2) { margin-left: 27.5%; }
@@ -1530,6 +1531,7 @@
   .pd-step h2 { margin: 2px 0 0; font-size: clamp(calc(34 * var(--k)), 3.6vw, calc(44 * var(--k))); font-weight: 600; line-height: 1.1; }
   .pd-step p { font-size: calc(15 * var(--k)); }
   .pd-ov-solo { padding-bottom: 0; border-bottom: 0; }
+  .pd-ov-rule { padding-top: calc(56 * var(--k)); border-top: 1px solid var(--line); }
   .pd-cmp { display: grid; gap: calc(40 * var(--k)); margin-top: calc(64 * var(--k)); }
   .pd-cmp > article { width: 55%; padding: calc(24 * var(--k)) calc(24 * var(--k)) calc(26 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: calc(16 * var(--k)); background: var(--surface); }
   .pd-cmp > article:nth-of-type(2) { margin-left: 27.5%; }
@@ -2387,9 +2389,11 @@
 
     <section class="pd">
       <div class="wrap">
-        <div class="pd-row">
-          <h2 class="pd-h is-acc">Learnings / Outcome:</h2>
+        <div class="pd-ov-row pd-ov-solo pd-ov-rule">
+          <h3 class="pd-ov-h">Learnings / Outcome:</h3>
+          <div class="pd-ov-t">
           <p>After the survey I grouped the answers into a few clear outcomes. The problem was never a lack of software; it was the work <em>between</em> the software.</p>
+          </div>
         </div>
         <div class="pd-bubbles">
           <p class="y">More than half the people surveyed (53%) need <strong>five or more tools</strong> to run a single project, and every tool is another place for information to go missing.</p>
