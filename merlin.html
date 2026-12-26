@@ -503,6 +503,9 @@
     .pd-step small { font-size: 14px; color: var(--ink-2); }
     .pd-step h2 { margin: 2px 0 0; font-size: clamp(34px, 3.6vw, 44px); font-weight: 600; line-height: 1.1; }
     .pd-step p { font-size: 15px; }
+    .pd-card { padding: 48px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--line); }
+    @media (prefers-color-scheme: dark) { .pd-card { background: #000; } }
+    @media (max-width: 899px) { .pd-card { padding: 28px 20px; border-radius: 16px; } }
     .pd-comp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
     .pd-comp > div { padding: 26px 22px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--acc) 45%, var(--line)); background: var(--surface); }
     .pd-comp h3 { text-align: center; font-size: 22px; font-weight: 500; color: var(--acc); }
@@ -1452,6 +1455,7 @@
   .pd-step small { font-size: calc(14 * var(--k)); color: var(--ink-2); }
   .pd-step h2 { margin: 2px 0 0; font-size: clamp(calc(34 * var(--k)), 3.6vw, calc(44 * var(--k))); font-weight: 600; line-height: 1.1; }
   .pd-step p { font-size: calc(15 * var(--k)); }
+  .pd-card { padding: calc(48 * var(--k)); border-radius: calc(20 * var(--k)); }
   .pd-comp { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(18 * var(--k)); margin-top: calc(36 * var(--k)); }
   .pd-comp > div { padding: calc(26 * var(--k)) calc(22 * var(--k)); border-radius: calc(16 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--acc) 45%, var(--line)); background: var(--surface); }
   .pd-comp h3 { text-align: center; font-size: calc(22 * var(--k)); font-weight: 500; color: var(--acc); }
@@ -2154,14 +2158,16 @@
 
     <section class="pd">
       <div class="wrap">
-        <div class="pd-row">
-          <h2 class="pd-h">Competitive Analysis:</h2>
-          <div><p>Construction teams don't use one competitor — they stitch together several. I compared the three kinds of tools that make up a typical stack, looking at what each does well and where the gaps between them are.</p><p><strong>The pattern was clear: each tool is strong in its own lane, and nobody owns the handoffs between lanes.</strong></p></div>
-        </div>
-        <div class="pd-comp">
-          <div><h3>Procore</h3><h4>Project management suites</h4><p>Strong at running the job site — documents, RFIs, daily logs.</p><b>Strengths:</b><ul><li>Field and document workflows</li><li>Widely known by contractors</li></ul><b>Weakness:</b><ul><li>Weak on purchasing and accounting — money lives elsewhere</li><li>Records work; people still chase it</li></ul></div>
-          <div><h3>NetSuite · ERPs</h3><h4>Construction ERPs</h4><p>Strong at purchasing, inventory and the general ledger.</p><b>Strengths:</b><ul><li>Financial correctness</li><li>Deep inventory and purchasing</li></ul><b>Weakness:</b><ul><li>Dense, form-heavy screens built for accountants</li><li>Months to set up; site teams never open it</li></ul></div>
-          <div><h3>Sheets + Email</h3><h4>Spreadsheets &amp; inboxes</h4><p>The glue that actually holds most projects together.</p><b>Strengths:</b><ul><li>Flexible, familiar, free</li><li>Everyone already knows them</li></ul><b>Weakness:</b><ul><li>No single version of the truth</li><li>Nothing warns you when something is wrong</li></ul></div>
+        <div class="pd-card">
+          <div class="pd-row">
+            <h2 class="pd-h">Competitive Analysis:</h2>
+            <div><p>Construction teams don't use one competitor — they stitch together several. I compared the three kinds of tools that make up a typical stack, looking at what each does well and where the gaps between them are.</p><p><strong>The pattern was clear: each tool is strong in its own lane, and nobody owns the handoffs between lanes.</strong></p></div>
+          </div>
+          <div class="pd-comp">
+            <div><h3>Procore</h3><h4>Project management suites</h4><p>Strong at running the job site — documents, RFIs, daily logs.</p><b>Strengths:</b><ul><li>Field and document workflows</li><li>Widely known by contractors</li></ul><b>Weakness:</b><ul><li>Weak on purchasing and accounting — money lives elsewhere</li><li>Records work; people still chase it</li></ul></div>
+            <div><h3>NetSuite · ERPs</h3><h4>Construction ERPs</h4><p>Strong at purchasing, inventory and the general ledger.</p><b>Strengths:</b><ul><li>Financial correctness</li><li>Deep inventory and purchasing</li></ul><b>Weakness:</b><ul><li>Dense, form-heavy screens built for accountants</li><li>Months to set up; site teams never open it</li></ul></div>
+            <div><h3>Sheets + Email</h3><h4>Spreadsheets &amp; inboxes</h4><p>The glue that actually holds most projects together.</p><b>Strengths:</b><ul><li>Flexible, familiar, free</li><li>Everyone already knows them</li></ul><b>Weakness:</b><ul><li>No single version of the truth</li><li>Nothing warns you when something is wrong</li></ul></div>
+          </div>
         </div>
       </div>
     </section>
