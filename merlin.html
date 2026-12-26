@@ -447,6 +447,8 @@
     .pd-notes .p { background: var(--c2); }
     .pd-notes .w { background: #fbfaf6; border: 1.5px solid #1c1a14; }
     .pd-notes .c { width: 100px; height: 100px; border-radius: 50%; background: var(--c5); border: 1.5px solid #1c1a14; }
+    .pd-notes .n { translate: 0 var(--dy, 0px); opacity: var(--o, 1); }
+    .pd-notes .n::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 240px; margin-left: -.75px; background: linear-gradient(to top, var(--muted), transparent); opacity: var(--ro, 0); pointer-events: none; }
     .pd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .pd-crumb { font-size: 14px; color: var(--acc); }
     .pd-subline { margin-top: 6px; }
@@ -1377,6 +1379,8 @@
   .pd-notes .p { background: var(--c2); }
   .pd-notes .w { background: #fbfaf6; border: 1.5px solid #1c1a14; }
   .pd-notes .c { width: calc(100 * var(--k)); height: calc(100 * var(--k)); border-radius: 50%; background: var(--c5); border: 1.5px solid #1c1a14; }
+  .pd-notes .n { translate: 0 var(--dy, 0px); opacity: var(--o, 1); }
+  .pd-notes .n::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: calc(240 * var(--k)); margin-left: -.75px; background: linear-gradient(to top, var(--muted), transparent); opacity: var(--ro, 0); pointer-events: none; }
   .pd-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(24 * var(--k)); flex-wrap: wrap; }
   .pd-crumb { font-size: calc(14 * var(--k)); color: var(--acc); }
   .pd-subline { margin-top: calc(6 * var(--k)); }
@@ -2736,6 +2740,29 @@
     addEventListener('load', fit);
     fit();
   })();
+    // problem notes: lowered in one by one on a rope as you scroll down, lifted back up as you scroll up
+    (() => {
+      const box = document.querySelector('.pd-notes');
+      if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const notes = [...box.querySelectorAll('.n')];
+      const ease = (q) => 1 - Math.pow(1 - q, 3);
+      let raf = 0;
+      const frame = () => {
+        raf = 0;
+        const vh = innerHeight, r = box.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
+        notes.forEach((n, i) => {
+          const q = Math.max(0, Math.min(1, (p - i * 0.15) / 0.4));
+          n.style.setProperty('--dy', (-(1 - ease(q)) * 180).toFixed(1) + 'px');
+          n.style.setProperty('--o', Math.min(1, q * 4).toFixed(3));
+          n.style.setProperty('--ro', Math.min(1, (1 - q) * 4).toFixed(3));
+        });
+      };
+      const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+      addEventListener('scroll', ask, { passive: true });
+      addEventListener('resize', ask);
+      frame();
+    })();
     // hero city glow: follows the mouse with a little easing
     (() => {
       const scene = document.querySelector('.mh-scene'), hero = scene && scene.closest('.hero');
