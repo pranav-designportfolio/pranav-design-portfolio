@@ -404,6 +404,7 @@
     .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 7px; height: 7px; border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: rotate(45deg); }
     .pd-ov-t .pd-chev { margin-top: 0; }
     .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
+    .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
     .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -1344,6 +1345,7 @@
   .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: calc(7 * var(--k)); height: calc(7 * var(--k)); border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: rotate(45deg); }
   .pd-ov-t .pd-chev { margin-top: 0; }
   .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
+  .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
   .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -2060,14 +2062,14 @@
 
     <section class="pd">
       <div class="wrap">
-        <div class="pd-head"><h2 class="pd-h">Design Process</h2><span class="pd-crumb">Strategize | Scope | Structure | Surface | Testing</span></div>
-        <p class="pd-subline">This is the design process I followed for this project.</p>
-        <div class="pd-process">
-          <div><i>01</i><h3>Strategize</h3><ul><li>Competitive analysis</li><li>Survey</li><li>User interviews</li><li>Field visits</li></ul></div>
-          <div><i>02</i><h3>Scope</h3><ul><li>User persona</li><li>Empathy map</li><li>Customer journey map</li><li>Storyboard</li></ul></div>
-          <div><i>03</i><h3>Structure</h3><ul><li>Card sorting</li><li>User flow</li><li>Information architecture</li><li>Sketches</li><li>Wireframes</li></ul></div>
-          <div><i>04</i><h3>Surface</h3><ul><li>Design system</li><li>High-fidelity UI</li><li>AI interaction patterns</li><li>Prototype</li></ul></div>
-          <div><i>05</i><h3>Testing</h3><ul><li>Usability testing</li><li>Iterations</li><li>Measuring impact</li></ul></div>
+        <div class="pd-band pd-ov-band pd-ov-amber">
+          <div class="pd-ov-row">
+            <h3 class="pd-ov-h">Design Process</h3>
+            <div class="pd-ov-t">
+            <p>Applied a human-centred Design Thinking approach to uncover user needs, analyse pain points, define problem areas, and translate research insights into intuitive solutions through ideation, wireframing, prototyping, and usability testing.</p>
+            <p>Strategize | Scope | Structure | Surface | Testing</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
