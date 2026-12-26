@@ -581,6 +581,7 @@
     .pd-bars i { flex: none; height: 16px; width: calc((100% - 72px) * var(--v) / var(--max, 100)); background: var(--c1); }
     .pd-bars em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
     .pd-qs { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 56px; }
+    .pd-ov-h + .pd-qs { margin-top: 28px; }
     .pd-bubbles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; margin-top: 40px; align-items: start; }
     .pd-bubbles p { position: relative; margin: 0; padding: 20px 22px; border-radius: 18px; font-size: 14px; line-height: 1.55; }
     .pd-bubbles p + p { margin-top: 0; }
@@ -1599,6 +1600,7 @@
   .pd-bars i { flex: none; height: calc(16 * var(--k)); width: calc((100% - 72 * var(--k)) * var(--v) / var(--max, 100)); background: var(--c1); }
   .pd-bars em { font-style: normal; font-size: calc(12 * var(--k)); color: var(--muted); white-space: nowrap; }
   .pd-qs { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: calc(56 * var(--k)); }
+  .pd-ov-h + .pd-qs { margin-top: calc(28 * var(--k)); }
   .pd-bubbles { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(44 * var(--k)) calc(28 * var(--k)); margin-top: calc(40 * var(--k)); align-items: start; }
   .pd-bubbles p { position: relative; margin: 0; padding: calc(20 * var(--k)) calc(22 * var(--k)); border-radius: calc(18 * var(--k)); font-size: calc(14 * var(--k)); line-height: 1.55; }
   .pd-bubbles p + p { margin-top: 0; }
@@ -2369,7 +2371,7 @@
 
     <section class="pd">
       <div class="wrap">
-        <h3 class="pd-h3 is-acc">Survey Questions:</h3>
+        <h3 class="pd-ov-h">Survey Questions:</h3>
         <ul class="pd-list pd-qs">
           <li>What is your role, and what kind of company do you work for?</li>
           <li>How many tools does one project need?</li>
