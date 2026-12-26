@@ -402,6 +402,8 @@
     .pd-chev { margin-top: 32px; padding-left: 0; list-style: none; }
     .pd-chev li { position: relative; padding-left: 22px; }
     .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 7px; height: 7px; border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: rotate(45deg); }
+    .pd-ov-t .pd-chev { margin-top: 0; }
+    .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
     .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -1340,6 +1342,8 @@
   .pd-chev { margin-top: calc(32 * var(--k)); padding-left: 0; list-style: none; }
   .pd-chev li { position: relative; padding-left: calc(22 * var(--k)); }
   .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: calc(7 * var(--k)); height: calc(7 * var(--k)); border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: rotate(45deg); }
+  .pd-ov-t .pd-chev { margin-top: 0; }
+  .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
   .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -2021,7 +2025,7 @@
           <div class="pd-ov-row">
             <h3 class="pd-ov-h">Why was Merlin needed?</h3>
             <div class="pd-ov-t">
-            <ul class="pd-ov-list">
+            <ul class="pd-ov-list pd-chev">
               <li>Teams already used plenty of software — but every new tool added another handoff, another login and another copy of the same data.</li>
               <li>Existing tools only <em>record</em> work. A person still has to chase, check and move information between them.</li>
               <li>Problems — a late delivery, a wrong invoice, a job going over budget — were found weeks after they happened, when it was too late to act.</li>
