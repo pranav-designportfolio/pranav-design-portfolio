@@ -558,8 +558,8 @@
     .pd-pie li { position: relative; padding-left: 20px; font-size: 13.5px; line-height: 1.9; color: var(--ink-2); }
     .pd-pie li::before { content: ""; position: absolute; left: 0; top: .55em; width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
     .pd-bars.is-wide { grid-column: 1 / -1; }
-    .pd-charts .pd-donut { align-self: stretch; padding: 24px 24px 28px; border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 4px; background: var(--surface); }
-    .pd-charts .pd-donut figcaption { display: block; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); background: none; font-size: 16px; color: var(--ink); }
+    .pd-charts .pd-donut, .pd-charts .pd-bars { align-self: stretch; padding: 24px 24px 28px; border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 4px; background: var(--surface); }
+    .pd-charts .pd-donut figcaption, .pd-charts .pd-bars figcaption { display: block; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); background: none; font-size: 16px; color: var(--ink); }
     .pd-donut-row { display: grid; grid-template-columns: 172px 1fr; gap: 36px; align-items: center; }
     .pd-donut svg { display: block; width: 100%; height: auto; overflow: visible; }
     .pd-donut .seg { stroke: var(--surface); stroke-width: 2.5; stroke-linejoin: round; }
@@ -1577,8 +1577,8 @@
   .pd-pie li { position: relative; padding-left: calc(20 * var(--k)); font-size: calc(13.5 * var(--k)); line-height: 1.9; color: var(--ink-2); }
   .pd-pie li::before { content: ""; position: absolute; left: 0; top: .55em; width: calc(11 * var(--k)); height: calc(11 * var(--k)); border-radius: 50%; background: var(--c); }
   .pd-bars.is-wide { grid-column: 1 / -1; }
-  .pd-charts .pd-donut { align-self: stretch; padding: calc(24 * var(--k)) calc(24 * var(--k)) calc(28 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: calc(4 * var(--k)); background: var(--surface); }
-  .pd-charts .pd-donut figcaption { display: block; margin: 0 0 calc(22 * var(--k)); padding-bottom: calc(14 * var(--k)); border-bottom: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); background: none; font-size: calc(16 * var(--k)); color: var(--ink); }
+  .pd-charts .pd-donut, .pd-charts .pd-bars { align-self: stretch; padding: calc(24 * var(--k)) calc(24 * var(--k)) calc(28 * var(--k)); border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: calc(4 * var(--k)); background: var(--surface); }
+  .pd-charts .pd-donut figcaption, .pd-charts .pd-bars figcaption { display: block; margin: 0 0 calc(22 * var(--k)); padding-bottom: calc(14 * var(--k)); border-bottom: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); background: none; font-size: calc(16 * var(--k)); color: var(--ink); }
   .pd-donut-row { display: grid; grid-template-columns: calc(172 * var(--k)) 1fr; gap: calc(36 * var(--k)); align-items: center; }
   .pd-donut svg { display: block; width: 100%; height: auto; overflow: visible; }
   .pd-donut .seg { stroke: var(--surface); stroke-width: 2.5; stroke-linejoin: round; }
