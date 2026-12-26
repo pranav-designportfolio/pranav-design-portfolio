@@ -7,8 +7,9 @@
   <meta name="description" content="Pranav is a UI/UX designer crafting clear, human-centred digital products." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,500;1,14..32,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=129" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital@1&family=Yellowtail&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=215" />
+  <link rel="stylesheet" href="scale.css?v=73" />
   <script>
     // Apply saved theme (or the system setting) before the page paints
     (function () {
@@ -33,7 +34,7 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <a href="#" class="resume-btn">Resume</a>
+        <a href="files/Pranav_Kaushik_Resume.pdf" class="resume-btn" target="_blank" rel="noopener">Resume</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
@@ -46,11 +47,12 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-glow"></div>
+      <p class="hero-hi reveal">Hi, I’m Pranav Kaushik</p>
       <h1 class="reveal">I design experiences that <br />make user’s lives <span class="rot" aria-hidden="true"><b class="on">easy.</b><b>calm.</b></span><span class="sr-only">easy and calm.</span></h1>
       <div class="hero-row">
         <p class="hero-sub reveal">I sketch, I test, I refine, then I make it simple &amp; effortless.</p>
         <dl class="hfacts reveal" aria-label="Experience and education">
-          <div class="now"><dt><i></i>Now</dt><dd><b>Merlin AI</b><span>Product Designer, since 2024</span></dd></div>
+          <div class="now"><dt><i></i>Present</dt><dd><b>Merlin AI</b><span>Product Designer, since 2024</span></dd></div>
           <div><dt>Past Experience</dt><dd><b>Sublime &amp; IT Guy</b><span>UI/UX Designer, 2+ years</span></dd></div>
           <div><dt>Studied</dt><dd><b>NIFT</b><span>Bachelor of Design</span></dd></div>
         </dl>
@@ -64,55 +66,13 @@
       </div>
     </section>
 
-    <section id="about" class="wall-section">
-      <div class="wall">
-        <p class="wall-hint">psst… you can drag things around ✋</p>
-
-        <div class="w-card w-music drag" style="--x:4%;--y:8%;--r:-4deg">
-          <div class="cover"></div>
-          <div>
-            <strong>Currently on repeat</strong>
-            <small>Song name — Artist</small>
-            <div class="bar"><i></i></div>
-          </div>
-        </div>
-
-        <div class="w-card w-window drag" style="--x:40%;--y:10%;--r:3deg">
-          <div class="win-dots"><i></i><i></i><i></i></div>
-          <p>Know more<br />about me…</p>
-        </div>
-
-        <div class="w-card w-sign drag" style="--x:76%;--y:4%;--r:6deg">
-          <div class="sign-string"></div>
-          <div class="sign-board">Welcome to my wall</div>
-        </div>
-
-        <svg class="doodle drag" style="--x:14%;--y:44%;--r:-8deg" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="28" r="3"/><circle cx="45" cy="28" r="3"/><path d="M22 44q13 12 26 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-
-        <svg class="doodle drag" style="--x:80%;--y:42%;--r:10deg" width="64" height="64" viewBox="0 0 64 64"><path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-
-        <div class="w-card w-photo drag" style="--x:33%;--y:38%;--r:-2deg">
-          <span class="pronoun">Hi, I'm Pranav</span>
-          <div class="photo-ph">Add your photo<br /><small>photo.jpg</small></div>
-          <div class="badge-medal">★</div>
-        </div>
-
-        <div class="w-card w-award drag" style="--x:5%;--y:66%;--r:-6deg">
-          <div class="trophy">🏆</div>
-          <p>Award or achievement<br />goes here</p>
-        </div>
-
-        <div class="w-card w-note drag" style="--x:72%;--y:64%;--r:4deg">
-          <p>This portfolio is always a work in progress — just like me.</p>
-          <p>Scroll down to see what I've been building :)</p>
-        </div>
-      </div>
-    </section>
-
     <!-- RECENT WORK -->
     <section id="work" class="section container">
       <div class="section-head">
-        <h2>Stories I would like to share</h2>
+        <div>
+          <p class="xp-idx">Story</p>
+          <h2 class="xp-title">Selected <em>works</em></h2>
+        </div>
         <a href="#work" class="view-all">View all ↗</a>
       </div>
 
@@ -122,7 +82,7 @@
           <h3>Merlin AI <small>Execution platform for construction</small></h3>
           <p>An AI-native platform that connects estimating, procurement, operations and finance, so builders can see every project live.</p>
           <svg class="ps" viewBox="0 0 400 142" aria-hidden="true" focusable="false">
-            <g class="ps-chip"><rect x="232" y="2" width="166" height="24" rx="12"/><circle cx="246" cy="14" r="7"/><path class="ps-chip-ck" d="M242.5 14l2.5 2.5 4.5-5"/><text x="258" y="18">Project live · on budget</text></g>
+            <g class="ps-chip"><rect x="242" y="2" width="156" height="24" rx="12"/><circle cx="256" cy="14" r="7"/><path class="ps-chip-ck" d="M252.5 14l2.5 2.5 4.5-5"/><text x="268" y="18">Project live · on budget</text></g>
             <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><rect class="ps-i" x="-18" y="-15" width="36" height="30" rx="3"/><path class="ps-i" d="M-18 -4h36M-5 -15v30"/><rect class="ps-f" x="1" y="0" width="12" height="10" rx="1.5"/></g></g>
             <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><path class="ps-f" d="M-16 -6L0 -14L16 -6L0 2Z"/><path class="ps-i" d="M-16 -6L0 -14L16 -6V12L0 20L-16 12Z M-16 -6L0 2L16 -6M0 2V20"/></g></g>
             <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><path class="ps-i" d="M12 19V-17H-18M12 -17l7 7M-14 -17v7"/><rect class="ps-f" x="-19" y="-10" width="10" height="7" rx="1.5"/><rect class="ps-i" x="-6" y="3" width="13" height="16" rx="1.5"/></g></g>
@@ -170,7 +130,7 @@
           <h3>Project 42 <small>Public profile</small></h3>
           <p>A verified professional profile where peers leave honest reviews, and work, projects and skills tell the full story.</p>
           <svg class="ps" viewBox="0 0 400 142" aria-hidden="true" focusable="false">
-            <g class="ps-chip"><rect x="232" y="2" width="166" height="24" rx="12"/><circle cx="246" cy="14" r="7"/><path class="ps-chip-ck" d="M242.5 14l2.5 2.5 4.5-5"/><text x="258" y="18">Verified · 12 peer reviews</text></g>
+            <g class="ps-chip"><rect x="234" y="2" width="164" height="24" rx="12"/><circle cx="248" cy="14" r="7"/><path class="ps-chip-ck" d="M244.5 14l2.5 2.5 4.5-5"/><text x="260" y="18">Verified · 12 peer reviews</text></g>
             <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><rect class="ps-i" x="-18" y="-17" width="36" height="34" rx="4"/><circle class="ps-f" cx="0" cy="-5" r="6"/><path class="ps-i" d="M-9 11q9 -10 18 0"/></g></g>
             <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><path class="ps-f" d="M0 -18L15 -12V0C15 9 8 15 0 19C-8 15 -15 9 -15 0V-12Z"/><path class="ps-ck2" d="M-6 0l4 4 8-8"/></g></g>
             <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><path class="ps-i" d="M-18 -14h36a0 0 0 0 1 0 0v20h-20l-9 8v-8h-7z"/><circle class="ps-f" cx="-9" cy="-4" r="3"/><circle class="ps-f" cx="0" cy="-4" r="3"/><circle class="ps-f" cx="9" cy="-4" r="3"/></g></g>
@@ -200,7 +160,7 @@
           <h3>Sublime Life <small>Clean beauty store</small></h3>
           <p>A calm, editorial skincare store with a skin quiz that helps shoppers find where to start, from browsing to checkout.</p>
           <svg class="ps" viewBox="0 0 400 142" aria-hidden="true" focusable="false">
-            <g class="ps-chip"><rect x="232" y="2" width="166" height="24" rx="12"/><circle cx="246" cy="14" r="7"/><path class="ps-chip-ck" d="M242.5 14l2.5 2.5 4.5-5"/><text x="258" y="18">Routine found · 3 steps</text></g>
+            <g class="ps-chip"><rect x="243" y="2" width="155" height="24" rx="12"/><circle cx="257" cy="14" r="7"/><path class="ps-chip-ck" d="M253.5 14l2.5 2.5 4.5-5"/><text x="269" y="18">Routine found · 3 steps</text></g>
             <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><rect class="ps-i" x="-16" y="-17" width="32" height="34" rx="4"/><path class="ps-i" d="M-4 -8h12M-4 0h12M-4 8h12"/><circle class="ps-ink" cx="-9" cy="-8" r="2.5"/><circle class="ps-f" cx="-9" cy="0" r="3"/><circle class="ps-ink" cx="-9" cy="8" r="2.5"/></g></g>
             <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><circle class="ps-i" cx="0" cy="0" r="16"/><path class="ps-f" d="M0 -9L2.5 -2.5L9 0L2.5 2.5L0 9L-2.5 2.5L-9 0L-2.5 -2.5Z"/></g></g>
             <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><rect class="ps-i" x="-9" y="-6" width="18" height="25" rx="4"/><path class="ps-i" d="M-4 -6v-6h8v6M0 -12v-5h8"/><rect class="ps-f" x="-9" y="2" width="18" height="9"/></g></g>
@@ -230,7 +190,7 @@
           <h3>Project Four <small>Fintech app</small></h3>
           <p>Placeholder project: a money app that helps people set a budget, track spending and save a little every month.</p>
           <svg class="ps" viewBox="0 0 400 142" aria-hidden="true" focusable="false">
-            <g class="ps-chip"><rect x="232" y="2" width="166" height="24" rx="12"/><circle cx="246" cy="14" r="7"/><path class="ps-chip-ck" d="M242.5 14l2.5 2.5 4.5-5"/><text x="258" y="18">Saving · ₹2,400 this month</text></g>
+            <g class="ps-chip"><rect x="223" y="2" width="175" height="24" rx="12"/><circle cx="237" cy="14" r="7"/><path class="ps-chip-ck" d="M233.5 14l2.5 2.5 4.5-5"/><text x="249" y="18">Saving · ₹2,400 this month</text></g>
             <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><rect class="ps-i" x="-18" y="-17" width="36" height="34" rx="4"/><circle class="ps-f" cx="0" cy="-5" r="6"/><path class="ps-i" d="M-9 11q9 -10 18 0"/></g></g>
             <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><rect class="ps-i" x="-18" y="-12" width="36" height="24" rx="4"/><path class="ps-i" d="M-18 -4h36"/><rect class="ps-f" x="-12" y="3" width="12" height="5" rx="1.5"/></g></g>
             <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><path class="ps-i" d="M-18 17H18M-18 17V-17"/><rect class="ps-f" x="-12" y="2" width="7" height="15" rx="1.5"/><rect class="ps-f" x="-2" y="-6" width="7" height="23" rx="1.5"/><rect class="ps-f" x="8" y="-13" width="7" height="30" rx="1.5"/></g></g>
@@ -260,16 +220,16 @@
           </div>
         </a>
 
-        <a href="#work" data-cursor="Soon" class="work-card work-ph reveal" style="--accent:#2fb39a">
-          <div class="tags"><span>Web app</span><span>Health</span></div>
-          <h3>Project Five <small>Health dashboard</small></h3>
-          <p>Placeholder project: a care dashboard that turns daily health readings into clear insights and a plan to share with a doctor.</p>
+        <a href="merlin-ask-ai.html" data-cursor="View" class="work-card reveal" style="--accent:#6e3785">
+          <div class="tags"><span>Product design</span><span>Agentic AI</span></div>
+          <h3>Merlin Ask AI <small>Agentic assistant</small></h3>
+          <p>Merlin’s agent for every role: the CEO, buyer, sales, project and finance teams ask in plain words and get the work done, from purchase orders to invoice matches.</p>
           <svg class="ps" viewBox="0 0 400 142" aria-hidden="true" focusable="false">
-            <g class="ps-chip"><rect x="232" y="2" width="166" height="24" rx="12"/><circle cx="246" cy="14" r="7"/><path class="ps-chip-ck" d="M242.5 14l2.5 2.5 4.5-5"/><text x="258" y="18">Plan shared with doctor</text></g>
-            <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><rect class="ps-i" x="-18" y="-15" width="36" height="30" rx="4"/><path class="ps-i" d="M-13 1h6l3-8 5 14 3-6h9"/></g></g>
-            <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><circle class="ps-f" cx="0" cy="-5" r="11"/><path class="ps-i" d="M-5 9h10M-4 15h8"/></g></g>
-            <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><rect class="ps-i" x="-17" y="-14" width="34" height="31" rx="4"/><path class="ps-i" d="M-17 -5h34M-8 -19v8M8 -19v8"/><rect class="ps-f" x="2" y="3" width="9" height="8" rx="1.5"/></g></g>
-            <g class="ps-scene" transform="translate(360 60)"><g class="ps-pop s3"><circle class="ps-i" cx="-11" cy="0" r="5"/><circle class="ps-f" cx="11" cy="-10" r="5"/><circle class="ps-f" cx="11" cy="10" r="5"/><path class="ps-i" d="M-6 -2l12 -6M-6 2l12 6"/></g></g>
+            <g class="ps-chip"><rect x="249" y="2" width="149" height="24" rx="12"/><circle cx="263" cy="14" r="7"/><path class="ps-chip-ck" d="M259.5 14l2.5 2.5 4.5-5"/><text x="275" y="18">PO submitted · Walsh</text></g>
+            <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><path class="ps-i" d="M-15 -14h30a3 3 0 0 1 3 3v15a3 3 0 0 1 -3 3h-18l-8 7v-7h-4a3 3 0 0 1 -3 -3v-15a3 3 0 0 1 3 -3z"/><circle class="ps-f" cx="-7" cy="-3.5" r="2.6"/><circle class="ps-f" cx="0" cy="-3.5" r="2.6"/><circle class="ps-f" cx="7" cy="-3.5" r="2.6"/></g></g>
+            <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><path class="ps-f" d="M-3 -16L1 -5L12 -1L1 3L-3 14L-7 3L-18 -1L-7 -5Z"/><path class="ps-i" d="M12 -17L14 -12L19 -10L14 -8L12 -3L10 -8L5 -10L10 -12Z"/></g></g>
+            <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><rect class="ps-i" x="-15" y="-17" width="30" height="34" rx="4"/><path class="ps-i" d="M-8 -8h16M-8 -1h16M-8 6h9"/><rect class="ps-f" x="-8" y="-12" width="10" height="3" rx="1.5"/></g></g>
+            <g class="ps-scene" transform="translate(360 60)"><g class="ps-pop s3"><rect class="ps-i" x="-17" y="-17" width="30" height="34" rx="4"/><path class="ps-i" d="M-10 -8h16M-10 -1h12"/><circle class="ps-f" cx="11" cy="13" r="8"/><path class="ps-ck2" d="M7.5 13l2.5 2.5 4.5-5"/></g></g>
             <line class="ps-trk" x1="40" y1="104" x2="360" y2="104"/>
             <line class="ps-on" x1="40" y1="104" x2="360" y2="104" pathLength="1"/>
             <circle class="ps-dot" cx="40" cy="104" r="7"/><g class="ps-node" transform="translate(40 104)"><g class="ps-pop s0"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
@@ -277,55 +237,15 @@
             <circle class="ps-dot" cx="253.3" cy="104" r="7"/><g class="ps-node" transform="translate(253.3 104)"><g class="ps-pop s2"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
             <circle class="ps-dot" cx="360" cy="104" r="7"/><g class="ps-node" transform="translate(360 104)"><g class="ps-pop s3"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
             <g class="ps-mk"><circle cx="40" cy="104" r="13"/></g>
-            <text class="ps-lbl" x="40" y="134" text-anchor="middle">TRACK</text>
-            <text class="ps-lbl" x="146.7" y="134" text-anchor="middle">INSIGHTS</text>
-            <text class="ps-lbl" x="253.3" y="134" text-anchor="middle">PLAN</text>
-            <text class="ps-lbl" x="360" y="134" text-anchor="middle">SHARE</text>
+            <text class="ps-lbl" x="40" y="134" text-anchor="middle">ASK</text>
+            <text class="ps-lbl" x="146.7" y="134" text-anchor="middle">THINK</text>
+            <text class="ps-lbl" x="253.3" y="134" text-anchor="middle">DRAFT</text>
+            <text class="ps-lbl" x="360" y="134" text-anchor="middle">APPROVE</text>
           </svg>
           <div class="work-visual">
-            <div class="work-shot ph-shot" aria-hidden="true">
+            <div class="work-shot">
               <div class="shot-bar"><i></i><i></i><i></i></div>
-              <div class="ph-body">
-                <div class="ph-nav"><b></b><i></i><i></i><i></i></div>
-                <div class="ph-hero"><div><i></i><i></i><i></i></div><span></span></div>
-                <div class="ph-cards"><i></i><i></i><i></i></div>
-                <em class="ph-soon">Case study coming soon</em>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="#work" data-cursor="Soon" class="work-card work-ph reveal" style="--accent:#e0794f">
-          <div class="tags"><span>Mobile app</span><span>Travel</span></div>
-          <h3>Project Six <small>Travel booking</small></h3>
-          <p>Placeholder project: a travel app that makes it easy to search, compare and book a trip, right up to boarding.</p>
-          <svg class="ps" viewBox="0 0 400 142" aria-hidden="true" focusable="false">
-            <g class="ps-chip"><rect x="232" y="2" width="166" height="24" rx="12"/><circle cx="246" cy="14" r="7"/><path class="ps-chip-ck" d="M242.5 14l2.5 2.5 4.5-5"/><text x="258" y="18">Boarding · Gate 12</text></g>
-            <g class="ps-scene" transform="translate(40 60)"><g class="ps-pop s0"><circle class="ps-i" cx="-3" cy="-3" r="11"/><path class="ps-i" d="M5 5l10 10"/><circle class="ps-f" cx="-3" cy="-3" r="4"/></g></g>
-            <g class="ps-scene" transform="translate(146.7 60)"><g class="ps-pop s1"><rect class="ps-i" x="-18" y="-15" width="15" height="30" rx="3"/><rect class="ps-i" x="3" y="-15" width="15" height="30" rx="3"/><rect class="ps-f" x="3" y="5" width="15" height="10" rx="2"/></g></g>
-            <g class="ps-scene" transform="translate(253.3 60)"><g class="ps-pop s2"><path class="ps-i" d="M-18 -10h36v6a4 4 0 0 0 0 8v6h-36v-6a4 4 0 0 0 0 -8z"/><path class="ps-f" d="M-6 -4h12v8h-12z"/></g></g>
-            <g class="ps-scene" transform="translate(360 60)"><g class="ps-pop s3"><path class="ps-f" d="M-17 2L17 -8L13 -2L-3 4L-1 14L-6 15L-10 5L-17 6Z"/></g></g>
-            <line class="ps-trk" x1="40" y1="104" x2="360" y2="104"/>
-            <line class="ps-on" x1="40" y1="104" x2="360" y2="104" pathLength="1"/>
-            <circle class="ps-dot" cx="40" cy="104" r="7"/><g class="ps-node" transform="translate(40 104)"><g class="ps-pop s0"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
-            <circle class="ps-dot" cx="146.7" cy="104" r="7"/><g class="ps-node" transform="translate(146.7 104)"><g class="ps-pop s1"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
-            <circle class="ps-dot" cx="253.3" cy="104" r="7"/><g class="ps-node" transform="translate(253.3 104)"><g class="ps-pop s2"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
-            <circle class="ps-dot" cx="360" cy="104" r="7"/><g class="ps-node" transform="translate(360 104)"><g class="ps-pop s3"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5"/></g></g>
-            <g class="ps-mk"><circle cx="40" cy="104" r="13"/></g>
-            <text class="ps-lbl" x="40" y="134" text-anchor="middle">SEARCH</text>
-            <text class="ps-lbl" x="146.7" y="134" text-anchor="middle">COMPARE</text>
-            <text class="ps-lbl" x="253.3" y="134" text-anchor="middle">BOOK</text>
-            <text class="ps-lbl" x="360" y="134" text-anchor="middle">BOARD</text>
-          </svg>
-          <div class="work-visual">
-            <div class="work-shot ph-shot" aria-hidden="true">
-              <div class="shot-bar"><i></i><i></i><i></i></div>
-              <div class="ph-body">
-                <div class="ph-nav"><b></b><i></i><i></i><i></i></div>
-                <div class="ph-hero"><div><i></i><i></i><i></i></div><span></span></div>
-                <div class="ph-cards"><i></i><i></i><i></i></div>
-                <em class="ph-soon">Case study coming soon</em>
-              </div>
+              <img src="images/ask-ai-cover.jpg" alt="Ask AI in Merlin: 'You have 3 meetings scheduled today, Sneha. Here’s your agenda' with meeting cards, attendees and attached files" loading="lazy" />
             </div>
           </div>
         </a>
@@ -353,51 +273,64 @@
     <!-- EXPERIENCE -->
     <!-- BRANDING: Sri Ganesh brand identity -->
     <section id="branding" class="section container br-section">
-      <p class="xp-idx reveal">Branding</p>
-      <h2 class="xp-title reveal">Beyond the <em>screen</em></h2>
-      <a class="br-card reveal" href="branding.html" data-cursor="Open">
-        <span class="br-thumb"><img src="images/sg-cover.jpg" alt="Sri Ganesh campaign posters: 'With Ever Jewel We Deliver Trust' with a gold chain on black stone, and the gold wordmark" loading="lazy" /></span>
-        <span class="br-meta">
-          <span class="br-name">Sri Ganesh <small>Diamonds &amp; Jewellery</small></span>
-          <span class="br-sub">Brand identity · 12 pages</span>
-          <span class="br-open">View brand book <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
+      <div class="bw-head">
+        <div>
+          <p class="xp-idx reveal">Branding</p>
+          <h2 class="xp-title reveal">Beyond the <em>screen</em></h2>
+        </div>
+        <a href="branding-all.html" class="view-all bw-all reveal">View all ↗</a>
+      </div>
+      <div class="bw-grid">
+        <a class="bw-card reveal" href="vday.html" data-cursor="Open">
+          <span class="bw-media wac"><img src="images/sg-strips/07-vday-sky.jpg" style="--pos:50% 50%" alt="#WeAreCommitted V-Day campaign title over a pink and blue evening sky" loading="lazy" /><span class="wac-t" aria-hidden="true"><span class="wac-h"><i style="--i:0">#</i><i style="--i:1">W</i><i style="--i:2">e</i><i style="--i:3">A</i><i style="--i:4">r</i><i style="--i:5">e</i><i style="--i:6">C</i><i style="--i:7">o</i><i style="--i:8">m</i><i style="--i:9">m</i><i style="--i:10">i</i><i style="--i:11">t</i><i style="--i:12">t</i><i style="--i:13">e</i><i style="--i:14">d</i></span><span class="wac-s">V-Day campaign</span><span class="wac-hearts"><b style="--x:18%;--d:0s">♥</b><b style="--x:34%;--d:1.6s">♥</b><b style="--x:66%;--d:.8s">♥</b><b style="--x:82%;--d:2.4s">♥</b></span></span></span>
+          <span class="bw-row"><b class="bw-name">V-Day Sale</b><span class="bw-meta">Sale campaign</span></span>
+          <span class="bw-desc">#WeAreCommitted, a Valentine’s Day sale for Sublime. Gradients, element kits, stickers and sale banners.</span>
+        </a>
+        <a class="bw-card reveal" href="offers.html" data-cursor="Open">
+          <span class="bw-media bw-mosaic" role="img" aria-label="Moving columns of Sublime offer tiles, a Clean Christmas emailer, a BOGO Deals post and a makeup sale emailer"><span class="bw-cols"><span class="bw-col" style="--d:72s"><span class="bw-track"><img src="images/collage/col-6.jpg" width="240" height="2310" alt="" loading="lazy" /><img src="images/collage/col-6.jpg" width="240" height="2310" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:78s"><span class="bw-track"><img src="images/collage/col-1.jpg" width="240" height="2310" alt="" loading="lazy" /><img src="images/collage/col-1.jpg" width="240" height="2310" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:64s"><span class="bw-track"><img src="images/collage/col-2.jpg" width="240" height="2310" alt="" loading="lazy" /><img src="images/collage/col-2.jpg" width="240" height="2310" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:86s"><span class="bw-track"><img src="images/collage/col-3.jpg" width="240" height="2490" alt="" loading="lazy" /><img src="images/collage/col-3.jpg" width="240" height="2490" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:70s"><span class="bw-track"><img src="images/collage/col-4.jpg" width="240" height="2190" alt="" loading="lazy" /><img src="images/collage/col-4.jpg" width="240" height="2190" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:82s"><span class="bw-track"><img src="images/collage/col-5.jpg" width="240" height="2490" alt="" loading="lazy" /><img src="images/collage/col-5.jpg" width="240" height="2490" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:66s"><span class="bw-track"><img src="images/collage/col-6.jpg" width="240" height="2310" alt="" loading="lazy" /><img src="images/collage/col-6.jpg" width="240" height="2310" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:74s"><span class="bw-track"><img src="images/collage/col-7.jpg" width="240" height="2310" alt="" loading="lazy" /><img src="images/collage/col-7.jpg" width="240" height="2310" alt="" loading="lazy" /></span></span><span class="bw-col" style="--d:90s"><span class="bw-track"><img src="images/collage/col-2.jpg" width="240" height="2310" alt="" loading="lazy" /><img src="images/collage/col-2.jpg" width="240" height="2310" alt="" loading="lazy" /></span></span></span></span>
+          <span class="bw-row"><b class="bw-name">Marketing Collaterals</b><span class="bw-meta">Collaterals</span></span>
+          <span class="bw-desc">37 offer tiles in three looks for 30+ clean beauty brands on Sublime, plus emailers and BOGO sale banners.</span>
+        </a>
+        <a class="bw-card reveal" href="hammer.html" data-cursor="Open">
+          <span class="bw-media"><video src="images/hammer/h01b.mp4" poster="images/sg-strips/04-hammer-still.jpg" width="1440" height="810" autoplay muted loop playsinline preload="metadata" aria-label="Hammer brand film: the wordmark over a woman enjoying music on headphones"></video></span>
+          <span class="bw-row"><b class="bw-name">Hammer</b><span class="bw-meta">Brand identity</span></span>
+          <span class="bw-desc">India’s first athleisure tech brand. Wordmark, product logo, posters, billboards and the launch campaign.</span>
+        </a>
+        <a class="bw-card reveal" href="mawka.html" data-cursor="Open">
+          <span class="bw-media"><img src="images/sg-strips/05-mawka-logo.jpg" style="--pos:50% 50%" alt="Mawka logo over a couple in silhouette at a window table at dusk" loading="lazy" /></span>
+          <span class="bw-row"><b class="bw-name">Mawka</b><span class="bw-meta">Brand identity</span></span>
+          <span class="bw-desc">A dating app for cancer survivors. Logo, app icon, colour, posters, social, a billboard and signage.</span>
+        </a>
+        <a class="bw-card reveal" href="branding.html" data-cursor="Open">
+          <span class="bw-media"><img src="images/sg-strips/01-necklace-logo.jpg" style="--pos:50% 50%" alt="Sri Ganesh Diamonds &amp; Jewellery logo over a diamond necklace and bracelet" loading="lazy" /></span>
+          <span class="bw-row"><b class="bw-name">Sri Ganesh</b><span class="bw-meta">Brand identity</span></span>
+          <span class="bw-desc">A jewellery house since 1964. Logo, colour, patterns, packaging, stationery and the store front.</span>
+        </a>
+        <a class="bw-card reveal" href="iflex.html" data-cursor="Open">
+          <span class="bw-media"><img src="images/sg-strips/02-iflex.jpg" style="--pos:56% 50%" alt="iFlex gym logo over two athletes lifting dumbbells" loading="lazy" /></span>
+          <span class="bw-row"><b class="bw-name">iFlex</b><span class="bw-meta">Brand identity</span></span>
+          <span class="bw-desc">A gym and fitness centre. Logo, colour, typography, patterns, stationery, posters and social.</span>
+        </a>
+      </div>
     </section>
 
     <section id="experience" class="section container xp-section">
       <p class="xp-idx reveal">Experience</p>
       <h2 class="xp-title reveal">Where I’ve <em>been</em></h2>
       <div class="xp-rows">
-        <div class="xp-row reveal"><span class="xp-when is-now"><i></i>2024 — Now</span><h3>Merlin AI</h3><p>Product Designer. Designing an AI-native execution platform for construction, connecting estimating, procurement, operations and finance.</p></div>
-        <div class="xp-row reveal"><span class="xp-when">2+ years</span><h3>Sublime &amp; IT Guy</h3><p>UI/UX Designer. Research-led website redesigns, e-commerce and app design, from user research to final UI.</p></div>
-        <div class="xp-row reveal"><span class="xp-when">Education</span><h3>NIFT</h3><p>Bachelor of Design.</p></div>
+        <div class="xp-row reveal"><span class="xp-when is-now"><i></i>2024 — Present</span><h3>Merlin AI</h3><p>Product Designer. Designing an AI-native execution platform for construction, connecting estimating, procurement, operations and finance.</p></div>
+        <div class="xp-row reveal"><span class="xp-when">Feb 2024 — Oct 2024</span><h3>IT Guy</h3><p>User Experience Designer. Research-led website and app design for a blockchain and Web3 solutions company, from user research to final UI.</p></div>
+        <div class="xp-row reveal"><span class="xp-when">Aug 2022 — Jan 2024</span><h3>Sublime Life</h3><p>UI and Visual Designer. A clean beauty e-commerce store: the website redesign, sale campaigns and marketing collaterals.</p></div>
+        <div class="xp-row reveal"><span class="xp-when">2018 — 2022</span><h3>NIFT</h3><p>Bachelor of Design.</p></div>
       </div>
     </section>
 
     <!-- ABOUT ME: cream "day" panel with statement, portrait card and an animated "off the clock" scene -->
-    <section id="about-me" class="about-day" aria-label="About me">
+    <section id="about" class="about-day" aria-label="About me">
       <div class="container">
         <p class="ad-idx reveal">About</p>
-        <p class="ad-statement reveal">I turn messy, complex problems<br />into calm, <em>simple</em> experiences<br />people actually enjoy using.</p>
+        <p class="ad-statement reveal">I turn messy, complex problems into calm, <em>simple</em> experiences people actually enjoy using.</p>
         <div class="ad-grid">
-          <figure class="ad-portrait reveal">
-            <div class="ad-card">
-              <svg class="ad-art" viewBox="0 0 400 440" aria-hidden="true">
-                <circle cx="200" cy="250" r="170" class="ad-orbit"/>
-                <circle cx="200" cy="250" r="128" class="ad-sun"/>
-                <path class="ad-spark" d="M64 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
-                <path class="ad-spark s2" d="M352 96l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
-                <path class="ad-spark s3" d="M40 360l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
-                <circle cx="70" cy="250" r="5" class="ad-dot"/><circle cx="344" cy="330" r="4" class="ad-dot"/>
-              </svg>
-              <div class="ad-photo"><span>PK</span><small>Add your photo<br />images/pranav.jpg</small></div>
-              <div class="ad-note">talk to<br />real people</div>
-              <div class="ad-cursor"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 16 2.5-6.5L16 8z"/></svg><b>Pranav</b></div>
-              <div class="ad-wire"><i></i><span></span><span></span><em></em></div>
-            </div>
-            <figcaption><b>Pranav Kaushik</b><span>Product Designer · UI/UX</span></figcaption>
-          </figure>
           <div class="ad-copy">
             <figure class="ad-life reveal">
               <figcaption>Off the clock</figcaption>
@@ -408,24 +341,24 @@
                 <div><b>B.Des</b><span>NIFT</span></div>
               </div>
             </figure>
-            <p class="ad-bio reveal">I’m a product designer at <b>Merlin AI</b>, and before that spent 2+ years as a UI/UX designer at <b>Sublime &amp; IT Guy</b>. I studied design at <b>NIFT</b>. I like starting with real people, sketching fast, testing early and refining until the product feels easy and calm.</p>
+            <p class="ad-bio reveal">Product Designer with 4+ years of experience creating intuitive, user-centred digital experiences that simplify complex problems. Skilled in UX strategy, interaction design, prototyping, and design systems, with experience designing AI-powered products, Agentic AI workflows, and Augmented Reality (AR) solutions. Passionate about combining design thinking, technology, and business strategy to build meaningful, scalable, and impactful products.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- AFFIRMATIONS -->
+    <!-- TOOLS -->
     <section class="section">
-      <p class="container affirm-title">Some affirmations for you…</p>
-      <div class="marquee affirmations">
+      <p class="container affirm-title">Tools I use…</p>
+      <div class="marquee affirmations tools">
         <div class="marquee-track" id="affirm-track">
-          <span>You're doing better than you think.</span>
-          <span>Small steps still move you forward.</span>
-          <span>Your ideas are worth sharing.</span>
-          <span>Rest is part of the process.</span>
-          <span>You belong in the room.</span>
-          <span>Progress over perfection.</span>
-          <span>Today is a fresh start.</span>
+          <span><i class="tool-ic ti-figma" aria-hidden="true"><svg viewBox="0 0 16 24"><path fill="#F24E1E" d="M0 4a4 4 0 0 1 4-4h4v8H4a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M8 0h4a4 4 0 0 1 0 8H8z"/><path fill="#A259FF" d="M0 12a4 4 0 0 1 4-4h4v8H4a4 4 0 0 1-4-4z"/><circle fill="#1ABCFE" cx="12" cy="12" r="4"/><path fill="#0ACF83" d="M0 20a4 4 0 0 1 4-4h4v4a4 4 0 0 1-8 0z"/></svg></i>Figma</span>
+          <span><i class="tool-ic ti-figjam" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11" rx="2.5" fill="#FFC700"/><circle cx="16" cy="16" r="5.5" fill="#fff"/></svg></i>FigJam</span>
+          <span><i class="tool-ic ti-ai" aria-hidden="true">Ai</i>Illustrator</span>
+          <span><i class="tool-ic ti-ps" aria-hidden="true">Ps</i>Photoshop</span>
+          <span><i class="tool-ic ti-ae" aria-hidden="true">Ae</i>After Effects</span>
+          <span><i class="tool-ic ti-cc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.6 9.6c-.8-.9-1.9-1.5-3.1-1.5a4 4 0 0 0 0 8c2.6 0 3.6-2.4 5-4.6.9-1.4 1.8-2.4 3.2-2.4M19.7 9.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M8.4 14.4c1.6 1.4 3.6 1.7 5.6 1.7h3.3a3.1 3.1 0 0 0 0-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></i>Adobe Creative Cloud</span>
+          <span><i class="tool-ic ti-claude" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.6 12.2L21.1 13.3M13.3 13.0L17.8 16.6M12.6 13.5L15.2 20.0M11.8 13.6L11.0 18.9M11.0 13.3L6.2 19.4M10.5 12.6L5.0 14.8M10.4 11.8L3.7 10.8M10.7 11.0L6.3 7.6M11.4 10.5L8.6 3.7M12.2 10.4L13.0 4.6M13.0 10.7L17.4 5.1M13.5 11.4L18.6 9.3" stroke="#D97757" stroke-width="2.3" stroke-linecap="round"/></svg></i>Claude</span>
         </div>
       </div>
     </section>
@@ -433,7 +366,7 @@
     <!-- CONTACT -->
     <section id="contact" class="section container">
       <div class="cta reveal">
-        <h2>Let's talk, maybe?</h2>
+        <h2>Let’s Talk, to know more about me</h2>
         <p>Want to chat about design, ideas, a project, or just say hi? My inbox is always open.</p>
         <div class="contact-links">
           <a class="cl-card" href="mailto:11kaushik21@gmail.com" data-cursor="Say hi">
