@@ -513,6 +513,19 @@
     .pd-crane-slot { position: absolute; grid-row: 2; grid-column: 1; top: 0; left: 0; right: 0; height: 0; }
     .pd-crane-slot .crane { position: absolute; top: 0; left: 7%; width: 170px; margin: 0; }
     @media (max-width: 899px) { .pd-crane-slot { display: none; } }
+    .pd-meth { display: grid; gap: 24px; margin: 48px 0; }
+    .pd-meth-card { display: grid; grid-template-columns: 34% 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+    .pd-meth-tx { align-self: center; padding: 40px 36px; }
+    .pd-meth-h { margin: 0 0 20px; font-size: 30px; font-weight: 600 !important; line-height: 1.2; color: var(--ink); }
+    .pd-meth-tx ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+    .pd-meth-art { display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--surface-2); }
+    .pd-meth-art svg { display: block; width: 100%; height: auto; max-height: 280px; }
+    .pd-meth .s-k { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pd-meth .s-f { fill: none; stroke: color-mix(in srgb, var(--muted) 50%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+    .pd-meth .s-a { fill: none; stroke: var(--acc); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .pd-meth .s-p { fill: var(--surface); }
+    .pd-meth .s-fill { fill: var(--acc); stroke: none; }
+    @media (max-width: 699px) { .pd-meth-card { grid-template-columns: 1fr; } .pd-meth-tx { padding: 26px 22px; } .pd-meth-h { font-size: 24px; } }
     .pd-cmp-hd { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
     .pd-logo { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 6px; font-size: 21px; font-weight: 700; line-height: 1; }
     .pd-logo-pc { background: #1b1d1f; overflow: hidden; }
@@ -1483,6 +1496,18 @@
   .pd-cmp > article:nth-of-type(3) { margin-left: 43%; }
   .pd-cmp { padding-bottom: calc(64 * var(--k)); }
   .pd-crane-slot .crane { position: absolute; top: 0; left: 7%; width: calc(170 * var(--k)); margin: 0; }
+  .pd-meth { display: grid; gap: calc(24 * var(--k)); margin: calc(48 * var(--k)) 0; }
+  .pd-meth-card { display: grid; grid-template-columns: 34% 1fr; border: 1px solid var(--line); border-radius: calc(16 * var(--k)); overflow: hidden; background: var(--surface); }
+  .pd-meth-tx { align-self: center; padding: calc(40 * var(--k)) calc(36 * var(--k)); }
+  .pd-meth-h { margin: 0 0 calc(20 * var(--k)); font-size: calc(30 * var(--k)); font-weight: 600 !important; line-height: 1.2; color: var(--ink); }
+  .pd-meth-tx ul { display: grid; gap: calc(10 * var(--k)); margin: 0; padding: 0; list-style: none; font-size: calc(15 * var(--k)); line-height: 1.5; color: var(--ink-2); }
+  .pd-meth-art { display: flex; align-items: center; justify-content: center; padding: calc(20 * var(--k)); background: var(--surface-2); }
+  .pd-meth-art svg { display: block; width: 100%; height: auto; max-height: calc(280 * var(--k)); }
+  .pd-meth .s-k { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pd-meth .s-f { fill: none; stroke: color-mix(in srgb, var(--muted) 50%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+  .pd-meth .s-a { fill: none; stroke: var(--acc); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pd-meth .s-p { fill: var(--surface); }
+  .pd-meth .s-fill { fill: var(--acc); stroke: none; }
   .pd-cmp-hd { display: flex; align-items: center; gap: calc(14 * var(--k)); padding-bottom: calc(16 * var(--k)); margin-bottom: calc(18 * var(--k)); border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
   .pd-logo { flex: none; display: grid; place-items: center; width: calc(42 * var(--k)); height: calc(42 * var(--k)); border-radius: calc(6 * var(--k)); font-size: calc(21 * var(--k)); font-weight: 700; line-height: 1; }
   .pd-logo-pc { background: #1b1d1f; overflow: hidden; }
@@ -2236,6 +2261,16 @@
           <div class="pd-ov-t">
           <p>I ran a short survey to get quantitative data on how construction teams work today and where their time goes. <strong>38 people</strong> responded — from general contractors, modular and prefab manufacturers and developers — across project, procurement, finance and site roles.</p>
           </div>
+        </div>
+        <div class="pd-meth">
+          <article class="pd-meth-card">
+            <div class="pd-meth-tx"><h4 class="pd-meth-h">Survey</h4><ul><li>8 research questions</li><li>38 responses</li><li>General contractors, modular &amp; prefab manufacturers and developers</li><li>Project, procurement, finance and site roles</li></ul></div>
+            <div class="pd-meth-art"><svg viewBox="0 0 560 260" aria-hidden="true" focusable="false"><path class="s-f" d="M20 236 H540"/><rect class="s-k" x="150" y="40" width="230" height="150" rx="8"/><rect class="s-f" x="162" y="52" width="206" height="126" rx="3"/><path class="s-k" d="M128 190 H402 L418 206 H112 Z"/><g transform="rotate(-6 255 155)"><rect class="s-k s-p" x="180" y="70" width="150" height="170" rx="6"/><path class="s-k" d="M198 92 H290"/><rect class="s-k" x="198" y="110" width="14" height="14" rx="3"/><path class="s-f" d="M222 118 H310"/><path class="s-a" d="M201 118 L204.5 121.5 L210 114"/><rect class="s-k" x="198" y="138" width="14" height="14" rx="3"/><path class="s-f" d="M222 146 H290"/><path class="s-a" d="M201 146 L204.5 149.5 L210 142"/><rect class="s-k" x="198" y="166" width="14" height="14" rx="3"/><path class="s-f" d="M222 174 H310"/><rect class="s-k" x="198" y="194" width="14" height="14" rx="3"/><path class="s-f" d="M222 202 H290"/><path class="s-a" d="M201 202 L204.5 205.5 L210 198"/></g><path class="s-k s-p" d="M346 236 L356 240 L404 126 L394 122 Z"/><path class="s-k" d="M346 236 L348 247 L356 240"/><rect class="s-k s-p" x="420" y="56" width="110" height="120" rx="8"/><path class="s-f" d="M432 160 H518"/><rect class="s-fill" x="436" y="100" width="14" height="60" rx="2"/><rect class="s-fill" x="458" y="78" width="14" height="82" rx="2" opacity=".8"/><rect class="s-fill" x="480" y="120" width="14" height="40" rx="2" opacity=".6"/><rect class="s-fill" x="502" y="134" width="14" height="26" rx="2" opacity=".4"/><path class="s-f" d="M434 72 H486"/></svg></div>
+          </article>
+          <article class="pd-meth-card">
+            <div class="pd-meth-tx"><h4 class="pd-meth-h">Interviews</h4><ul><li>Sat with people while they did real work</li><li>A project manager, a procurement lead and a finance controller</li><li>3 participants featured below</li></ul></div>
+            <div class="pd-meth-art"><svg viewBox="0 0 560 260" aria-hidden="true" focusable="false"><path class="s-f" d="M20 244 H540"/><rect class="s-k" x="50" y="26" width="340" height="196" rx="10"/><path class="s-k" d="M204 222 L196 244 H244 L236 222"/><rect class="s-f" x="66" y="42" width="150" height="150" rx="6"/><rect class="s-a" x="224" y="42" width="150" height="150" rx="6"/><circle class="s-k" cx="141" cy="100" r="22"/><path class="s-k" d="M99 192 C102 146 180 146 183 192"/><path class="s-f" d="M129 98 H137 M145 98 H153"/><circle class="s-k" cx="299" cy="100" r="22"/><path class="s-k" d="M257 192 C260 146 338 146 341 192"/><path class="s-k" d="M277 94 C279 70 319 70 321 94"/><circle class="s-f" cx="196" cy="208" r="5"/><circle class="s-f" cx="220" cy="208" r="5"/><circle class="s-fill" cx="244" cy="208" r="5"/><path class="s-k" d="M412 36 H508 Q520 36 520 48 V80 Q520 92 508 92 H446 L430 106 L432 92 H412 Q400 92 400 80 V48 Q400 36 412 36 Z"/><path class="s-f" d="M416 56 H500 M416 72 H476"/><rect class="s-k s-p" x="412" y="124" width="112" height="112" rx="6"/><path class="s-f" d="M426 148 H508 M426 164 H500 M426 180 H508 M426 196 H488"/><path class="s-a" d="M426 212 H474"/><path class="s-k s-p" d="M470 238 L479 242 L530 132 L521 128 Z"/></svg></div>
+          </article>
         </div>
         <div class="pd-charts">
           <figure class="pd-pie"><figcaption>What is your role?</figcaption><div><i style="background:conic-gradient(var(--c1) 0 34%, var(--c2) 0 55%, var(--c3) 0 79%, var(--c4) 0 92%, var(--c5) 0)"></i><ul><li style="--c:var(--c1)">Project manager · 34%</li><li style="--c:var(--c2)">Procurement · 21%</li><li style="--c:var(--c3)">Finance · 24%</li><li style="--c:var(--c4)">Site supervisor · 13%</li><li style="--c:var(--c5)">Owner · 8%</li></ul></div></figure>
