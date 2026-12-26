@@ -447,8 +447,14 @@
     .pd-notes .p { background: var(--c2); }
     .pd-notes .w { background: #fbfaf6; border: 1.5px solid #1c1a14; }
     .pd-notes .c { width: 100px; height: 100px; border-radius: 50%; background: var(--c5); border: 1.5px solid #1c1a14; }
-    .pd-notes .n { translate: 0 var(--dy, 0px); opacity: var(--o, 1); }
-    .pd-notes .n::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 240px; margin-left: -.75px; background: linear-gradient(to top, var(--muted), transparent); opacity: var(--ro, 0); pointer-events: none; }
+    .pd-notes .n { z-index: 1; translate: var(--dx, 0px) var(--dy, 0px); opacity: var(--o, 1); }
+    .pd-notes.has-crane { margin-top: 150px; }
+    .pd-notes svg.nc { left: 0; top: -150px; width: 100%; height: auto; overflow: visible; z-index: 0; color: var(--muted); stroke: none; pointer-events: none; }
+    .nc .c-l { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .nc .c-thin { stroke-width: 1.9; }
+    .nc .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
+    .nc .c-rope { stroke-width: 2; }
+    .nc .c-ground { stroke-dasharray: 3 9; stroke-width: 2.2; }
     .pd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .pd-crumb { font-size: 14px; color: var(--acc); }
     .pd-subline { margin-top: 6px; }
@@ -1379,8 +1385,14 @@
   .pd-notes .p { background: var(--c2); }
   .pd-notes .w { background: #fbfaf6; border: 1.5px solid #1c1a14; }
   .pd-notes .c { width: calc(100 * var(--k)); height: calc(100 * var(--k)); border-radius: 50%; background: var(--c5); border: 1.5px solid #1c1a14; }
-  .pd-notes .n { translate: 0 var(--dy, 0px); opacity: var(--o, 1); }
-  .pd-notes .n::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: calc(240 * var(--k)); margin-left: -.75px; background: linear-gradient(to top, var(--muted), transparent); opacity: var(--ro, 0); pointer-events: none; }
+  .pd-notes .n { z-index: 1; translate: var(--dx, 0px) var(--dy, 0px); opacity: var(--o, 1); }
+  .pd-notes.has-crane { margin-top: 150px; }
+  .pd-notes svg.nc { left: 0; top: -150px; width: 100%; height: auto; overflow: visible; z-index: 0; color: var(--muted); stroke: none; pointer-events: none; }
+  .nc .c-l { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .nc .c-thin { stroke-width: 1.9; }
+  .nc .c-fill { fill: color-mix(in srgb, currentColor 18%, transparent); }
+  .nc .c-rope { stroke-width: 2; }
+  .nc .c-ground { stroke-dasharray: 3 9; stroke-width: 2.2; }
   .pd-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(24 * var(--k)); flex-wrap: wrap; }
   .pd-crumb { font-size: calc(14 * var(--k)); color: var(--acc); }
   .pd-subline { margin-top: calc(6 * var(--k)); }
@@ -2740,28 +2752,79 @@
     addEventListener('load', fit);
     fit();
   })();
-    // problem notes: lowered in one by one on a rope as you scroll down, lifted back up as you scroll up
+    // problem notes: a hand-drawn crane carries the cards in one by one as you scroll down –
+    // the trolley runs out along the jib, lowers a card into place, lets go and lifts the hook;
+    // scrolling back up plays it in reverse
     (() => {
       const box = document.querySelector('.pd-notes');
-      if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!box) return;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const notes = [...box.querySelectorAll('.n')];
-      const ease = (q) => 1 - Math.pow(1 - q, 3);
+      const NS = 'http://www.w3.org/2000/svg', T = 150, JT = 30, JB = 46, HY0 = JB + 16;
+      box.classList.add('has-crane');
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'nc'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+      box.appendChild(svg);
+      let W = 0, home = 0, targets = [], parts = null;
+      const ease = (q) => q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const build = () => {
+        W = box.offsetWidth; const G = T + box.offsetHeight, H = G + 4;
+        const xa = W - 14, xb = W, tip = 22, cw = W + 22;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        let jib = 'M' + tip + ' ' + JT + ' H' + xa + ' M' + tip + ' ' + JB + ' H' + xa + ' M' + tip + ' ' + JT + ' V' + JB;
+        for (let x = xa, up = true; x > tip; x -= 16, up = !up) jib += ' M' + x + ' ' + (up ? JB : JT) + ' L' + Math.max(tip, x - 16) + ' ' + (up ? JT : JB);
+        let mast = 'M' + xa + ' ' + G + ' V' + JT + ' M' + xb + ' ' + G + ' V' + JT;
+        for (let y = G, l = true; y > JB; y -= 18, l = !l) mast += ' M' + (l ? xa : xb) + ' ' + y + ' L' + (l ? xb : xa) + ' ' + Math.max(JB, y - 18);
+        const ax = (xa + xb) / 2;
+        const tie = 'M' + xa + ' ' + JT + ' L' + ax + ' 6 L' + xb + ' ' + JT + ' M' + ax + ' 6 L' + tip + ' ' + JT + ' M' + ax + ' 6 L' + cw + ' ' + JT +
+          ' M' + xb + ' ' + JT + ' H' + cw + ' M' + xb + ' ' + JB + ' H' + cw + ' V' + JT + ' M' + (xa - 12) + ' ' + G + ' H' + (xb + 12);
+        const fill = 'M' + (cw - 14) + ' ' + JB + ' h14 v16 h-14 Z M' + (xa - 14) + ' ' + JB + ' h14 v13 h-14 Z';
+        svg.innerHTML = '<g filter="url(#crane-rough)"><path class="c-l c-thin" d="' + jib + '"/><path class="c-l" d="' + mast + '"/>' +
+          '<path class="c-l c-thin" d="' + tie + '"/><path class="c-l c-fill" d="' + fill + '"/></g>' +
+          '<path class="c-l c-ground" d="M0 ' + (G + 1.5) + ' H' + cw + '"/>' +
+          '<rect class="c-l c-fill nc-trolley" y="' + JB + '" width="12" height="5"/><line class="c-l c-rope nc-rope"/>' +
+          '<path class="c-l nc-hook"/><path class="c-l c-thin nc-sling"/>';
+        parts = { trolley: svg.querySelector('.nc-trolley'), rope: svg.querySelector('.nc-rope'), hook: svg.querySelector('.nc-hook'), sling: svg.querySelector('.nc-sling') };
+        home = xa - 30;
+        targets = notes.map((n) => ({ x: n.offsetLeft + n.offsetWidth / 2, top: n.offsetTop, w: n.offsetWidth }));
+        frame();
+      };
       let raf = 0;
       const frame = () => {
         raf = 0;
+        if (!parts) return;
         const vh = innerHeight, r = box.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
+        const p = still ? 1 : clamp((vh * .95 - r.top) / (vh * .7));
+        const seg = Math.min(notes.length - 1, Math.floor(p * notes.length)), u = still ? 1 : clamp(p * notes.length - seg);
+        const prev = seg ? targets[seg - 1].x : home, t = targets[seg];
+        const hyLand = T + t.top - 20;
+        let tx = prev, hy = HY0, hold = false;
+        if (u < .4) { tx = prev + (t.x - prev) * ease(clamp((u - .1) / .3)); hold = true; }
+        else if (u < .8) { tx = t.x; hy = HY0 + (hyLand - HY0) * ease((u - .4) / .4); hold = true; }
+        else { tx = t.x; hy = hyLand + (HY0 - hyLand) * ease((u - .8) / .2); }
         notes.forEach((n, i) => {
-          const q = Math.max(0, Math.min(1, (p - i * 0.15) / 0.4));
-          n.style.setProperty('--dy', (-(1 - ease(q)) * 180).toFixed(1) + 'px');
-          n.style.setProperty('--o', Math.min(1, q * 4).toFixed(3));
-          n.style.setProperty('--ro', Math.min(1, (1 - q) * 4).toFixed(3));
+          let dx = 0, dy = 0, o = 1;
+          if (i > seg) o = 0;
+          else if (i === seg && hold) { dx = tx - t.x; dy = hy + 20 - T - t.top; o = clamp(u / .1); }
+          n.style.setProperty('--dx', dx.toFixed(1) + 'px');
+          n.style.setProperty('--dy', dy.toFixed(1) + 'px');
+          n.style.setProperty('--o', o.toFixed(3));
         });
+        parts.trolley.setAttribute('x', (tx - 6).toFixed(1));
+        parts.rope.setAttribute('x1', tx.toFixed(1)); parts.rope.setAttribute('x2', tx.toFixed(1));
+        parts.rope.setAttribute('y1', JB + 5); parts.rope.setAttribute('y2', hy.toFixed(1));
+        parts.hook.setAttribute('d', 'M' + tx.toFixed(1) + ' ' + hy.toFixed(1) + ' v6 c0 5 -6.5 5 -6.5 .5');
+        const sw = Math.min(26, t.w / 2 - 8), o = hold ? clamp(u / .1) : 0;
+        parts.sling.setAttribute('d', 'M' + tx.toFixed(1) + ' ' + (hy + 8).toFixed(1) + ' l' + (-sw) + ' 12 M' + tx.toFixed(1) + ' ' + (hy + 8).toFixed(1) + ' l' + sw + ' 12');
+        parts.sling.style.opacity = o;
       };
       const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
       addEventListener('scroll', ask, { passive: true });
-      addEventListener('resize', ask);
-      frame();
+      addEventListener('resize', build);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      addEventListener('load', build);
+      build();
     })();
     // hero city glow: follows the mouse with a little easing
     (() => {
