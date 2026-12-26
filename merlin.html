@@ -399,6 +399,9 @@
     .pd .pd-ov-t p + p { margin-top: 32px; }
     .pd-ov-list { display: grid; gap: 20px; padding-left: 18px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
     .pd-ov-band .pd-ov-list { color: color-mix(in srgb, var(--on-band) 86%, transparent); }
+    .pd-chev { margin-top: 32px; padding-left: 0; list-style: none; }
+    .pd-chev li { position: relative; padding-left: 22px; }
+    .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 7px; height: 7px; border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: rotate(45deg); }
     .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
     .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -1326,6 +1329,9 @@
   .pd .pd-ov-t p + p { margin-top: calc(32 * var(--k)); }
   .pd-ov-list { display: grid; gap: calc(20 * var(--k)); padding-left: calc(18 * var(--k)); font-size: calc(16 * var(--k)); line-height: 1.7; color: var(--ink-2); }
   .pd-ov-band .pd-ov-list { color: color-mix(in srgb, var(--on-band) 86%, transparent); }
+  .pd-chev { margin-top: calc(32 * var(--k)); padding-left: 0; list-style: none; }
+  .pd-chev li { position: relative; padding-left: calc(22 * var(--k)); }
+  .pd-chev li::before { content: ""; position: absolute; left: 1px; top: .62em; width: calc(7 * var(--k)); height: calc(7 * var(--k)); border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: rotate(45deg); }
   .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -2013,8 +2019,8 @@
     <section class="pd">
       <div class="wrap pd-problem">
         <div>
-          <h2 class="pd-h">Problem Statement</h2>
-          <ul class="pd-list">
+          <h3 class="pd-ov-h">Problem Statement</h3>
+          <ul class="pd-ov-list pd-chev">
             <li>Most of a project manager's day goes on chasing updates — not on managing the project.</li>
             <li>The same data (a purchase order, a quantity, a price) is typed into three different tools, and every copy can drift.</li>
             <li>Teams only learn whether a job made money after month-end — long after they could have acted.</li>
