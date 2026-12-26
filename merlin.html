@@ -405,7 +405,7 @@
     .pd-ov-t .pd-chev { margin-top: 0; }
     .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
     .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
-    .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin: 56px -18px 0; }
+    .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 48px; padding: 28px 6px; background: var(--paper); border-radius: 14px; }
     .pd-think > div { padding: 0 18px; border-left: 1px solid var(--line); }
     .pd-think > div:first-child { border-left: 0; }
     .pd-think-art { position: relative; padding: 14px 8px; }
@@ -417,8 +417,8 @@
     .pd-think .a { stroke: #f2ae40; stroke-width: 1.8; }
     .pd-think .c { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1; }
     .pd-think .df { fill: #f2ae40; }
-    .pd-think h4 { margin: 22px 0 0; font-size: 16px; font-weight: 600 !important; color: var(--ink); }
-    .pd-think p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+    .pd-think h4 { margin: 18px 0 0; font-size: 14px; font-weight: 600 !important; color: var(--ink); }
+    .pd-band .pd-think p, .pd-think p { margin-top: 6px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
     .pd-think.js .dr { stroke-dashoffset: 1; transition: stroke-dashoffset .62s cubic-bezier(.4, 0, .2, 1); }
     .pd-think.js .df { fill-opacity: 0; transition: fill-opacity .38s ease-out; }
     .pd-think.js h4, .pd-think.js p { opacity: 0; transform: translateY(10px); transition: opacity .55s, transform .55s cubic-bezier(.16, 1, .3, 1); }
@@ -426,7 +426,7 @@
     .pd-think.js .on .df { fill-opacity: 1; }
     .pd-think.js .on h4, .pd-think.js .on p { opacity: 1; transform: none; }
     @media (max-width: 899px) {
-      .pd-think { grid-template-columns: 1fr 1fr; gap: 40px 0; margin: 48px -12px 0; }
+      .pd-think { grid-template-columns: 1fr 1fr; gap: 36px 0; margin-top: 40px; padding: 24px 4px; }
       .pd-think > div { padding: 0 12px; border-left: 0; }
     }
     @media (max-width: 560px) { .pd-think { grid-template-columns: 1fr; } }
@@ -1371,13 +1371,13 @@
   .pd-ov-t .pd-chev { margin-top: 0; }
   .pd-ov-band .pd-chev li::before { border-color: var(--on-band); }
   .pd-ov-amber { --band: #f2ae40; --on-band: #1c1a14; }
-  .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin: calc(56 * var(--k)) calc(-18 * var(--k)) 0; }
+  .pd-think { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: calc(48 * var(--k)); padding: calc(28 * var(--k)) calc(6 * var(--k)); background: var(--paper); border-radius: calc(14 * var(--k)); }
   .pd-think > div { padding: 0 calc(18 * var(--k)); border-left: 1px solid var(--line); }
   .pd-think > div:first-child { border-left: 0; }
   .pd-think-art { position: relative; padding: calc(14 * var(--k)) calc(8 * var(--k)); }
   .pd-think .cn { position: absolute; width: calc(12 * var(--k)); height: calc(12 * var(--k)); fill: none; }
-  .pd-think h4 { margin: calc(22 * var(--k)) 0 0; font-size: calc(16 * var(--k)); font-weight: 600 !important; color: var(--ink); }
-  .pd-think p { margin-top: calc(8 * var(--k)); font-size: calc(14.5 * var(--k)); line-height: 1.6; color: var(--ink-2); }
+  .pd-think h4 { margin: calc(18 * var(--k)) 0 0; font-size: calc(14 * var(--k)); font-weight: 600 !important; color: var(--ink); }
+  .pd-band .pd-think p, .pd-think p { margin-top: calc(6 * var(--k)); font-size: calc(12.5 * var(--k)); line-height: 1.6; color: var(--ink-2); }
   .pd-ov-row:last-child { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-row { padding-bottom: 0; border-bottom: 0; }
   .pd-ov-band .pd-ov-h { color: var(--on-band); }
@@ -2102,7 +2102,6 @@
             <p>Strategize | Scope | Structure | Surface | Testing</p>
             </div>
           </div>
-        </div>
         <div class="pd-think">
           <div>
             <div class="pd-think-art"><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;left:0"><path class="dr c" d="M0 11V0h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="top:0;right:0"><path class="dr c" d="M1 0h11v11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;left:0"><path class="dr c" d="M0 1v11h11" pathLength="1"/></svg><svg class="cn" viewBox="0 0 12 12" aria-hidden="true" style="bottom:0;right:0"><path class="dr c" d="M12 1v11H1" pathLength="1"/></svg><svg class="art" viewBox="0 0 280 190" fill="none" aria-hidden="true"><path class="dr k" d="M44 40 H124 Q132 40 132 48 V144 Q132 152 124 152 H44 Q36 152 36 144 V48 Q36 40 44 40 Z" pathLength="1"/><path class="dr f" d="M52 64h64" pathLength="1"/><path class="dr f" d="M52 82h48" pathLength="1"/><path class="dr f" d="M52 130h56" pathLength="1"/><path class="dr k" d="M120 104 A30 30 0 1 1 180 104 A30 30 0 1 1 120 104 Z" pathLength="1"/><path class="dr k" d="M171 125l26 26" pathLength="1"/><path class="dr a" d="M134 104h32" pathLength="1"/><circle class="df" cx="166" cy="104" r="2.6"/><circle class="df" cx="52" cy="104" r="2.2"/></svg></div>
@@ -2129,6 +2128,7 @@
             <h4>Testing</h4>
             <p>Usability tests with real users, iterations and measuring the impact.</p>
           </div>
+        </div>
         </div>
       </div>
     </section>
