@@ -657,6 +657,42 @@
     .pd-pc ul { padding-left: 20px; color: #111; }
     .pd-pc li::marker { font-size: .7em; }
     @media (max-width: 899px) { .pd-people { gap: 24px; } .pd-pc, .pd-pc:nth-child(n) { width: auto; margin-left: 0; } }
+    /* persona: a bento of white tiles in the yellow interview-card frame */
+    .pd-psn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; padding: 14px; border-radius: 16px; background: #f2ae40; color: #111; }
+    .pd-psn > * { margin: 0; padding: 20px 22px; border-radius: 12px; background: #fff; }
+    .pd-psn-ph { position: relative; grid-row: span 2; min-height: 300px; padding: 0; overflow: hidden; background: #fff3d6; }
+    .pd-psn-ph svg { position: absolute; left: 50%; bottom: 0; width: auto; height: 78%; transform: translateX(-50%); }
+    .pd-psn-id, .pd-psn-story { grid-column: span 2; }
+    .pd-psn small { display: block; font-size: 14px; font-style: italic; color: #111; }
+    .pd-psn .nm { display: block; margin-top: 2px; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; color: #111; }
+    .pd-psn-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .pd-psn-tags li { padding: 3px 12px; border: 1.5px solid #111; border-radius: 99px; font-size: 13px; line-height: 1.5; color: #111; }
+    .pd-psn-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 20px; margin: 16px 0 0; padding-top: 16px; border-top: 1.5px solid #111; }
+    .pd-psn-facts dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; }
+    .pd-psn-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: #111; }
+    .pd .pd-psn p { margin: 0; font-size: 14.5px; line-height: 1.65; color: #3d3d3d; }
+    .pd .pd-psn .pd-psn-lead { font-size: 17px; line-height: 1.55; color: #111; }
+    .pd-psn h4 { margin: 14px 0 6px; padding-top: 14px; border-top: 1.5px solid #111; font-size: 14.5px; font-weight: 700 !important; color: #111; }
+    .pd-psn-t h4 { margin-top: 14px; padding-top: 0; border-top: 0; font-size: 16px; }
+    .pd-psn-t .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #4a2758; }
+    .pd-psn-t svg { width: 21px; height: 21px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pd-psn-t svg .f { fill: #fff; stroke: none; }
+    .pd-psn-t ul { display: grid; gap: 6px; margin: 0; padding: 12px 0 0 18px; border-top: 1.5px solid #111; font-size: 14px; line-height: 1.55; color: #111; }
+    .pd-psn-t li::marker { font-size: .7em; }
+    .pd-psn-q { grid-column: 1 / -1; position: relative; padding: 30px 34px 28px 96px; background: #1c1a14; }
+    .pd-psn-q::before { content: "\201C"; position: absolute; left: 30px; top: 10px; font-size: 92px; line-height: 1; font-weight: 700; color: #f2ae40; }
+    .pd .pd-psn-q p { font-size: 21px; font-style: italic; line-height: 1.5; color: #f3f1ea; }
+    .pd-psn-q cite { display: block; margin-top: 12px; font-size: 13px; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #f2ae40; }
+    @media (max-width: 760px) {
+      .pd-psn { grid-template-columns: 1fr; }
+      .pd-psn-ph { grid-row: auto; min-height: 0; aspect-ratio: 4 / 3; }
+      .pd-psn-id, .pd-psn-story { grid-column: auto; }
+      .pd-psn-facts { grid-template-columns: 1fr 1fr; }
+      .pd-psn .nm { font-size: 26px; }
+      .pd-psn-q { padding: 64px 22px 24px; }
+      .pd-psn-q::before { left: 20px; top: 6px; font-size: 72px; }
+      .pd .pd-psn-q p { font-size: 18px; }
+    }
     .pd-say { margin-top: 56px; padding: 30px 0; }
     .pd-say p { max-width: 860px; font-size: 16px; color: var(--on-band); }
     .pd-say b { color: var(--gold); font-weight: 600; }
@@ -1726,6 +1762,27 @@
   .pd-pc dl, .pd-pc ul { margin-top: calc(12 * var(--k)); padding-top: calc(12 * var(--k)); }
   .pd-pc dl div { gap: calc(5 * var(--k)); }
   .pd-pc ul { padding-left: calc(20 * var(--k)); }
+  .pd-psn { gap: calc(12 * var(--k)); margin-top: calc(32 * var(--k)); padding: calc(14 * var(--k)); border-radius: calc(16 * var(--k)); }
+  .pd-psn > * { padding: calc(20 * var(--k)) calc(22 * var(--k)); border-radius: calc(12 * var(--k)); }
+  .pd-psn > .pd-psn-ph { padding: 0; min-height: calc(300 * var(--k)); }
+  .pd-psn small { font-size: calc(14 * var(--k)); }
+  .pd-psn .nm { font-size: calc(30 * var(--k)); }
+  .pd-psn-tags { gap: calc(6 * var(--k)); margin-top: calc(12 * var(--k)); }
+  .pd-psn-tags li { padding: calc(3 * var(--k)) calc(12 * var(--k)); font-size: calc(13 * var(--k)); }
+  .pd-psn-facts { gap: calc(12 * var(--k)) calc(20 * var(--k)); margin-top: calc(16 * var(--k)); padding-top: calc(16 * var(--k)); }
+  .pd-psn-facts dt { font-size: calc(12 * var(--k)); }
+  .pd-psn-facts dd { font-size: calc(15 * var(--k)); }
+  .pd .pd-psn p { font-size: calc(14.5 * var(--k)); }
+  .pd .pd-psn .pd-psn-lead { font-size: calc(17 * var(--k)); }
+  .pd-psn h4 { margin: calc(14 * var(--k)) 0 calc(6 * var(--k)); padding-top: calc(14 * var(--k)); font-size: calc(14.5 * var(--k)); }
+  .pd-psn-t h4 { padding-top: 0; font-size: calc(16 * var(--k)); }
+  .pd-psn-t .ic { width: calc(40 * var(--k)); height: calc(40 * var(--k)); }
+  .pd-psn-t svg { width: calc(21 * var(--k)); height: calc(21 * var(--k)); }
+  .pd-psn-t ul { gap: calc(6 * var(--k)); padding: calc(12 * var(--k)) 0 0 calc(18 * var(--k)); font-size: calc(14 * var(--k)); }
+  .pd-psn-q { padding: calc(30 * var(--k)) calc(34 * var(--k)) calc(28 * var(--k)) calc(96 * var(--k)); }
+  .pd-psn-q::before { left: calc(30 * var(--k)); top: calc(10 * var(--k)); font-size: calc(92 * var(--k)); }
+  .pd .pd-psn-q p { font-size: calc(21 * var(--k)); }
+  .pd-psn-q cite { margin-top: calc(12 * var(--k)); font-size: calc(13 * var(--k)); }
   .pd-say { margin-top: calc(56 * var(--k)); padding: calc(30 * var(--k)) 0; }
   .pd-say p { max-width: calc(860 * var(--k)); font-size: calc(16 * var(--k)); color: var(--on-band); }
   .pd-say b { color: var(--gold); font-weight: 600; }
@@ -2565,23 +2622,23 @@
           <h2 class="pd-ov-h">Persona:</h2>
           <p>Creating a persona helped me imagine who I'm designing for. I listed his goals, frustrations, motivations and fears, based on the patterns across the interviews.</p>
         </div>
-        <div class="pd-persona">
-          <div class="pd-pl">
-            <div class="pd-portrait"><span class="pd-chip">Primary persona</span>
-              <svg viewBox="0 0 200 200" aria-hidden="true"><path class="pv-body" d="M30 200 C30 150 60 132 100 132 C140 132 170 150 170 200Z"/><circle class="pv-skin" cx="100" cy="86" r="34"/><path class="pv-hat" d="M64 76 C64 50 136 50 136 76 Z"/><rect class="pv-hat" x="60" y="72" width="80" height="9" rx="4"/><rect class="pv-pad" x="116" y="152" width="34" height="44" rx="4"/><path class="pv-padl" d="M123 164 H143 M123 172 H143 M123 180 H136"/></svg>
-            </div>
-            <div class="pd-pinfo"><p><b>Ryan Mitchell</b> Organised | Busy | Practical | Hands-on</p><p><b>Age:</b> 38 &nbsp;<b>Role:</b> Project Manager &nbsp;<b>Company:</b> General contractor, 120 people</p><p><b>Runs:</b> 6 jobs at once &nbsp;<b>Works from:</b> site, truck and office</p></div>
+        <div class="pd-psn">
+          <div class="pd-psn-ph"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="pv-body" d="M30 200 C30 150 60 132 100 132 C140 132 170 150 170 200Z"/><circle class="pv-skin" cx="100" cy="86" r="34"/><path class="pv-hat" d="M64 76 C64 50 136 50 136 76 Z"/><rect class="pv-hat" x="60" y="72" width="80" height="9" rx="4"/><rect class="pv-pad" x="116" y="152" width="34" height="44" rx="4"/><path class="pv-padl" d="M123 164 H143 M123 172 H143 M123 180 H136"/></svg></div>
+          <div class="pd-psn-id">
+            <small>Primary persona</small>
+            <b class="nm">Ryan Mitchell</b>
+            <ul class="pd-psn-tags"><li>Organised</li><li>Busy</li><li>Practical</li><li>Hands-on</li></ul>
+            <dl class="pd-psn-facts"><div><dt>Age</dt><dd>38</dd></div><div><dt>Role</dt><dd>Project Manager</dd></div><div><dt>Company</dt><dd>General contractor, 120 people</dd></div><div><dt>Runs</dt><dd>6 jobs at once</dd></div><div><dt>Works from</dt><dd>Site, truck and office</dd></div></dl>
           </div>
-          <div class="pd-pr">
-            <p class="pd-meet"><b>Meet Ryan</b>, a project manager who takes over every job once sales has won it, and who spends more of his day on the phone than on site.</p>
-            <div class="pd-box"><h4>Short story:</h4><p>Ryan gets every new job from sales as an email and a PDF quote. He rebuilds the budget in a spreadsheet, writes the work orders by hand, then spends his mornings piecing together site updates from WhatsApp photos and missed calls. At month-end the P&amp;L says the job made 9%, not the 22% that was quoted. Every number was knowable weeks ago. None of them travelled.</p></div>
-            <div class="pd-pgrid">
-              <div class="pd-box"><h4>Goals:</h4><ul><li>Start every job from the budget that was sold</li><li>Spot delays and overruns while there's time</li><li>Protect the margin on every job</li></ul></div>
-              <div class="pd-box"><h4>Frustrations:</h4><ul><li>The handoff from sales is a PDF and an email</li><li>Same numbers typed into the quote, budget and work orders</li><li>Sees the P&amp;L too late</li></ul></div>
-              <div class="pd-box"><h4>Motivations:</h4><ul><li>Deliver on time and be trusted with bigger jobs</li><li>Go home without the phone ringing</li></ul></div>
-              <blockquote class="pd-pq">“Don't give me another dashboard. Tell me what needs me today, and if this job still makes the money we quoted.”</blockquote>
-            </div>
+          <div class="pd-psn-story">
+            <p class="pd-psn-lead"><b>Meet Ryan</b>, a project manager who takes over every job once sales has won it, and who spends more of his day on the phone than on site.</p>
+            <h4>Short story</h4>
+            <p>Ryan gets every new job from sales as an email and a PDF quote. He rebuilds the budget in a spreadsheet, writes the work orders by hand, then spends his mornings piecing together site updates from WhatsApp photos and missed calls. At month-end the P&amp;L says the job made 9%, not the 22% that was quoted. Every number was knowable weeks ago. None of them travelled.</p>
           </div>
+          <div class="pd-psn-t"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle class="f" cx="12" cy="12" r="1.4"/></svg></span><h4>Goals</h4><ul><li>Start every job from the budget that was sold</li><li>Spot delays and overruns while there's time</li><li>Protect the margin on every job</li></ul></div>
+          <div class="pd-psn-t"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5L6 13.5h5.5L10.5 20.5l7-10H12z"/></svg></span><h4>Frustrations</h4><ul><li>The handoff from sales is a PDF and an email</li><li>Same numbers typed into the quote, budget and work orders</li><li>Sees the P&amp;L too late</li></ul></div>
+          <div class="pd-psn-t"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4.5h11l-2.2 4 2.2 4H6"/></svg></span><h4>Motivations</h4><ul><li>Deliver on time and be trusted with bigger jobs</li><li>Go home without the phone ringing</li></ul></div>
+          <blockquote class="pd-psn-q"><p>Don't give me another dashboard. Tell me what needs me today, and if this job still makes the money we quoted.</p><cite>Ryan Mitchell</cite></blockquote>
         </div>
       </div>
     </section>
