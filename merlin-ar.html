@@ -19,6 +19,57 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
+  <style>
+    /* Hero in the Merlin case-study style: big heading, a full-width room photo whose top and edges fade
+       into the page, the product screen sitting low on it, then the facts row on a graph-paper grid */
+    .cs-ar main { position: relative; overflow: clip; }
+    .ar-hero { padding: 132px 0 40px; text-align: center; overflow-x: clip; }
+    .ar-hero .back { position: relative; z-index: 1; font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .ar-hero .back:hover { color: #a074b7; }
+    .ar-hero h1 { position: relative; z-index: 1; margin: 14px 0 0; font-size: clamp(28px, 5vw - 6px, 54px); font-weight: 600; line-height: 1.12; }
+    .ar-hero h1 em { font-style: italic; color: #a074b7; }
+    .cs-ar .ar-hero h1, .cs-ar .ar-hero h1 em { font-weight: 600 !important; letter-spacing: -.02em; }
+    .ar-sub { position: relative; z-index: 1; max-width: 720px; margin: 14px auto 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
+    [data-theme="dark"] .ar-hero .back, [data-theme="dark"] .ar-hero h1, [data-theme="dark"] .ar-sub { text-shadow: 0 1px 16px rgba(0, 0, 0, .7); }
+    [data-theme="light"] .ar-hero h1 em { color: #6e3785; }
+    .ar-scene { position: relative; left: 50%; width: 100vw; margin-top: calc(40px - 100vw * .34375); transform: translateX(-50%); aspect-ratio: 4 / 3; overflow: hidden; }
+    .ar-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; pointer-events: none;
+      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); mask-composite: intersect; }
+    /* shadow from the top of the scene melting into the page behind the heading */
+    .ar-scene::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(var(--bg) 0%, var(--bg) 10%, color-mix(in srgb, var(--bg) 96%, transparent) 22%, color-mix(in srgb, var(--bg) 82%, transparent) 34%, color-mix(in srgb, var(--bg) 55%, transparent) 45%, color-mix(in srgb, var(--bg) 25%, transparent) 54%, transparent 62%); }
+    .ar-screen { position: absolute; z-index: 2; left: 23%; top: 45.83%; width: 54%; height: auto; border-radius: 6px; box-shadow: 0 0 80px rgba(255, 226, 180, .16); }
+    /* dark theme: the room is dimmed, and a brighter copy shows in a soft circle around the mouse, like the lights switching on */
+    @property --glow { syntax: '<number>'; inherits: true; initial-value: 0; }
+    .ar-scene { --glow: 0; transition: --glow .45s ease; }
+    .ar-scene.lit { --glow: 1; }
+    [data-theme="dark"] .ar-room { filter: brightness(.42) saturate(.7); }
+    .ar-room.ar-lit { display: none; }
+    [data-theme="dark"] .ar-room.ar-lit { display: block; filter: brightness(1.15); mix-blend-mode: lighten;
+      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, var(--glow)) 0%, rgba(0, 0, 0, calc(var(--glow) * .6)) 40%, transparent 100%); -webkit-mask-composite: source-in, source-in;
+      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, var(--glow)) 0%, rgba(0, 0, 0, calc(var(--glow) * .6)) 40%, transparent 100%); mask-composite: intersect, intersect; }
+    .ar-facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; text-align: left; }
+    .ar-facts div { padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
+    .ar-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
+    .ar-facts dd { margin: 3px 0 0; font-size: 14px; font-weight: 500; line-height: 1.6; }
+    /* graph-paper grid from below the screen to the end of the page, full width; a brighter patch follows the mouse */
+    .ar-facts::before, .ar-facts::after { content: ""; position: absolute; z-index: -1; left: 50%; top: auto; margin-top: -260px; pointer-events: none; background-size: 20px 20px; }
+    .ar-facts { --gr: 220px; }
+    .ar-facts::before { height: 100000px; width: 100vw; transform: translateX(-50%); background-position: 0 0;
+      background-image: linear-gradient(color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
+      -webkit-mask-image: linear-gradient(transparent, #000 420px); mask-image: linear-gradient(transparent, #000 420px); }
+    .ar-facts::after { width: calc(var(--gr) * 2); height: calc(var(--gr) * 2); opacity: var(--ga, 0); transition: opacity .3s ease;
+      transform: translate(calc(-50vw + var(--gx, 0px) - var(--gr)), calc(var(--gy, 0px) - var(--gr)));
+      background-position: calc(var(--gr) - var(--gx, 0px)) calc(var(--gr) - var(--gy, 0px));
+      background-image: linear-gradient(color-mix(in srgb, var(--text) 20%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--text) 20%, transparent) 1px, transparent 1px);
+      -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+    .ar-facts > * { position: relative; }
+    .cs-ar main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
+    .cs-ar .next-project { position: relative; }
+    @media (max-width: 760px) { .ar-facts { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .ar-hero { padding-top: 112px; } .ar-hero h1 br { display: none; } }
+  </style>
 </head>
 <body class="cs-page cs-ar">
 
@@ -42,21 +93,22 @@
   </header>
 
   <main>
-    <section class="container cs-hero">
-      <a href="index.html#work" class="back">← Back to work</a>
-      <h1 class="reveal"><em>Merlin AR</em>, a 3D home<br />configurator</h1>
-      <p class="hero-sub reveal">Home buyers walk through a 3D model of their new home, swap cabinets, countertops and tiles, watch the budget update live, then step outside in AR.</p>
-      <div class="tags"><span>AR &amp; 3D</span><span>Product design</span></div>
-      <dl class="cs-facts reveal">
-        <div><dt>Client</dt><dd>Merlin AI</dd></div>
-        <div><dt>Feature</dt><dd>3D configurator and AR</dd></div>
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-      </dl>
-    </section>
-
-    <div class="container cs-pdf">
-      <figure class="ai-cover reveal"><img src="images/ar-cover.jpg" width="1800" height="1168" alt="Merlin 3D configurator showing the Casita 800 kitchen with pendant lights and bar stools, beside a panel for picking cabinet, countertop and backsplash finishes with live prices" /></figure>
-      <p class="ai-cap">The Casita 800 kitchen in 3D: pick cabinets, countertops and backsplash on the right, and the total budget change updates as you go.</p>
+    <div class="ar-hero">
+      <div class="container">
+        <a class="back" href="index.html#work">← Back to work</a>
+        <h1><em>Merlin AR</em>, a 3D home <br />configurator</h1>
+        <p class="ar-sub">Home buyers walk through a 3D model of their new home, swap cabinets, countertops and tiles, watch the budget update live, then step outside in AR.</p>
+        <div class="ar-scene">
+          <img class="ar-room" src="images/merlin-ar/hero-room.jpg" width="1140" height="920" alt="" />
+          <img class="ar-room ar-lit" src="images/merlin-ar/hero-room.jpg" width="1140" height="920" alt="" />
+          <img class="ar-screen" src="images/ar-cover.jpg" width="1800" height="1168" alt="Merlin 3D configurator showing the Casita 800 kitchen with pendant lights and bar stools, beside a panel for picking cabinet, countertop and backsplash finishes with live prices" />
+        </div>
+        <dl class="ar-facts">
+          <div><dt>Client</dt><dd>Merlin AI</dd></div>
+          <div><dt>Feature</dt><dd>3D configurator and AR</dd></div>
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+        </dl>
+      </div>
     </div>
 
     <section class="container next-project">
@@ -77,5 +129,42 @@
   <script src="music.js?v=3"></script>
   <script src="ask.js?v=5"></script>
   <script src="script.js?v=8"></script>
+  <script>
+    // hero room glow: follows the mouse with a little easing
+    (() => {
+      const scene = document.querySelector('.ar-scene'), hero = scene && scene.closest('.ar-hero');
+      if (!hero || !matchMedia('(hover: hover)').matches) return;
+      let tx = 50, ty = 60, x = 50, y = 60, raf = 0;
+      const tick = () => {
+        x += (tx - x) * .18; y += (ty - y) * .18;
+        scene.style.setProperty('--mx', x + '%'); scene.style.setProperty('--my', y + '%');
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > .05 ? requestAnimationFrame(tick) : 0;
+      };
+      hero.addEventListener('pointermove', (e) => {
+        const r = scene.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+        if (!scene.classList.contains('lit')) { x = tx; y = ty; scene.classList.add('lit'); }
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      hero.addEventListener('pointerleave', () => scene.classList.remove('lit'));
+    })();
+    // grid highlight: a brighter patch of the graph-paper grid under the mouse
+    (() => {
+      const facts = document.querySelector('.ar-facts'), main = facts && facts.closest('main');
+      if (!main || !matchMedia('(hover: hover)').matches) return;
+      let cx = 0, cy = 0, raf = 0;
+      const draw = () => {
+        raf = 0;
+        const fr = facts.getBoundingClientRect(), mr = main.getBoundingClientRect();
+        const top = fr.top + parseFloat(getComputedStyle(facts, '::before').marginTop);
+        const gx = cx - (mr.left + mr.width / 2 - innerWidth / 2), gy = cy - top;
+        facts.style.setProperty('--gx', gx + 'px'); facts.style.setProperty('--gy', gy + 'px');
+        facts.style.setProperty('--ga', Math.max(0, Math.min(1, gy / 420)));
+      };
+      main.addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(draw); });
+      addEventListener('scroll', () => { if (cx && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
+      main.addEventListener('pointerleave', () => { cx = 0; facts.style.setProperty('--ga', 0); });
+    })();
+  </script>
 </body>
 </html>
