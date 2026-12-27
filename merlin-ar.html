@@ -75,6 +75,148 @@
     .ar-facts > * { position: relative; }
     .cs-ar main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
     .cs-ar .next-project { position: relative; }
+    /* Project screens, laid out like the ASSISE Behance page: full-width modules stacked with no gaps. White text
+       blocks, light grey panels holding browser and phone mockups, and room-photo panels with a mockup on top.
+       Mockup contents are sized in container units so each screen scales as one picture */
+    .as { position: relative; z-index: 1; max-width: 1000px; margin: 64px auto 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111; text-align: left; }
+    .as-m { position: relative; display: grid; place-items: center; overflow: hidden; }
+    .as-grey { background: #efeeec; }
+    .as-bg, .as-crop { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .as-bg { position: absolute; inset: 0; object-position: var(--bp, 50% 50%); }
+    .as-text { padding: clamp(48px, 9%, 96px) clamp(20px, 9%, 96px); background: #fff; text-align: center; color: #666; font-size: clamp(15px, 2.1vw, 21px); line-height: 1.55; }
+    .as-text p { margin: 0 0 1.1em; text-wrap: pretty; }
+    .as-text p:last-child { margin: 0; }
+    .as-text a { color: #111; text-decoration: underline; text-underline-offset: 4px; }
+    .as-text a:hover { color: #6e3785; }
+    /* browser window */
+    .bw { position: relative; z-index: 1; container-type: inline-size; width: var(--w, 72%); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .4), 0 0 0 1px rgba(0, 0, 0, .06); }
+    .bw-bar { display: flex; align-items: center; gap: 1.2cqw; height: 3.4cqw; padding: 0 1.6cqw; background: #f6f6f6; border-bottom: 1px solid #e7e7e7; }
+    .bw-bar i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #ff5f57; }
+    .bw-bar i + i { background: #febc2e; } .bw-bar i + i + i { background: #28c840; }
+    .bw-bar span { margin: 0 auto; display: grid; place-items: center; width: 34%; height: 2.1cqw; border-radius: .6cqw; background: #eaeaea; font-size: 1.05cqw; color: #777; }
+    .bw-bar b { width: 8cqw; }
+    .bw > img { display: block; width: 100%; height: auto; }
+    .pg { position: relative; aspect-ratio: var(--ar, 16 / 9.4); padding: 1.8cqw 2.4cqw; font-size: 1.15cqw; line-height: 1.35; overflow: hidden; }
+    .pg-hd { display: flex; align-items: center; justify-content: space-between; font-size: .95cqw; }
+    .pg-hd > b { font-weight: 700; letter-spacing: .12em; }
+    .pg-nav, .pg-act { display: flex; gap: .4cqw; }
+    .pg-nav { padding: .4cqw; border-radius: 99px; background: #eee; }
+    .pg-nav span, .pg-act span { padding: .35cqw .9cqw; border-radius: 99px; }
+    .pg-act span { background: #eee; }
+    .pg-nav .on { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+    .giant { margin: 0; font-size: 13cqw; font-weight: 500; line-height: .86; letter-spacing: -.055em; }
+    .muted { color: #8a8a8a; }
+    .tabs { display: inline-flex; align-items: center; gap: .2cqw; padding: .45cqw; border-radius: 99px; background: #111; color: #ddd; font-size: .95cqw; }
+    .tabs span { padding: .45cqw 1.1cqw; border-radius: 99px; white-space: nowrap; }
+    .tabs .on { background: #fff; color: #111; }
+    .tabs em { font-style: normal; opacity: .5; margin-left: .4cqw; }
+    .dot { display: inline-grid; place-items: center; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #111; color: #fff; font-size: 1.2cqw; }
+    .pill { display: inline-block; padding: .7cqw 1.4cqw; border-radius: 99px; background: #111; color: #fff; }
+    .spec { display: grid; grid-template-columns: auto 1fr; gap: .5cqw 2cqw; margin: 0; }
+    .spec dt { color: #999; } .spec dd { margin: 0; }
+    /* module 3: process page */
+    .proc h3 { margin: 4cqw 0 0; max-width: 52%; font-size: 3.1cqw; font-weight: 500; line-height: 1.08; letter-spacing: -.03em; }
+    .proc .kick { margin: 4cqw 0 0; font-size: .9cqw; color: #999; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); margin: 3cqw 0 0; border-top: 1.5px solid #111; }
+    .steps div { position: relative; padding: 1cqw 0 0; font-size: .95cqw; }
+    .steps div::before { content: ""; position: absolute; top: -.55cqw; left: 0; width: .9cqw; height: .9cqw; border-radius: 50%; background: #111; }
+    .steps small { display: block; color: #999; font-size: .8cqw; }
+    .tiles { display: grid; grid-template-columns: repeat(5, 1fr); margin: 2cqw -2.4cqw 0; height: 15cqw; }
+    .caps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1cqw; margin: .8cqw 0 0; font-size: .8cqw; color: #999; }
+    /* module 4: two staggered shop screens */
+    .as-stack { display: block; aspect-ratio: 907 / 979; }
+    .as-stack .bw { position: absolute; --w: 68%; }
+    .as-stack .bw:first-child { left: 7%; top: 5%; }
+    .as-stack .bw:last-child { right: 7%; top: 51%; }
+    .shop .giant { text-align: center; margin-top: .6cqw; }
+    .shop .mid { position: absolute; left: 33%; top: 33%; width: 34%; height: 40%; }
+    .shop .mid img { border-radius: .5cqw; }
+    .shop .lft { position: absolute; left: 2.4cqw; bottom: 9cqw; }
+    .shop .lft b { display: block; font-size: 2.2cqw; font-weight: 500; letter-spacing: -.03em; }
+    .shop .rgt { position: absolute; right: 2.4cqw; bottom: 9cqw; width: 22%; font-size: .95cqw; }
+    .shop .bot { position: absolute; left: 0; right: 0; bottom: 2cqw; display: flex; flex-direction: column; align-items: center; gap: 1cqw; font-size: .95cqw; }
+    .shop .bot > div { display: flex; gap: .6cqw; align-items: center; }
+    .idx { position: absolute; left: 50%; top: 29%; width: 40%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 34%; gap: 1.4cqw; padding: 1.6cqw; border-radius: 1.4cqw; background: #141414; color: #eee; font-size: .95cqw; }
+    .idx header { grid-column: 1 / -1; display: flex; justify-content: space-between; color: #888; font-size: .85cqw; }
+    .idx ol { margin: 0; padding: 0; list-style: none; }
+    .idx li { display: grid; grid-template-columns: 2.6cqw 1fr auto; gap: .6cqw; padding: .35cqw .6cqw; border-radius: 99px; }
+    .idx li.g { display: block; padding-top: .9cqw; color: #777; font-size: .8cqw; }
+    .idx li.on { background: #fff; color: #111; }
+    .idx li span:first-child, .idx li i { color: #888; font-style: normal; }
+    .idx figure { align-self: center; margin: 0; padding: .6cqw; border-radius: 1cqw; background: #fff; color: #111; font-size: .85cqw; }
+    .idx figure .as-crop { height: 11cqw; border-radius: .6cqw; margin-bottom: .6cqw; }
+    /* module 5: detail page with budget drawer */
+    .det .lft { position: absolute; left: 2.4cqw; top: 9cqw; width: 50%; height: 36cqw; }
+    .det .lft img { border-radius: .6cqw; }
+    .det .rgt { position: absolute; left: 58%; right: 4%; top: 7cqw; }
+    .det .rgt b.big { display: block; margin: .4cqw 0 .3cqw; font-size: 6.4cqw; font-weight: 500; line-height: .9; letter-spacing: -.05em; }
+    .det .rgt p { margin: 1.4cqw 0; }
+    .det .rgt .spec { padding: 1cqw 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+    .chips { display: flex; gap: .5cqw; margin: 1.4cqw 0; }
+    .chips span { padding: .5cqw 1.1cqw; border-radius: 99px; background: #eee; }
+    .chips .on { background: #111; color: #fff; }
+    .price { font-size: 3cqw; letter-spacing: -.03em; }
+    .price small { font-size: .9cqw; color: #999; letter-spacing: 0; }
+    .wide { display: block; margin: 1.2cqw 0 0; padding: 1.2cqw; border-radius: 99px; background: #111; color: #fff; text-align: center; }
+    .det .lft, .det .rgt { opacity: .4; }
+    .bag { position: absolute; right: 2cqw; top: 5.4cqw; width: 34%; padding: 1cqw; border-radius: 1.4cqw; background: rgba(240, 240, 240, .96); box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, .15); font-size: .95cqw; }
+    .bag header { display: flex; justify-content: space-between; align-items: center; padding: 0 .4cqw .8cqw; }
+    .bag header span { padding: .3cqw .9cqw; border-radius: 99px; background: #fff; }
+    .bag .card { display: flex; gap: 1cqw; align-items: center; margin: 0 0 .6cqw; padding: 1cqw; border-radius: 1cqw; background: #fff; }
+    .bag .card .as-crop { width: 6cqw; height: 4.6cqw; border-radius: .5cqw; }
+    .bag .card div { flex: 1; } .bag .card b { font-weight: 500; }
+    .bag .wide { margin-top: .8cqw; }
+    /* phones */
+    .ph { position: relative; z-index: 1; container-type: inline-size; width: var(--w, 30%); aspect-ratio: 9 / 19.4; padding: 2.4%; border-radius: 15% / 7%; background: #121212; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .45), inset 0 0 0 1.5px #3a3a3a; }
+    .ph-s { position: relative; height: 100%; overflow: hidden; border-radius: 13% / 6%; background: #fff; font-size: 3.4cqw; line-height: 1.35; }
+    .ph-st { display: flex; justify-content: space-between; align-items: center; height: 11cqw; padding: 0 8cqw; font-size: 3.6cqw; font-weight: 600; }
+    .ph-st::after { content: ""; position: absolute; left: 50%; top: 2.8cqw; width: 28cqw; height: 8cqw; border-radius: 99px; background: #111; transform: translateX(-50%); }
+    .ph-hd { display: flex; justify-content: space-between; align-items: center; padding: 1cqw 5cqw; font-size: 2.8cqw; }
+    .ph-hd b { letter-spacing: .12em; }
+    .ph-hd span span { margin-left: 1cqw; padding: .8cqw 2.2cqw; border-radius: 99px; background: #eee; }
+    .ph-b { padding: 3cqw 5cqw; }
+    .ph-url { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 3cqw 6cqw 6.5cqw; background: #f7f7f7; border-top: 1px solid #e6e6e6; font-size: 3.4cqw; }
+    .ph-url::after { content: ""; position: absolute; left: 50%; bottom: 2cqw; width: 34cqw; height: 1.2cqw; border-radius: 99px; background: #111; transform: translateX(-50%); }
+    .ph .big { display: block; margin: 1cqw 0; font-size: 13cqw; font-weight: 500; line-height: .9; letter-spacing: -.05em; }
+    .ph .h { display: block; font-size: 8.6cqw; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+    .ph .spec { gap: 1.6cqw 4cqw; margin: 4cqw 0; padding: 3cqw 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+    .ph .chips { gap: 1.4cqw; margin: 3cqw 0; } .ph .chips span { padding: 1.4cqw 3cqw; }
+    .ph .pill { padding: 2cqw 4cqw; }
+    /* split modules */
+    .as-split { display: grid; grid-template-columns: 1fr 1fr; }
+    .as-split > div { position: relative; display: grid; place-items: center; aspect-ratio: 453 / 590; overflow: hidden; container-type: inline-size; }
+    .as-split .idx { position: relative; left: auto; top: auto; transform: none; width: 72%; }
+    .as-split .idx { font-size: 2.3cqw; gap: 3cqw; padding: 4cqw; border-radius: 4cqw; }
+    .as-split .idx header { font-size: 2cqw; }
+    .as-split .idx li { grid-template-columns: 6cqw 1fr auto; gap: 1.4cqw; padding: .9cqw 1.4cqw; }
+    .as-split .idx li.g { padding-top: 2.2cqw; font-size: 1.9cqw; }
+    .as-split .idx figure { padding: 1.4cqw; border-radius: 2.4cqw; font-size: 2cqw; }
+    .as-split .idx figure .as-crop { height: 22cqw; border-radius: 1.4cqw; margin-bottom: 1.4cqw; }
+    /* module 7: index table */
+    .tbl .top { display: flex; align-items: end; justify-content: space-between; margin: 3.4cqw 0 2.4cqw; }
+    .tbl .chips { margin: 0 0 1cqw; font-size: .9cqw; }
+    .tbl table { width: 100%; border-collapse: collapse; font-size: .9cqw; }
+    .tbl th { padding: .5cqw 0; font-weight: 400; color: #999; text-align: left; }
+    .tbl td { padding: .62cqw 0; border-top: 1px solid #ececec; }
+    .tbl td:nth-child(2) { font-weight: 600; }
+    .tbl td:nth-child(n+3) { color: #777; }
+    .tbl th:last-child, .tbl td:last-child { text-align: right; }
+    /* module 9: rooms grid with a phone on top */
+    .as-shop { display: block; aspect-ratio: 907 / 925; }
+    .as-shop .bw { position: absolute; left: 7%; top: 5%; --w: 72%; }
+    .as-shop .ph { position: absolute; right: 7%; top: 42%; --w: 24%; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; margin: 4cqw 4cqw 0; }
+    .grid3 .as-crop { height: 13cqw; border-radius: .6cqw; }
+    .grid3 p { display: flex; justify-content: space-between; margin: 1cqw 0 0; font-size: .9cqw; }
+    /* module 10: two phones on the photo */
+    .as-two { aspect-ratio: 907 / 793; }
+    .as-two .ph { position: absolute; --w: 24%; }
+    .as-two .ph:nth-of-type(1) { left: 24%; top: 18%; }
+    .as-two .ph:nth-of-type(2) { left: 52%; top: 28%; }
+    @media (max-width: 640px) {
+      .as { margin-top: 40px; }
+      .as-split { grid-template-columns: 1fr; }
+    }
     @media (max-width: 760px) { .ar-facts { grid-template-columns: 1fr 1fr; } }
     /* tablet: the screen spans the width, with the name and the finishes side by side under it */
     @media (max-width: 1000px) {
@@ -154,6 +296,221 @@
         </dl>
       </div>
     </div>
+
+    <section class="as" aria-label="Merlin AR project screens">
+      <div class="as-m as-text">
+        <p>Picking finishes for a new home usually means a brochure, a sample board and a lot of guessing. A buyer chooses a countertop for one kitchen, and a brochure hides that.</p>
+        <p>Merlin AR puts the buyer inside a 3D model of the home they are buying. Each room opens on its own screen with its name set in letters as tall as the screen; a black bar at the bottom switches exterior, kitchen, bathroom, living and bedrooms. Every pick updates the 3D room and the budget at once.</p>
+        <p>Construction: one grotesk, the buyer's own rooms, a white field. Nothing is ordered until the buyer confirms, so the screen always shows what each pick adds to the price.</p>
+        <p>Screens: Rooms, Finishes, Budget, Walkthrough, AR, on desktop and iPhone.</p>
+      </div>
+
+      <div class="as-m" style="aspect-ratio: 907 / 790">
+        <img class="as-bg" src="images/merlin-ar/hero-room-2.jpg" alt="" style="--bp: 50% 60%" />
+        <div class="bw" style="--w: 72%">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <img src="images/ar-cover.jpg" width="1800" height="1168" alt="The Merlin configurator: a 3D kitchen with pendant lights and bar stools beside the finishes panel" />
+        </div>
+      </div>
+
+      <div class="as-m as-grey" style="aspect-ratio: 907 / 564">
+        <div class="bw" style="--w: 72%">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <div class="pg proc" style="--ar: 16 / 9.8">
+            <div class="pg-hd"><b>MERLIN</b><div class="pg-nav"><span>Exterior</span><span class="on">Kitchen</span><span>Bathroom</span><span>Living</span></div><div class="pg-act"><span>Share</span><span>Budget 4</span></div></div>
+            <p class="kick">From floor plan to front door</p>
+            <h3>Nothing gets ordered until you confirm. Your home is priced the moment you pick.</h3>
+            <div class="steps">
+              <div><small>Step 1</small>Floor plan</div><div><small>Step 2</small>Pick finishes</div><div><small>Step 3</small>Budget updates</div><div><small>Step 4</small>Walk through</div><div><small>Step 5</small>Step outside in AR</div>
+            </div>
+            <div class="tiles">
+              <img class="as-crop" src="images/merlin-ar/hero-room-2.jpg" alt="" style="object-position: 90% 40%" />
+              <img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 22% 30%" />
+              <img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 58% 45%" />
+              <img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 30% 90%" />
+              <img class="as-crop" src="images/merlin-ar/hero-room-2.jpg" alt="" style="object-position: 30% 70%" />
+            </div>
+            <div class="caps"><span>Casita 800 · 2 bed, 1 bath</span><span>Six kitchen groups</span><span>Live total on every pick</span><span>Morning to night light</span><span>The home on its lot</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-m as-grey as-stack">
+        <div class="bw">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <div class="pg shop">
+            <div class="pg-hd"><b>MERLIN</b><div class="pg-nav"><span>Rooms</span><span>Finishes</span><span>Budget</span><span>AR</span></div><div class="pg-act"><span>Share</span><span>Budget 4</span></div></div>
+            <p class="giant">Kitchen</p>
+            <div class="mid"><img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 40% 50%" /></div>
+            <div class="lft"><span class="muted">No. 02</span><b>Casita 800</b><span class="muted">2 bed, 1 bath · 800 sq ft</span></div>
+            <div class="rgt"><dl class="spec"><dt>Cabinets</dt><dd>Matte white</dd><dt>Countertop</dt><dd>Charcoal quartz</dd><dt>Backsplash</dt><dd>White subway</dd><dt>Appliances</dt><dd>Stainless</dd></dl></div>
+            <div class="bot"><span>‹ &nbsp; 02 / 05 &nbsp; ›</span><div><span class="tabs"><span>Exterior</span><span class="on">Kitchen</span><span>Bathroom</span><span>Living</span><span>Bedrooms</span></span><span class="dot">≡</span></div></div>
+          </div>
+        </div>
+        <div class="bw">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <div class="pg shop">
+            <div class="pg-hd"><b>MERLIN</b><div class="pg-nav"><span>Rooms</span><span class="on">Finishes</span><span>Budget</span><span>AR</span></div><div class="pg-act"><span>Share</span><span>Budget 4</span></div></div>
+            <p class="giant">Finishes</p>
+            <div class="idx">
+              <header><span>Index · 8 finishes</span><span>Hover to preview</span></header>
+              <ol>
+                <li class="g">Cabinets 1</li><li><span>01</span><span>Matte white</span><i>Included</i></li>
+                <li class="g">Countertop 3</li><li><span>02</span><span>Black laminate</span><i>Included</i></li><li><span>03</span><span>Calacatta quartz</span><i>+$1,850</i></li><li class="on"><span>04</span><span>Charcoal quartz</span><i>+$1,850</i></li>
+                <li class="g">Backsplash 3</li><li><span>05</span><span>White subway</span><i>Included</i></li><li><span>06</span><span>Green zellige</span><i>+$480</i></li><li><span>07</span><span>Marble slab</span><i>+$1,100</i></li>
+              </ol>
+              <figure><img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 30% 66%" />04 Charcoal quartz</figure>
+            </div>
+            <div class="bot"><div><span class="tabs"><span>Exterior</span><span class="on">Kitchen</span><span>Bathroom</span><span>Living</span><span>Bedrooms</span></span><span class="dot">×</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-m" style="aspect-ratio: 907 / 790">
+        <img class="as-bg" src="images/merlin-ar/hero-room-2.jpg" alt="" style="--bp: 80% 50%" />
+        <div class="bw" style="--w: 72%">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <div class="pg det" style="--ar: 16 / 10">
+            <div class="pg-hd"><b>MERLIN</b><div class="pg-nav"><span>Rooms</span><span class="on">Finishes</span><span>Budget</span><span>AR</span></div><div class="pg-act"><span>Share</span><span>Budget 4</span></div></div>
+            <div class="lft"><img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 38% 62%" /></div>
+            <div class="rgt">
+              <span class="muted">No. 04 · Kitchen</span>
+              <b class="big">Countertop</b>
+              <span class="muted">Charcoal quartz · Surface</span>
+              <p>Three surfaces to choose from. The 3D kitchen and the budget change as soon as one is picked.</p>
+              <dl class="spec"><dt>Black laminate</dt><dd>Included</dd><dt>Calacatta quartz</dt><dd>+$1,850</dd><dt>Charcoal quartz</dt><dd>+$1,850</dd></dl>
+              <div class="chips"><span class="on">Charcoal</span><span>Calacatta</span><span>Laminate</span></div>
+              <span class="price">+$1,850 <small>on top of the base price</small></span>
+              <span class="wide">Add to budget</span>
+            </div>
+            <div class="bag">
+              <header><b>Budget · 4 picks</b><span>Close</span></header>
+              <div class="card"><img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 38% 62%" /><div><span class="muted">Kitchen</span><br /><b>Charcoal quartz</b></div><span>+$1,850</span></div>
+              <div class="card"><div><b>Other rooms</b><br /><span class="muted">Exterior and living</span></div><span>+$2,520</span></div>
+              <div class="card"><div>Nothing is ordered until you confirm</div></div>
+              <span class="wide">Confirm 4 picks · +$4,370</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-split">
+        <div class="as-grey">
+          <div class="ph" style="--w: 58%">
+            <div class="ph-s">
+              <div class="ph-st"><span>9:41</span><span>●●●</span></div>
+              <div class="ph-hd"><b>MERLIN</b><span><span>Rooms</span><span>Budget</span></span></div>
+              <img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="height: 52cqw; object-position: 40% 45%" />
+              <div class="ph-b">
+                <div class="chips"><span class="on">Cabinets</span><span>Countertop</span><span>Tile</span></div>
+                <span class="muted">No. 02 · Casita 800</span>
+                <b class="big">Kitchen</b>
+                <span class="muted">2 bed, 1 bath · 800 sq ft</span>
+                <dl class="spec"><dt>Cabinets</dt><dd>Matte white</dd><dt>Countertop</dt><dd>Charcoal quartz</dd><dt>Backsplash</dt><dd>White subway</dd></dl>
+                <div class="chips"><span class="on">+$1,850</span><span>Go in</span></div>
+              </div>
+              <div class="ph-url"><span>AA</span><span>Merlin · Casita 800</span><span>↻</span></div>
+            </div>
+          </div>
+        </div>
+        <div><img class="as-bg" src="images/merlin-ar/hero-room-2.jpg" alt="" style="--bp: 20% 50%" /></div>
+      </div>
+
+      <div class="as-m as-grey" style="aspect-ratio: 907 / 564">
+        <div class="bw" style="--w: 72%">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <div class="pg tbl" style="--ar: 16 / 9.2">
+            <div class="pg-hd"><b>MERLIN</b><div class="pg-nav"><span>Rooms</span><span class="on">Finishes</span><span>Budget</span><span>AR</span></div><div class="pg-act"><span>Share</span><span>Budget 4</span></div></div>
+            <div class="top"><p class="giant">Finishes</p><div class="chips"><span class="on">Number</span><span>Room</span><span>Price</span><span>Included</span></div></div>
+            <table>
+              <thead><tr><th>No.</th><th>Name</th><th>Room</th><th>Group</th><th>Price</th></tr></thead>
+              <tbody>
+                <tr><td>01</td><td>Matte white</td><td>Kitchen</td><td>Cabinets</td><td>Included</td></tr>
+                <tr><td>02</td><td>Black laminate</td><td>Kitchen</td><td>Countertop</td><td>Included</td></tr>
+                <tr><td>03</td><td>Calacatta quartz</td><td>Kitchen</td><td>Countertop</td><td>+$1,850</td></tr>
+                <tr><td>04</td><td>Charcoal quartz</td><td>Kitchen</td><td>Countertop</td><td>+$1,850</td></tr>
+                <tr><td>05</td><td>White subway</td><td>Kitchen</td><td>Backsplash</td><td>Included</td></tr>
+                <tr><td>06</td><td>Green zellige</td><td>Kitchen</td><td>Backsplash</td><td>+$480</td></tr>
+                <tr><td>07</td><td>Marble slab</td><td>Kitchen</td><td>Backsplash</td><td>+$1,100</td></tr>
+                <tr><td>08</td><td>Stainless</td><td>Kitchen</td><td>Appliances</td><td>Included</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-split">
+        <div><img class="as-bg" src="images/merlin-ar/hero-room-2.jpg" alt="" style="--bp: 62% 70%" /></div>
+        <div class="as-grey">
+          <div class="idx">
+            <header><span>Index · 8 finishes</span><span>Hover to preview</span></header>
+            <ol>
+              <li class="g">Countertop 3</li><li><span>02</span><span>Black laminate</span><i>Included</i></li><li><span>03</span><span>Calacatta quartz</span><i>+$1,850</i></li><li class="on"><span>04</span><span>Charcoal quartz</span><i>+$1,850</i></li>
+              <li class="g">Backsplash 3</li><li><span>05</span><span>White subway</span><i>Included</i></li><li><span>06</span><span>Green zellige</span><i>+$480</i></li><li><span>07</span><span>Marble slab</span><i>+$1,100</i></li>
+              <li class="g">Appliances 1</li><li><span>08</span><span>Stainless</span><i>Included</i></li>
+            </ol>
+            <figure><img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 30% 66%" />04 Charcoal quartz</figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-m as-grey as-shop">
+        <div class="bw">
+          <div class="bw-bar"><i></i><i></i><i></i><span>Merlin · Casita 800</span><b></b></div>
+          <div class="pg" style="--ar: 16 / 8.4">
+            <div class="pg-hd"><b>MERLIN</b><div class="pg-nav"><span class="on">Rooms</span><span>Finishes</span><span>Budget</span><span>AR</span></div><div class="pg-act"><span>Share</span><span>Budget 4</span></div></div>
+            <div class="tbl"><div class="top"><p class="giant">Rooms</p><span class="muted">Five rooms, each one priced as you go</span></div>
+            <div class="chips"><span class="on">All 5</span><span>Exterior</span><span>Kitchen</span><span>Bathroom</span><span>Living</span><span>Bedrooms</span></div></div>
+            <div class="grid3">
+              <div><img class="as-crop" src="images/merlin-ar/hero-room-2.jpg" alt="" style="object-position: 5% 50%" /><p><b>Exterior</b><span class="muted">Changed</span></p></div>
+              <div><img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="object-position: 40% 50%" /><p><b>Kitchen</b><span class="muted">+$1,850</span></p></div>
+              <div><img class="as-crop" src="images/merlin-ar/hero-room-2.jpg" alt="" style="object-position: 55% 60%" /><p><b>Living</b><span class="muted">Changed</span></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="ph">
+          <div class="ph-s">
+            <div class="ph-st"><span>9:41</span><span>●●●</span></div>
+            <div class="ph-hd"><b>MERLIN</b><span><span>Rooms</span><span>Budget</span></span></div>
+            <div class="ph-b"><b class="big">Kitchen</b></div>
+            <img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="height: 70cqw; object-position: 40% 50%" />
+            <div class="ph-b"><span class="muted">No. 02</span><br /><b>Casita 800</b><br /><br /><span class="pill">Confirm · +$4,370</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-m as-two">
+        <img class="as-bg" src="images/merlin-ar/hero-room-2.jpg" alt="" style="--bp: 40% 50%" />
+        <div class="ph">
+          <div class="ph-s">
+            <div class="ph-st"><span>9:41</span><span>●●●</span></div>
+            <div class="ph-hd"><b>MERLIN</b><span><span>Rooms</span><span>Budget</span></span></div>
+            <div class="ph-b"><span class="h">Your home,<br />to scale.</span><p class="muted">Every room of the Casita 800 is modeled to size, so what the buyer picks is what gets built.</p></div>
+            <img class="as-crop" src="images/merlin-ar/kitchen-3d.jpg" alt="" style="height: 62cqw; object-position: 30% 75%" />
+            <div class="ph-b"><dl class="spec"><dt>Size</dt><dd>800 sq ft</dd><dt>Bedrooms</dt><dd>2</dd><dt>Bathrooms</dt><dd>1</dd><dt>Rooms</dt><dd>5 to configure</dd></dl></div>
+            <div class="ph-url"><span>AA</span><span>Merlin · Casita 800</span><span>↻</span></div>
+          </div>
+        </div>
+        <div class="ph">
+          <div class="ph-s">
+            <div class="ph-st"><span>9:41</span><span>●●●</span></div>
+            <div class="ph-hd"><b>MERLIN</b><span><span>Rooms</span><span>Budget</span></span></div>
+            <div class="ph-b"><span class="muted">Step 5</span><br /><br /><span class="h">Step outside<br />and see it<br /><span class="muted">on the lot.</span></span><p>The finished home stands on the buyer's own lot in AR, with every pick in place.</p></div>
+            <img class="as-crop" src="images/merlin-ar/hero-room-2.jpg" alt="" style="height: 72cqw; object-position: 30% 60%" />
+            <div class="ph-b"><span class="pill">Step outside · AR</span></div>
+            <div class="ph-url"><span>AA</span><span>Merlin · Casita 800</span><span>↻</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="as-m as-text">
+        <p>Merlin AR is the 3D and AR part of Merlin AI, a sales tool for home builders in the US. Buyers walk through the home they are buying and pick every finish themselves.</p>
+        <p>Each room opens on its own screen with its name set large, the finishes sit beside it with their prices, and the budget counts every pick before anything is ordered.</p>
+        <p>The idea was a calm configurator that feels like walking through the house, not filling in an order form.</p>
+        <p><a href="merlin.html">Merlin AI case study</a></p>
+        <p>Merlin AI · Product design</p>
+      </div>
+    </section>
 
     <section class="container next-project">
       <div class="cta">
