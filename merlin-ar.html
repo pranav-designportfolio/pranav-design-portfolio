@@ -99,6 +99,25 @@
     .ph-s { position: relative; display: grid; place-items: center; height: 100%; overflow: hidden; border-radius: 13% / 6%; background: #fff; color: #b5b5b5; font-size: 4cqw; }
     .ph-s::before { content: ""; position: absolute; left: 50%; top: 2.8cqw; width: 28cqw; height: 8cqw; border-radius: 99px; background: #111; transform: translateX(-50%); }
     .ph-s::after { content: ""; position: absolute; left: 50%; bottom: 2cqw; width: 34cqw; height: 1.2cqw; border-radius: 99px; background: #111; transform: translateX(-50%); }
+    /* module 2: a see-through browser over the room photo; its page area shows the photo behind, lined up, with the
+       site header on top and a white footer strip, like the ASSISE home screen */
+    .bw.see { width: 71.6%; background: transparent; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .35); }
+    .bw2 { display: flex; align-items: center; gap: 1.3cqw; height: 3.1cqw; padding: 0 1cqw; background: #f6f6f6; color: #8a8a8a; }
+    .bw2 svg { flex: none; width: 1.5cqw; height: 1.5cqw; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .bw2 .tl { display: flex; gap: .7cqw; margin-right: .8cqw; }
+    .bw2 .tl i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #ff5f57; }
+    .bw2 .tl i + i { background: #febc2e; } .bw2 .tl i + i + i { background: #28c840; }
+    .bw2 .addr { position: relative; display: flex; align-items: center; justify-content: center; gap: .5cqw; width: 35.6%; height: 1.9cqw; margin: 0 auto; border-radius: .5cqw; background: #e9e9e9; font-size: .95cqw; color: #555; }
+    .bw2 .addr svg { width: 1.1cqw; height: 1.1cqw; }
+    .bw2 .addr svg:last-child { position: absolute; right: .7cqw; }
+    .see-pg { position: relative; aspect-ratio: 649 / 370; font-size: .85cqw; }
+    .see-pg > b { position: absolute; left: 1.85cqw; top: 2.1cqw; font-size: .8cqw; font-weight: 500; letter-spacing: .06em; color: rgba(30, 24, 20, .7); }
+    .see-nav { position: absolute; left: 50%; top: 1.4cqw; display: flex; padding: .35cqw .5cqw; border-radius: 99px; background: #fff; transform: translateX(-50%); }
+    .see-nav span, .see-act span { padding: .2cqw .85cqw; }
+    .see-act { position: absolute; right: 1.85cqw; top: 1.4cqw; display: flex; gap: .45cqw; }
+    .see-act span { padding: .55cqw 1cqw; border-radius: 99px; background: #fff; }
+    .see-act em { font-style: normal; color: #aaa; margin-left: .4cqw; }
+    .see-ft { display: flex; justify-content: space-between; height: 7.55cqw; padding: 1.3cqw 1.85cqw; background: #fff; font-size: .75cqw; color: #9a9a9a; }
     /* module 4: two staggered browser frames */
     .as-stack { display: block; aspect-ratio: 907 / 979; }
     .as-stack .bw { position: absolute; --w: 68%; }
@@ -207,9 +226,24 @@
 
       <div class="as-m" style="aspect-ratio: 907 / 790">
         <img class="as-bg" src="images/merlin-ar/hero-room-2.jpg" alt="" style="--bp: 50% 60%" />
-        <div class="bw" style="--w: 72%">
-          <div class="bw-bar"><i></i><i></i><i></i><span></span><b></b></div>
-          <img src="images/ar-cover.jpg" width="1800" height="1168" alt="The Merlin configurator: a 3D kitchen with pendant lights and bar stools beside the finishes panel" />
+        <div class="bw see">
+          <div class="bw2">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9 5v14"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+            <svg viewBox="0 0 24 24" style="opacity: .5"><path d="m9 5 7 7-7 7"/></svg>
+            <span class="addr"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Merlin AR<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          </div>
+          <div class="see-pg">
+            <b>MERLIN</b>
+            <div class="see-nav"><span>Shop</span><span>Index</span><span>Room</span><span>About</span></div>
+            <div class="see-act"><span>Search</span><span>Bag<em>0</em></span></div>
+          </div>
+          <div class="see-ft"><span>Merlin AR</span><span>Casita 800</span></div>
         </div>
       </div>
 
