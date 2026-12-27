@@ -20,31 +20,13 @@
     })();
   </script>
   <style>
-    /* Facts row on a graph-paper grid, then the project sections */
     .cs-ar main { position: relative; overflow: clip; }
-    .ar-hero { padding: clamp(104px, 10vw, 132px) 0 40px; overflow-x: clip; }
-    .ar-facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; text-align: left; }
-    .ar-facts div { padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
-    .ar-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
-    .ar-facts dd { margin: 3px 0 0; font-size: 14px; font-weight: 500; line-height: 1.6; }
-    /* graph-paper grid from below the screen to the end of the page, full width; a brighter patch follows the mouse */
-    .ar-facts::before, .ar-facts::after { content: ""; position: absolute; z-index: -1; left: 50%; top: auto; margin-top: -260px; pointer-events: none; background-size: 20px 20px; }
-    .ar-facts { --gr: 220px; }
-    .ar-facts::before { height: 100000px; width: 100vw; transform: translateX(-50%); background-position: 0 0;
-      background-image: linear-gradient(color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
-      -webkit-mask-image: linear-gradient(transparent, #000 420px); mask-image: linear-gradient(transparent, #000 420px); }
-    .ar-facts::after { width: calc(var(--gr) * 2); height: calc(var(--gr) * 2); opacity: var(--ga, 0); transition: opacity .3s ease;
-      transform: translate(calc(-50vw + var(--gx, 0px) - var(--gr)), calc(var(--gy, 0px) - var(--gr)));
-      background-position: calc(var(--gr) - var(--gx, 0px)) calc(var(--gr) - var(--gy, 0px));
-      background-image: linear-gradient(color-mix(in srgb, var(--text) 20%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--text) 20%, transparent) 1px, transparent 1px);
-      -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
-    .ar-facts > * { position: relative; }
     .cs-ar main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
     .cs-ar .next-project { position: relative; }
     /* Project screens, laid out like the ASSISE Behance page: full-width modules stacked with no gaps. White text
        blocks, light grey panels holding browser and phone frames, and room-photo panels with a frame on top.
        The frames are empty for now, ready for the Merlin AR screens and text */
-    .as { position: relative; z-index: 1; max-width: 1000px; margin: 64px auto 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111; text-align: left; }
+    .as { position: relative; z-index: 1; max-width: 1000px; margin: clamp(104px, 10vw, 132px) auto 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111; text-align: left; }
     .as-m { position: relative; display: grid; place-items: center; overflow: hidden; }
     .as-grey { background: #efeeec; }
     .as-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--bp, 50% 50%); }
@@ -103,11 +85,10 @@
     .as-two .ph:nth-of-type(1) { left: 24%; top: 18%; }
     .as-two .ph:nth-of-type(2) { left: 52%; top: 28%; }
     @media (max-width: 640px) {
-      .as { margin-top: 40px; }
+      .as { margin-top: 96px; }
       .as-split { grid-template-columns: 1fr; }
       .as-text .slot { min-height: calc(var(--h, 300px) * .7); }
     }
-    @media (max-width: 760px) { .ar-facts { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body class="cs-page cs-ar">
@@ -132,19 +113,7 @@
   </header>
 
   <main>
-    <div class="ar-hero">
-      <div class="container">
-        <dl class="ar-facts">
-          <div><dt>Client</dt><dd>Merlin AI</dd></div>
-          <div><dt>Feature</dt><dd>3D configurator and AR</dd></div>
-          <div><dt>Role</dt><dd>Product Designer</dd></div>
-        </dl>
-      </div>
-    </div>
-
     <section class="as" aria-label="Merlin AR project screens">
-      <div class="as-m as-text"><div class="slot" style="--h: 340px">Intro text</div></div>
-
       <div class="as-m" style="aspect-ratio: 907 / 790">
         <img class="as-bg" src="images/merlin-ar/section2-room.jpg" alt="" style="--bp: 50% 50%" />
         <div class="bw see">
@@ -228,24 +197,5 @@
   <script src="music.js?v=3"></script>
   <script src="ask.js?v=5"></script>
   <script src="script.js?v=8"></script>
-  <script>
-    // grid highlight: a brighter patch of the graph-paper grid under the mouse
-    (() => {
-      const facts = document.querySelector('.ar-facts'), main = facts && facts.closest('main');
-      if (!main || !matchMedia('(hover: hover)').matches) return;
-      let cx = 0, cy = 0, raf = 0;
-      const draw = () => {
-        raf = 0;
-        const fr = facts.getBoundingClientRect(), mr = main.getBoundingClientRect();
-        const top = fr.top + parseFloat(getComputedStyle(facts, '::before').marginTop);
-        const gx = cx - (mr.left + mr.width / 2 - innerWidth / 2), gy = cy - top;
-        facts.style.setProperty('--gx', gx + 'px'); facts.style.setProperty('--gy', gy + 'px');
-        facts.style.setProperty('--ga', Math.max(0, Math.min(1, gy / 420)));
-      };
-      main.addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(draw); });
-      addEventListener('scroll', () => { if (cx && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
-      main.addEventListener('pointerleave', () => { cx = 0; facts.style.setProperty('--ga', 0); });
-    })();
-  </script>
 </body>
 </html>
