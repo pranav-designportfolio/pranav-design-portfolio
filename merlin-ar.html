@@ -32,23 +32,10 @@
     .ar-sub { position: relative; z-index: 1; max-width: 720px; margin: 14px auto 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
     [data-theme="dark"] .ar-hero .back, [data-theme="dark"] .ar-hero h1, [data-theme="dark"] .ar-sub { text-shadow: 0 1px 16px rgba(0, 0, 0, .7); }
     [data-theme="light"] .ar-hero h1 em { color: #6e3785; }
-    .ar-scene { position: relative; left: 50%; width: 100vw; margin-top: calc(40px - 100vw * .34375); transform: translateX(-50%); aspect-ratio: 4 / 3; overflow: hidden; }
-    .ar-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; pointer-events: none;
-      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%); mask-composite: intersect; }
-    /* shadow from the top of the scene melting into the page behind the heading */
-    .ar-scene::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(var(--bg) 0%, var(--bg) 10%, color-mix(in srgb, var(--bg) 96%, transparent) 22%, color-mix(in srgb, var(--bg) 82%, transparent) 34%, color-mix(in srgb, var(--bg) 55%, transparent) 45%, color-mix(in srgb, var(--bg) 25%, transparent) 54%, transparent 62%); }
-    .ar-screen { position: absolute; z-index: 2; left: 23%; top: 45.83%; width: 54%; height: auto; border-radius: 6px; box-shadow: 0 0 80px rgba(255, 226, 180, .16); }
-    /* dark theme: the room is dimmed, and a brighter copy shows in a soft circle around the mouse, like the lights switching on */
-    @property --glow { syntax: '<number>'; inherits: true; initial-value: 0; }
-    .ar-scene { --glow: 0; transition: --glow .45s ease; }
-    .ar-scene.lit { --glow: 1; }
-    [data-theme="dark"] .ar-room { filter: brightness(.42) saturate(.7); }
-    .ar-room.ar-lit { display: none; }
-    [data-theme="dark"] .ar-room.ar-lit { display: block; filter: brightness(1.15); mix-blend-mode: lighten;
-      -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, var(--glow)) 0%, rgba(0, 0, 0, calc(var(--glow) * .6)) 40%, transparent 100%); -webkit-mask-composite: source-in, source-in;
-      mask-image: linear-gradient(transparent, #000 34%, #000 93.2%, transparent), radial-gradient(ellipse 78% 71.25% at 50% 62.5%, #000 60%, transparent 100%), radial-gradient(ellipse 22% 29.33% at var(--mx, 50%) var(--my, 60%), rgba(0, 0, 0, var(--glow)) 0%, rgba(0, 0, 0, calc(var(--glow) * .6)) 40%, transparent 100%); mask-composite: intersect, intersect; }
+    /* the room photo shows whole and untouched below the text (no dimming, no fades); the product screen sits on it */
+    .ar-scene { position: relative; left: 50%; width: 100vw; margin-top: 40px; transform: translateX(-50%); aspect-ratio: 1112 / 920; overflow: hidden; }
+    .ar-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ar-screen { position: absolute; z-index: 2; left: 23%; top: 42%; width: 54%; height: auto; border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45); }
     .ar-facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; text-align: left; }
     .ar-facts div { padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
     .ar-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
@@ -99,8 +86,7 @@
         <h1><em>Merlin AR</em>, a 3D home <br />configurator</h1>
         <p class="ar-sub">Home buyers walk through a 3D model of their new home, swap cabinets, countertops and tiles, watch the budget update live, then step outside in AR.</p>
         <div class="ar-scene">
-          <img class="ar-room" src="images/merlin-ar/hero-room.jpg" width="1140" height="920" alt="" />
-          <img class="ar-room ar-lit" src="images/merlin-ar/hero-room.jpg" width="1140" height="920" alt="" />
+          <img class="ar-room" src="images/merlin-ar/hero-room.jpg" width="1112" height="920" alt="" />
           <img class="ar-screen" src="images/ar-cover.jpg" width="1800" height="1168" alt="Merlin 3D configurator showing the Casita 800 kitchen with pendant lights and bar stools, beside a panel for picking cabinet, countertop and backsplash finishes with live prices" />
         </div>
         <dl class="ar-facts">
@@ -130,24 +116,6 @@
   <script src="ask.js?v=5"></script>
   <script src="script.js?v=8"></script>
   <script>
-    // hero room glow: follows the mouse with a little easing
-    (() => {
-      const scene = document.querySelector('.ar-scene'), hero = scene && scene.closest('.ar-hero');
-      if (!hero || !matchMedia('(hover: hover)').matches) return;
-      let tx = 50, ty = 60, x = 50, y = 60, raf = 0;
-      const tick = () => {
-        x += (tx - x) * .18; y += (ty - y) * .18;
-        scene.style.setProperty('--mx', x + '%'); scene.style.setProperty('--my', y + '%');
-        raf = Math.abs(tx - x) + Math.abs(ty - y) > .05 ? requestAnimationFrame(tick) : 0;
-      };
-      hero.addEventListener('pointermove', (e) => {
-        const r = scene.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
-        if (!scene.classList.contains('lit')) { x = tx; y = ty; scene.classList.add('lit'); }
-        if (!raf) raf = requestAnimationFrame(tick);
-      });
-      hero.addEventListener('pointerleave', () => scene.classList.remove('lit'));
-    })();
     // grid highlight: a brighter patch of the graph-paper grid under the mouse
     (() => {
       const facts = document.querySelector('.ar-facts'), main = facts && facts.closest('main');
