@@ -20,44 +20,10 @@
     })();
   </script>
   <style>
-    /* Hero laid out like a store's product screen: a giant room name across the top, the configurator in the middle,
-       the project name bottom left, the picked finishes bottom right, and a pager over a black room-tab bar.
-       It all sits on the room photo in dark ink, in both themes, since the photo is light */
+    /* Facts row on a graph-paper grid, then the project sections */
     .cs-ar main { position: relative; overflow: clip; }
-    .ar-hero { padding: 0 0 40px; overflow-x: clip; }
-    .ar-scene { position: relative; left: 50%; width: 100vw; transform: translateX(-50%); height: clamp(640px, 100svh, 66vw); overflow: hidden; color: #1a1015; }
-    .ar-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .ar-shop { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: clamp(20px, 3vw, 48px); padding: clamp(96px, 8vw, 112px) clamp(20px, 4vw, 56px) clamp(18px, 2.4vw, 30px); text-align: left; }
-    .ar-hero .back { grid-column: 1 / -1; justify-self: start; font-size: 13px; color: #4a3f44; text-decoration: none; transition: color .2s; }
-    .ar-hero .back:hover { color: #6e3785; }
-    .cs-ar .ar-giant { grid-column: 1 / -1; justify-self: center; margin: 6px 0 0; font-size: clamp(72px, 15.5vw, 250px); font-weight: 600; line-height: .8; letter-spacing: -.045em; color: #1a1015; }
-    .ar-screen { grid-column: 2; grid-row: 3; justify-self: center; align-self: center; width: auto; max-width: 100%; height: auto; max-height: calc(100% - 24px); border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45); }
-    .ar-id { grid-column: 1; grid-row: 3; align-self: end; padding-bottom: 8px; }
-    .ar-no, .ar-kind { margin: 0; font-size: 12px; line-height: 1.5; color: #4f4449; }
-    .ar-id, .ar-specs, .ar-pager, .ar-hero .back { text-shadow: 0 0 10px rgba(255, 255, 255, .85), 0 0 2px rgba(255, 255, 255, .6); }
-    .ar-cta { text-shadow: none; }
-    .ar-hero h1 { margin: 4px 0 2px; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; color: #1a1015; }
-    .cs-ar .ar-hero h1 { font-weight: 600 !important; letter-spacing: -.02em; }
-    .ar-specs { grid-column: 3; grid-row: 3; justify-self: end; align-self: end; width: min(100%, 290px); padding-bottom: 8px; }
-    .ar-specs dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; }
-    .ar-specs dt { font-size: 11.5px; line-height: 1.5; color: #4f4449; }
-    .ar-specs dd { margin: 0; font-size: 13px; line-height: 1.5; color: #1a1015; }
-    .ar-finish { display: flex; align-items: center; gap: 18px; margin: 14px 0 0; font-size: 11.5px; color: #4f4449; }
-    .ar-finish span { display: flex; gap: 6px; }
-    .ar-finish i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
-    .ar-finish i:first-child { outline: 1.5px solid #1a1015; outline-offset: 2px; }
-    .ar-cta { display: inline-block; margin: 16px 0 0; padding: 8px 14px; border-radius: 999px; background: #111; color: #fff; font-size: 12.5px; line-height: 1.3; }
-    .ar-bar { grid-column: 1 / -1; grid-row: 4; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
-    .ar-pager { display: flex; align-items: center; gap: 22px; font-size: 12px; font-weight: 500; color: #1a1015; font-variant-numeric: tabular-nums; }
-    .ar-pager b { font-size: 16px; font-weight: 400; line-height: 1; }
-    .ar-shop > *, .ar-tabrow, .ar-tabs { min-width: 0; }
-    .ar-tabrow { display: flex; align-items: center; gap: 8px; max-width: 100%; }
-    .ar-tabs { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: #111; overflow-x: auto; scrollbar-width: none; }
-    .ar-tabs span { flex: none; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; line-height: 1.2; color: #e9e4e6; white-space: nowrap; }
-    .ar-tabs .on { background: #fff; color: #111; }
-    .ar-menu { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #111; }
-    .ar-menu svg { width: 16px; height: 16px; stroke: #fff; }
-    .ar-facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; text-align: left; }
+    .ar-hero { padding: clamp(104px, 10vw, 132px) 0 40px; overflow-x: clip; }
+    .ar-facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; text-align: left; }
     .ar-facts div { padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
     .ar-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
     .ar-facts dd { margin: 3px 0 0; font-size: 14px; font-weight: 500; line-height: 1.6; }
@@ -142,21 +108,6 @@
       .as-text .slot { min-height: calc(var(--h, 300px) * .7); }
     }
     @media (max-width: 760px) { .ar-facts { grid-template-columns: 1fr 1fr; } }
-    /* tablet: the screen spans the width, with the name and the finishes side by side under it */
-    @media (max-width: 1000px) {
-      .ar-scene { height: auto; }
-      .ar-shop { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; row-gap: 22px; padding-bottom: 28px; }
-      .ar-screen { grid-column: 1 / -1; grid-row: auto; width: 100%; max-height: none; }
-      .ar-id, .ar-specs { grid-row: auto; }
-      .ar-id { grid-column: 1; } .ar-specs { grid-column: 2; }
-      .ar-bar { grid-row: auto; }
-    }
-    /* phone: one column */
-    @media (max-width: 640px) {
-      .ar-shop { grid-template-columns: minmax(0, 1fr); padding: 92px 16px 22px; }
-      .cs-ar .ar-giant { font-size: 21vw; }
-      .ar-id, .ar-specs { grid-column: 1; justify-self: stretch; width: auto; padding: 0; }
-    }
   </style>
 </head>
 <body class="cs-page cs-ar">
@@ -183,36 +134,6 @@
   <main>
     <div class="ar-hero">
       <div class="container">
-        <div class="ar-scene">
-          <img class="ar-room" src="images/merlin-ar/hero-room-2.jpg" width="2200" height="1321" alt="" />
-          <div class="ar-shop">
-            <a class="back" href="index.html#work">← Back to work</a>
-            <p class="ar-giant">Kitchen</p>
-            <img class="ar-screen" src="images/ar-cover.jpg" width="1800" height="1168" alt="Merlin 3D configurator showing the Casita 800 kitchen with pendant lights and bar stools, beside a panel for picking cabinet, countertop and backsplash finishes with live prices" />
-            <div class="ar-id">
-              <p class="ar-no">No. 02 · Casita 800</p>
-              <h1>Merlin AR</h1>
-              <p class="ar-kind">3D home configurator · 2 bed, 1 bath, 800 sq ft</p>
-            </div>
-            <div class="ar-specs">
-              <dl>
-                <dt>Cabinets</dt><dd>Matte white</dd>
-                <dt>Countertop</dt><dd>Charcoal quartz</dd>
-                <dt>Backsplash</dt><dd>White subway</dd>
-                <dt>Appliances</dt><dd>Stainless</dd>
-              </dl>
-              <p class="ar-finish">Finish <span aria-hidden="true"><i style="background:#f4f1ec"></i><i style="background:#7d9474"></i><i style="background:#243048"></i><i style="background:#b08a5e"></i></span></p>
-              <p class="ar-cta">Confirm 4 picks · +$4,370</p>
-            </div>
-            <div class="ar-bar">
-              <p class="ar-pager" aria-hidden="true"><b>‹</b>02 / 05<b>›</b></p>
-              <div class="ar-tabrow">
-                <p class="ar-tabs" aria-label="Rooms"><span>Exterior</span><span class="on">Kitchen</span><span>Bathroom</span><span>Living</span><span>Bedrooms</span></p>
-                <span class="ar-menu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span>
-              </div>
-            </div>
-          </div>
-        </div>
         <dl class="ar-facts">
           <div><dt>Client</dt><dd>Merlin AI</dd></div>
           <div><dt>Feature</dt><dd>3D configurator and AR</dd></div>
