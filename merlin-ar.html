@@ -23,19 +23,19 @@
     /* Hero in the Merlin case-study style: big heading, a full-width room photo whose top and edges fade
        into the page, the product screen sitting low on it, then the facts row on a graph-paper grid */
     .cs-ar main { position: relative; overflow: clip; }
-    .ar-hero { padding: 132px 0 40px; text-align: center; overflow-x: clip; }
-    .ar-hero .back { position: relative; z-index: 1; font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
-    .ar-hero .back:hover { color: #a074b7; }
-    .ar-hero h1 { position: relative; z-index: 1; margin: 14px 0 0; font-size: clamp(28px, 5vw - 6px, 54px); font-weight: 600; line-height: 1.12; }
-    .ar-hero h1 em { font-style: italic; color: #a074b7; }
-    .cs-ar .ar-hero h1, .cs-ar .ar-hero h1 em { font-weight: 600 !important; letter-spacing: -.02em; }
-    .ar-sub { position: relative; z-index: 1; max-width: 720px; margin: 14px auto 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
-    [data-theme="dark"] .ar-hero .back, [data-theme="dark"] .ar-hero h1, [data-theme="dark"] .ar-sub { text-shadow: 0 1px 16px rgba(0, 0, 0, .7); }
-    [data-theme="light"] .ar-hero h1 em { color: #6e3785; }
-    /* the room photo shows whole and untouched below the text (no dimming, no fades); the product screen sits on it */
-    .ar-scene { position: relative; left: 50%; width: 100vw; margin-top: 40px; transform: translateX(-50%); aspect-ratio: 1112 / 920; overflow: hidden; }
+    .ar-hero { padding: 0 0 40px; text-align: center; overflow-x: clip; }
+    /* the room photo fills the top of the page, whole and undimmed; the back link, heading and intro sit on its
+       ceiling in dark ink (in both themes, since the photo is light), and the product screen sits lower down */
+    .ar-scene { position: relative; left: 50%; width: 100vw; transform: translateX(-50%); aspect-ratio: 1112 / 920; overflow: hidden; }
     .ar-room { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .ar-screen { position: absolute; z-index: 2; left: 23%; top: 42%; width: 54%; height: auto; border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45); }
+    .ar-copy { position: absolute; z-index: 3; left: 50%; top: clamp(96px, 9.5vw, 150px); width: min(100% - 32px, 1000px); transform: translateX(-50%); }
+    .ar-hero .back { font-size: 13px; color: #4a3f44; text-decoration: none; transition: color .2s; }
+    .ar-hero .back:hover { color: #6e3785; }
+    .ar-hero h1 { margin: 14px 0 0; font-size: clamp(28px, 5vw - 6px, 54px); font-weight: 600; line-height: 1.12; color: #1a1015; }
+    .ar-hero h1 em { font-style: italic; color: #6e3785; }
+    .cs-ar .ar-hero h1, .cs-ar .ar-hero h1 em { font-weight: 600 !important; letter-spacing: -.02em; }
+    .ar-sub { max-width: 720px; margin: 14px auto 0; font-size: 15px; line-height: 1.6; color: #3d3337; text-wrap: balance; }
+    .ar-screen { position: absolute; z-index: 2; left: 23%; top: 46%; width: 54%; height: auto; border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45); }
     .ar-facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; text-align: left; }
     .ar-facts div { padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
     .ar-facts dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
@@ -55,7 +55,8 @@
     .cs-ar main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 360px; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
     .cs-ar .next-project { position: relative; }
     @media (max-width: 760px) { .ar-facts { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .ar-hero { padding-top: 112px; } .ar-hero h1 br { display: none; } }
+    @media (max-width: 900px) { .ar-scene { aspect-ratio: 4 / 5; } .ar-screen { left: 10%; width: 80%; top: auto; bottom: 5%; } }
+    @media (max-width: 640px) { .ar-scene { aspect-ratio: 9 / 16; } .ar-copy { top: 92px; } .ar-sub { font-size: 14px; } .ar-hero h1 br { display: none; } .ar-screen { left: 5%; width: 90%; } }
   </style>
 </head>
 <body class="cs-page cs-ar">
@@ -82,10 +83,12 @@
   <main>
     <div class="ar-hero">
       <div class="container">
-        <a class="back" href="index.html#work">← Back to work</a>
-        <h1><em>Merlin AR</em>, a 3D home <br />configurator</h1>
-        <p class="ar-sub">Home buyers walk through a 3D model of their new home, swap cabinets, countertops and tiles, watch the budget update live, then step outside in AR.</p>
         <div class="ar-scene">
+          <div class="ar-copy">
+            <a class="back" href="index.html#work">← Back to work</a>
+            <h1><em>Merlin AR</em>, a 3D home <br />configurator</h1>
+            <p class="ar-sub">Home buyers walk through a 3D model of their new home, swap cabinets, countertops and tiles, watch the budget update live, then step outside in AR.</p>
+          </div>
           <img class="ar-room" src="images/merlin-ar/hero-room.jpg" width="1112" height="920" alt="" />
           <img class="ar-screen" src="images/ar-cover.jpg" width="1800" height="1168" alt="Merlin 3D configurator showing the Casita 800 kitchen with pendant lights and bar stools, beside a panel for picking cabinet, countertop and backsplash finishes with live prices" />
         </div>
